@@ -148,9 +148,9 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
 | [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 10 more cities. |
 | [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place) | Search the code of about 500 cities and counties. |
-| [`developments_for_place`](docs/tools.md#developments_for_place) | Citywide new housing projects by stage for SF and NYC; development in the other cities under City records is on property cards. |
-| [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations in SF and NYC. |
-| [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs (421-a, J-51, HOME-SF, ...) and how the law changed them, for NYC and SF. |
+| [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF and NYC. |
+| [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF and NYC. |
+| [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs and their history, for SF and NYC. |
 | [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property) | A building's energy and emissions against its peers. |
 | [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Energy benchmarking and Local Law 97 across NYC or SF. |
 
