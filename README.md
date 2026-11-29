@@ -25,7 +25,7 @@
 | **Nearby** | Water, roads, rail, airports, ports, power plants, EV charging, data centers |
 | **Energy** | Grid, utilities, plant output, coal deliveries, state prices, hourly demand, power flows, building benchmarking |
 | **Data centers** | Projects backed by permits, zoning cases and other official records |
-| **City records** | Permits, code cases, council votes, ordinances, municipal code, new developments, rezonings and landmarks, budgets, projects, affordable and public housing, property tax rates (Texas, Florida, Maryland, New Jersey, Tennessee) |
+| **City records** | Permits, council votes, ordinances, city codes, budgets, development, housing, tax rates |
 
 Each answer is a short Markdown card plus the full JSON.
 
@@ -234,6 +234,7 @@ This is L3R's public slice. Facts appear only where publishers allow, so a missi
 | Rezonings | San Francisco, New York City |
 | Landmarks | San Francisco, New York City |
 | Energy&nbsp;use | San Francisco, New York City |
+| Tax&nbsp;rates | Texas, Florida, Maryland, New Jersey, Tennessee |
 | Development | On property cards and development areas: Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Philadelphia, Portland, San Antonio, San Diego, Seattle, Washington DC. Citywide lists by stage (`developments_for_place`): San Francisco, New York City |
 
 </details>
