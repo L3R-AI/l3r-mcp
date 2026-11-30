@@ -299,25 +299,22 @@ Full credits are in each answer's `attribution` field.
 <details>
 <summary>Sources</summary>
 
-- **Parcels and buildings:** county assessors, state GIS offices, city open data, USA Structures (CC BY 4.0)
-- **Building names:** city landmark commissions, National Register of Historic Places, GSA
-- **Zoning:** city and county maps and codes
-- **Permits:** city and county building departments and open data portals
-- **Census:** ACS 2020 to 2024 5-year estimates, Census Geocoder
-- **Districts:** Census TIGER/Line
-- **Hazards:** FEMA National Risk Index, EPA cleanup sites
-- **Site screen:** USFWS, USGS, FEMA, EPA
-- **Nearby:** EIA, EPA, FAA, NCES, CMS, DOE AFDC (NLR data, no endorsement implied)
-- **Energy service:** EIA via Catalyst Cooperative PUDL (CC BY 4.0)
-- **Power plants and grid:** EIA (public domain)
-- **Data center projects:** official public records, each linked
-- **City records:** city open data, clerks and councils, budgets, landmark reports
-- **Development and parks:** city building, planning and parks departments
-- **Affordable and public housing:** HUD, state and city housing agencies, public housing authorities
-- **Ordinances:** city councils, clerks and Legistar records
-- **Rezonings and landmarks:** city planning departments and landmark commissions
-- **Energy benchmarking:** city building energy disclosure programs, EPA
-- **Minerals:** Office of Natural Resources Revenue
+| Data | Sources |
+|---|---|
+| Parcels&nbsp;and&nbsp;buildings | County assessors, state GIS offices, city open data, USA Structures (CC BY 4.0) |
+| Building&nbsp;names | City landmark commissions, National Register of Historic Places, GSA |
+| Zoning | City and county maps and codes |
+| Permits | City and county building departments and open data portals |
+| Census&nbsp;and&nbsp;districts | Census ACS 2020 to 2024, Census Geocoder, TIGER/Line |
+| Hazards&nbsp;and&nbsp;site&nbsp;screen | FEMA, EPA, USFWS, USGS |
+| Nearby | EIA, EPA, FAA, NCES, CMS, DOE AFDC (NLR data, no endorsement implied) |
+| Energy | EIA (public domain), and via Catalyst Cooperative PUDL (CC BY 4.0) |
+| Data&nbsp;centers | Official public records, each linked |
+| City&nbsp;records | City councils, clerks and Legistar records, budgets, planning and landmark commissions |
+| Housing | HUD, state and city housing agencies, public housing authorities |
+| Development&nbsp;and&nbsp;parks | City building, planning and parks departments |
+| Energy&nbsp;benchmarking | City building energy disclosure programs, EPA |
+| Minerals | Office of Natural Resources Revenue |
 
 </details>
 
