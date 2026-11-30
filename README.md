@@ -175,7 +175,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county. |
 | [`list_reference_data`](docs/tools.md#list_reference_data) | Ranked lists of seaports, risk tracts or power plants. |
 | **Schools** | |
-| `schools_for_property` | Zoned and nearby public schools, private schools and colleges for an address. |
+| `schools_for_property` | Zoned and nearby schools and colleges for an address. |
 | `school_lookup` | A public or private school or college by name. |
 
 </details>
@@ -221,7 +221,7 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Mixed-use&nbsp;building | Homes and businesses in one building |
 | Manufactured | Manufactured and mobile homes |
 | Office&nbsp;building | Offices |
-| Stadium&nbsp;or&nbsp;arena | Large venues, named from the FAA venue list |
+| Stadium&nbsp;or&nbsp;arena | Large stadiums and arenas |
 | Retail&nbsp;property | Shops, restaurants, shopping centers |
 | Commercial&nbsp;property | Hotels, parking and other commercial uses |
 | Industrial&nbsp;property | Factories, warehouses, utilities |
@@ -247,7 +247,7 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Public | Public schools, hospitals, federal property |
 | Emissions | Toxics release and greenhouse gas reporting facilities |
 | Towers | Antenna structures |
-| Venues | Stadiums and arenas (FAA venue list) |
+| Venues | Stadiums and arenas |
 
 *Facilities come from federal and state registries (EIA, NRC, FERC, FAA, EPA and others), each credited on its card.*
 
