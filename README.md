@@ -252,9 +252,9 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Record | Where |
 |---|---|
 | Permits | About 120 cities and counties, plus New Jersey statewide |
-| Meetings&nbsp;and&nbsp;decisions | Austin, Chicago, Columbus, Corpus Christi, Dallas, Garland, Houston, League City, Los Angeles, New York City, Plano, Round Rock, San Francisco and 11 smaller towns |
-| Officials&nbsp;and&nbsp;budgets | About 220 more cities, towns and counties, including Atlanta, Baltimore, Boston, Jacksonville, Memphis, Miami, Oklahoma City, Philadelphia, Portland, San Antonio, San Diego and Seattle |
-| Votes&nbsp;by&nbsp;member | Austin, Chicago, Columbus, Corpus Christi, Dallas, League City, Los Angeles, New York City, Plano, Round Rock, San Francisco |
+| Meetings&nbsp;and&nbsp;decisions | Austin, Boston, Chicago, Columbus, Corpus Christi, Dallas, Garland, Houston, League City, Los Angeles, New York City, Pasadena TX, Plano, Portland, Round Rock, San Francisco and 11 smaller towns |
+| Officials&nbsp;and&nbsp;budgets | About 220 more cities, towns and counties, including Atlanta, Baltimore, Jacksonville, Memphis, Miami, Oklahoma City, Philadelphia, San Antonio, San Diego and Seattle |
+| Votes&nbsp;by&nbsp;member | Austin, Chicago, Columbus, Corpus Christi, Dallas, League City, Los Angeles, New York City, Plano, Portland, Round Rock, San Francisco |
 | Ordinances | San Francisco, New York City (with agency rules), Seattle, Denver, Dallas, Boston, Oakland, Pittsburgh, Columbus, Cleveland, El Paso, Plano, Corpus Christi, Round Rock and League City, read daily |
 | Rezonings | San Francisco and New York City; Austin and Chicago on property cards |
 | Landmarks | San Francisco and New York City; National Register listings nationwide |
