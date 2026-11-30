@@ -213,18 +213,18 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 
 | Type | Includes |
 |---|---|
-| Single-family home | Detached and attached houses |
-| Multifamily building | Two units or more, from duplexes to large apartment buildings |
+| Single-family&nbsp;home | Detached and attached houses |
+| Multifamily&nbsp;building | Two units or more, from duplexes to large apartment buildings |
 | Condominium | Condo buildings and their units |
-| Mixed-use building | Homes and businesses in one building |
+| Mixed-use&nbsp;building | Homes and businesses in one building |
 | Manufactured | Manufactured and mobile homes |
-| Office building | Offices |
-| Retail property | Shops, restaurants, shopping centers |
-| Commercial property | Hotels, parking and other commercial uses |
-| Industrial property | Factories, warehouses, utilities |
-| Government or institutional property | Public buildings, schools, hospitals, churches |
-| Agricultural land | Farms, ranches, timber |
-| Vacant land | Undeveloped lots and tracts |
+| Office&nbsp;building | Offices |
+| Retail&nbsp;property | Shops, restaurants, shopping centers |
+| Commercial&nbsp;property | Hotels, parking and other commercial uses |
+| Industrial&nbsp;property | Factories, warehouses, utilities |
+| Government&nbsp;or&nbsp;institutional | Public buildings, schools, hospitals, churches |
+| Agricultural&nbsp;land | Farms, ranches, timber |
+| Vacant&nbsp;land | Undeveloped lots and tracts |
 
 *Types come from each county's land-use code; if a county has none, the type is left out.*
 
@@ -236,8 +236,8 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Group | Includes |
 |---|---|
 | Power | Power plants, nuclear plants, hydropower projects, wind turbines, large solar arrays |
-| Fuel and gas | Refineries, petroleum terminals, LNG terminals, gas storage fields, offshore platforms, CO2 storage |
-| Data centers | Data center sites backed by official records |
+| Fuel&nbsp;and&nbsp;gas | Refineries, petroleum terminals, LNG terminals, gas storage fields, offshore platforms, CO2 storage |
+| Data&nbsp;centers | Data center sites backed by official records |
 | Transport | Airports, ports, intermodal rail terminals, spaceports |
 | Water | Community water systems, wastewater plants, dams |
 | Mining | Mines, quarries and mineral deposits |
