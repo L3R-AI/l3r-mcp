@@ -177,7 +177,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 ## Coverage & limits
 
-This is L3R's public slice. Facts appear only where publishers allow, so a missing value often isn't licensed for display yet. [Athena](https://3drights.com) covers full records, including permit history and rights.
+This is L3R's public slice, constantly updating. Facts appear only where publishers allow, so a missing value often isn't licensed for display yet. [Athena](https://3drights.com) covers full records, including permit history and rights.
 
 <p align="center">
   <img src="assets/coverage-map.png" alt="Map of US counties shaded by L3R property coverage: darker counties are keyed, lighter ones have a county source and are being keyed" width="400">
