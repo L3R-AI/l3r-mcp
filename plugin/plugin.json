@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "l3r",
+  "description": "US property, zoning, city records and energy data from public sources. No account required.",
+  "homepage": "https://3drights.com",
+  "repository": "https://github.com/L3R-AI/l3r-mcp",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["mcp", "real-estate", "zoning", "property-data", "gis", "open-data"]
+}
