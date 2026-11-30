@@ -121,19 +121,33 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 | Tool | Returns |
 |---|---|
+| **Property** | |
 | [`property_profile`](docs/tools.md#property_profile) | Everything about a property in one card. |
 | [`lookup_property`](docs/tools.md#lookup_property) | Property type, building facts, parcel and location for an address. |
 | [`show_property_map`](docs/tools.md#show_property_map) | Map picture of the lot with nearby buildings, streets and zoning. |
 | [`show_property_photo`](docs/tools.md#show_property_photo) | Street photo of the property, or an aerial of the lot. |
-| [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area. |
+| [`districts_for_property`](docs/tools.md#districts_for_property) | House, state legislature and school districts for a property. |
+| **Zoning** | |
 | [`zoning_for_property`](docs/tools.md#zoning_for_property) | Zoning district from the official map, with its rules where held. |
 | [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 185 cities. |
+| **Risk and site** | |
 | [`hazards_for_property`](docs/tools.md#hazards_for_property) | FEMA hazard ratings and EPA cleanup sites within a mile. |
-| [`nearby_for_property`](docs/tools.md#nearby_for_property) | Utilities, transport, energy, schools and EV charging nearby. |
 | [`site_screen_for_property`](docs/tools.md#site_screen_for_property) | Wetlands, protected areas, contamination and sewer service. |
+| [`nearby_for_property`](docs/tools.md#nearby_for_property) | Utilities, transport, energy, schools and EV charging nearby. |
+| **City records** | |
+| [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, decisions, boards and town budgets for a city. |
+| [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides. |
+| [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area. |
+| [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 10 more cities. |
+| [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place) | Search the code of about 500 cities and counties. |
+| [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
+| [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF and NYC. |
+| [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF and NYC. |
+| [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs and their history, for SF and NYC. |
+| **Energy and facilities** | |
 | [`energy_service_for_property`](docs/tools.md#energy_service_for_property) | Grid, electric utility, retail supplier and gas utility. |
-| [`districts_for_property`](docs/tools.md#districts_for_property) | House, state legislature and school districts for a property. |
-| [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked. |
+| [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property) | A building's energy and emissions against its peers. |
+| [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Energy benchmarking and Local Law 97 across NYC or SF. |
 | [`energy_plant_history`](docs/tools.md#energy_plant_history) | Monthly and annual generation and fuel mix for a power plant. |
 | [`electricity_state_profile`](docs/tools.md#electricity_state_profile) | State electricity prices, sales, customers and CO2. |
 | [`grid_demand_mix`](docs/tools.md#grid_demand_mix) | Hourly demand, forecast and fuel mix for a grid region. |
@@ -141,19 +155,11 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`coal_shipments`](docs/tools.md#coal_shipments) | Coal received at a plant by mine, or shipped from a mine. |
 | [`mineral_production`](docs/tools.md#mineral_production) | Mineral output and revenue from federal and tribal lands. |
 | [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, airport, port or hospital by name or ID. |
+| [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked. |
+| **Area and coverage** | |
+| [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area. |
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county. |
 | [`list_reference_data`](docs/tools.md#list_reference_data) | Ranked lists of seaports, risk tracts or power plants. |
-| [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, decisions, boards and town budgets for a city. |
-| [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area. |
-| [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides. |
-| [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
-| [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 10 more cities. |
-| [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place) | Search the code of about 500 cities and counties. |
-| [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF and NYC. |
-| [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF and NYC. |
-| [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs and their history, for SF and NYC. |
-| [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property) | A building's energy and emissions against its peers. |
-| [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Energy benchmarking and Local Law 97 across NYC or SF. |
 
 All tools are read-only. Schemas and example responses are in the [tools reference](docs/tools.md).
 
