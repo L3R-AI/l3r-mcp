@@ -19,7 +19,7 @@
 |---|---|
 | **Property** | Type, buildings, floors, size, year built, official name, parcel number, a photo, a stable L3R key |
 | **Place** | Census tract and 2020 to 2024 figures; congressional, legislative, school districts and who holds each seat |
-| **Schools** | Zoned public schools, public and private school facts, colleges |
+| **Schools** | Zoned public schools, test results, graduation rates, state ratings, private schools, colleges |
 | **Zoning** | District from the official map, with its rules and overlays where held |
 | **Map** | The lot among nearby lots, buildings, streets, zoning |
 | **Risk and site** | FEMA hazard ratings, EPA cleanup sites, wetlands, protected areas, sewer |
@@ -143,7 +143,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`districts_for_property`](docs/tools.md#districts_for_property) | House, state legislature and school districts, and who holds each seat. |
 | **Zoning** | |
 | [`zoning_for_property`](docs/tools.md#zoning_for_property) | Zoning district from the official map, with its rules where held. |
-| [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 185 cities. |
+| [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 189 cities. |
 | **Risk and site** | |
 | [`hazards_for_property`](docs/tools.md#hazards_for_property) | FEMA hazard ratings and EPA cleanup sites within a mile. |
 | [`site_screen_for_property`](docs/tools.md#site_screen_for_property) | Wetlands, protected areas, contamination and sewer service. |
@@ -155,13 +155,13 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 13 more cities. |
 | [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place) | Search the code of about 500 cities and counties. |
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
-| [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF and NYC. |
+| [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF, NYC and 21 more cities. |
 | [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF, NYC and 14 more cities. |
 | [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs and their history, for SF and NYC. |
 | **Energy and facilities** | |
 | [`energy_service_for_property`](docs/tools.md#energy_service_for_property) | Grid, electric utility, retail supplier and gas utility. |
 | [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property) | A building's energy and emissions against its peers. |
-| [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Energy benchmarking and Local Law 97 across NYC or SF. |
+| [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Building energy use, top emitters and Local Law 97 across 8 cities. |
 | [`energy_plant_history`](docs/tools.md#energy_plant_history) | Monthly and annual generation and fuel mix for a power plant. |
 | [`electricity_state_profile`](docs/tools.md#electricity_state_profile) | State electricity prices, sales, customers and CO2. |
 | [`grid_demand_mix`](docs/tools.md#grid_demand_mix) | Hourly demand, forecast and fuel mix for a grid region. |
@@ -221,6 +221,7 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Mixed-use&nbsp;building | Homes and businesses in one building |
 | Manufactured | Manufactured and mobile homes |
 | Office&nbsp;building | Offices |
+| Stadium&nbsp;or&nbsp;arena | Large venues, named from the FAA venue list |
 | Retail&nbsp;property | Shops, restaurants, shopping centers |
 | Commercial&nbsp;property | Hotels, parking and other commercial uses |
 | Industrial&nbsp;property | Factories, warehouses, utilities |
@@ -246,6 +247,7 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Public | Public schools, hospitals, federal property |
 | Emissions | Toxics release and greenhouse gas reporting facilities |
 | Towers | Antenna structures |
+| Venues | Stadiums and arenas (FAA venue list) |
 
 *Facilities come from federal and state registries (EIA, NRC, FERC, FAA, EPA and others), each credited on its card.*
 
@@ -263,10 +265,10 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Ordinances | San Francisco, New York City (with agency rules), Seattle, Denver, Dallas, Boston, Oakland, Pittsburgh, Columbus, Cleveland, El Paso, Plano, Corpus Christi, Round Rock and League City, read daily |
 | Rezonings | San Francisco, New York City, Austin, Chicago, Dallas, Columbus, Plano, Round Rock, League City, Corpus Christi, Seattle, Denver, Oakland, Pittsburgh, Cleveland, El Paso |
 | Landmarks | San Francisco and New York City; National Register listings nationwide |
-| Energy&nbsp;use | New York City, San Francisco, Los Angeles, Seattle, Chicago, Denver, Philadelphia, Washington DC |
+| Energy&nbsp;use | New York City, San Francisco, Los Angeles, Seattle, Chicago, Denver, Philadelphia, Washington DC, citywide and on property cards |
 | Tax&nbsp;rates | Texas, Florida, Maryland, New Jersey, Tennessee |
-| Budgets | About 125 cities and towns; year-over-year and per resident; payroll by department for San Francisco, Los Angeles, New York City, Chicago, Seattle |
-| Development | On property cards and development areas: Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Houston, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Palo Alto, Philadelphia, Portland, San Antonio, San Diego, Seattle, Washington DC. Citywide lists by stage (`developments_for_place`): San Francisco, New York City |
+| Budgets | About 135 cities and towns, 37 by department; year-over-year and per resident; police spending beside FBI crime rates; payroll by department for 17 cities including Boston, Philadelphia and Nashville |
+| Development | Citywide lists by stage for San Francisco, New York City and the development areas of: Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Philadelphia, Portland, San Antonio, San Diego, Seattle, Washington DC |
 
 </details>
 
@@ -321,6 +323,9 @@ Full credits are in each answer's `attribution` field.
 | Development&nbsp;and&nbsp;parks | City building, planning and parks departments |
 | Energy&nbsp;benchmarking | City building energy disclosure programs, EPA |
 | Minerals | Office of Natural Resources Revenue |
+| Schools | U.S. Department of Education (NCES, EDFacts, College Scorecard), state education agencies |
+| Crime | FBI Crime Data Explorer |
+| Venues | FAA venue list |
 
 </details>
 
