@@ -150,7 +150,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, decisions, boards and town budgets for a city. |
 | [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides. |
 | [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area. |
-| [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 10 more cities. |
+| [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 13 more cities. |
 | [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place) | Search the code of about 500 cities and counties. |
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
 | [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF and NYC. |
@@ -255,13 +255,15 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Record | Where |
 |---|---|
 | Permits | About 120 cities and counties, plus New Jersey statewide |
-| City&nbsp;hall | Austin, Baltimore, Boston, Chicago, Columbus, Dallas, Houston, Jacksonville, Los Angeles, Memphis, Miami, New York City, Oklahoma City, Philadelphia, Portland, San Diego, San Francisco, Seattle, 190+ smaller cities and towns |
-| Ordinances | San Francisco, New York City (with agency rules), Seattle, Denver, Boston, Oakland, Pittsburgh, Columbus, Cleveland, Corpus Christi, Round Rock and League City, read daily |
-| Rezonings | San Francisco, New York City |
-| Landmarks | San Francisco, New York City |
-| Energy&nbsp;use | San Francisco, New York City |
+| Meetings&nbsp;and&nbsp;decisions | Austin, Chicago, Columbus, Corpus Christi, Dallas, Garland, Houston, League City, Los Angeles, New York City, Plano, Round Rock, San Francisco and 11 smaller towns |
+| Officials&nbsp;and&nbsp;budgets | About 220 more cities, towns and counties, including Atlanta, Baltimore, Boston, Jacksonville, Memphis, Miami, Oklahoma City, Philadelphia, Portland, San Antonio, San Diego and Seattle |
+| Votes&nbsp;by&nbsp;member | Austin, Chicago, Columbus, Corpus Christi, Dallas, League City, Los Angeles, New York City, Plano, Round Rock, San Francisco |
+| Ordinances | San Francisco, New York City (with agency rules), Seattle, Denver, Dallas, Boston, Oakland, Pittsburgh, Columbus, Cleveland, El Paso, Plano, Corpus Christi, Round Rock and League City, read daily |
+| Rezonings | San Francisco and New York City; Austin and Chicago on property cards |
+| Landmarks | San Francisco and New York City; National Register listings nationwide |
+| Energy&nbsp;use | New York City, San Francisco, Los Angeles, Seattle, Chicago, Denver, Philadelphia, Washington DC |
 | Tax&nbsp;rates | Texas, Florida, Maryland, New Jersey, Tennessee |
-| Development | On property cards and development areas: Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Philadelphia, Portland, San Antonio, San Diego, Seattle, Washington DC. Citywide lists by stage (`developments_for_place`): San Francisco, New York City |
+| Development | On property cards and development areas: Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Houston, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Palo Alto, Philadelphia, Portland, San Antonio, San Diego, Seattle, Washington DC. Citywide lists by stage (`developments_for_place`): San Francisco, New York City |
 
 </details>
 
