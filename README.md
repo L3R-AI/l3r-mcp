@@ -68,6 +68,7 @@ Add URL as a streamable HTTP server:
 
 | Client | Config |
 |---|---|
+| ChatGPT | Settings → Apps → Advanced → Developer mode, then create an app with the URL and no authentication |
 | Cursor | `~/.cursor/mcp.json`, or the button above |
 | VS Code | The button above, or `.vscode/mcp.json` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
