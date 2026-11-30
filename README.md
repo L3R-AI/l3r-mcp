@@ -180,8 +180,11 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 This is L3R's public slice, constantly updating. Facts appear only where publishers allow, so a missing value often isn't licensed for display yet. [Athena](https://3drights.com) covers full records, including permit history and rights.
 
 <p align="center">
-  <img src="assets/coverage-map.png" alt="Map of US counties shaded by L3R property coverage: darker counties are keyed, lighter ones have a county source and are being keyed" width="400">
-  <br><sub><em>Darker counties are keyed for property lookup; lighter ones have a county source and are being keyed.</em></sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/coverage-map-dark.png">
+    <img src="assets/coverage-map-light.png" alt="Map of US counties shaded by L3R property coverage: the boldest counties are keyed, grey ones have a county source and are being keyed" width="400">
+  </picture>
+  <br><sub><em>The boldest counties are keyed for property lookup; grey ones have a county source and are being keyed.</em></sub>
 </p>
 
 <details>
