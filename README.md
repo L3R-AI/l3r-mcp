@@ -192,19 +192,16 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 
 | Topic | Limit |
 |---|---|
-| Parcels | 119M+ properties in 2,100+ US counties. Census figures for all 50 states, DC and Puerto Rico. |
-| Ranches&nbsp;and&nbsp;farms | Shown one tax parcel at a time; a holding's other parcels aren't linked. |
-| Hazards | FEMA ratings by Census tract, not parcel. Flood zones only where held (San Francisco for now). |
-| Site&nbsp;screen | A first look only. Layers we don't hold are named, never shown as clear. |
-| Energy&nbsp;service | Confirmed where a state map covers the address; otherwise likely, by county. |
-| Districts | Names and numbers only. Election offices decide. |
-| Grid | Hourly figures, refreshed daily, not live. |
-| Ordinances | San Francisco, New York City, Seattle, Denver, Dallas, Boston, Oakland, Pittsburgh, Columbus, Cleveland, El Paso, Plano, Corpus Christi, Round Rock and League City. Sponsors and summaries for SF and NYC only. |
-| Rezonings&nbsp;and&nbsp;landmarks | San Francisco and New York City for now. |
-| Energy&nbsp;benchmarking | On property cards in 8 cities (NYC, SF, Los Angeles, Seattle, Chicago, Denver, Philadelphia, Washington DC); citywide for SF and NYC. |
-| Local&nbsp;Law&nbsp;97 | An estimate from reported benchmarking, not a DOB determination. |
-
-**Rate limit:** one address per call; 60 tool calls an hour and 300 a day per session (per network address for a client without a session id), and 1,200 an hour from one network address in all. Listing tools is free. [Details](https://mcp.l3r.io/limits).
+| Parcels | 119M+ properties in 2,100+ counties so far; Census figures everywhere |
+| Farms&nbsp;and&nbsp;ranches | One tax parcel at a time; a holding's other parcels aren't linked |
+| Hazards | FEMA ratings by Census tract; flood zones in San Francisco for now |
+| Site&nbsp;screen | A first look; layers not held are named, never shown as clear |
+| Energy&nbsp;service | Confirmed where a state map covers the address, otherwise likely |
+| Districts | Names and numbers only; election offices decide |
+| Grid | Hourly figures, refreshed daily, not live |
+| City&nbsp;records | Vary by city; see City records below |
+| Local&nbsp;Law&nbsp;97 | An estimate from benchmarking, not a DOB determination |
+| Usage | One address per call; 60 calls an hour and 300 a day per session ([details](https://mcp.l3r.io/limits)) |
 
 </details>
 
