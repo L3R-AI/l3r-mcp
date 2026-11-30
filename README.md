@@ -18,7 +18,8 @@
 | | Includes |
 |---|---|
 | **Property** | Type, buildings, floors, size, year built, official name, parcel number, a photo, a stable L3R key |
-| **Place** | Census tract and 2020 to 2024 figures; congressional, legislative, school districts |
+| **Place** | Census tract and 2020 to 2024 figures; congressional, legislative, school districts and who holds each seat |
+| **Schools** | Zoned public schools, public and private school facts, colleges |
 | **Zoning** | District from the official map, with its rules and overlays where held |
 | **Map** | The lot among nearby lots, buildings, streets, zoning |
 | **Risk and site** | FEMA hazard ratings, EPA cleanup sites, wetlands, protected areas, sewer |
@@ -127,6 +128,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | City&nbsp;records | [`city_hall_for_place`](docs/tools.md#city_hall_for_place), [`municipal_for_property`](docs/tools.md#municipal_for_property), [`projects_for_property`](docs/tools.md#projects_for_property), [`ordinances_for_place`](docs/tools.md#ordinances_for_place), [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place), [`affordable_for_place`](docs/tools.md#affordable_for_place), [`developments_for_place`](docs/tools.md#developments_for_place), [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place), [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) |
 | Energy&nbsp;and&nbsp;facilities | [`energy_service_for_property`](docs/tools.md#energy_service_for_property), [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property), [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place), [`energy_plant_history`](docs/tools.md#energy_plant_history), [`electricity_state_profile`](docs/tools.md#electricity_state_profile), [`grid_demand_mix`](docs/tools.md#grid_demand_mix), [`grid_interchange`](docs/tools.md#grid_interchange), [`coal_shipments`](docs/tools.md#coal_shipments), [`mineral_production`](docs/tools.md#mineral_production), [`lookup_facility`](docs/tools.md#lookup_facility), [`data_center_projects`](docs/tools.md#data_center_projects) |
 | Area&nbsp;and&nbsp;coverage | [`census_for_area`](docs/tools.md#census_for_area), [`coverage_for_county`](docs/tools.md#coverage_for_county), [`list_reference_data`](docs/tools.md#list_reference_data) |
+| Schools | `schools_for_property`, `school_lookup` |
 
 <details>
 <summary>Tool details</summary>
@@ -138,7 +140,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`lookup_property`](docs/tools.md#lookup_property) | Property type, building facts, parcel and location for an address. |
 | [`show_property_map`](docs/tools.md#show_property_map) | Map picture of the lot with nearby buildings, streets and zoning. |
 | [`show_property_photo`](docs/tools.md#show_property_photo) | Street photo of the property, or an aerial of the lot. |
-| [`districts_for_property`](docs/tools.md#districts_for_property) | House, state legislature and school districts for a property. |
+| [`districts_for_property`](docs/tools.md#districts_for_property) | House, state legislature and school districts, and who holds each seat. |
 | **Zoning** | |
 | [`zoning_for_property`](docs/tools.md#zoning_for_property) | Zoning district from the official map, with its rules where held. |
 | [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 185 cities. |
@@ -147,14 +149,14 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`site_screen_for_property`](docs/tools.md#site_screen_for_property) | Wetlands, protected areas, contamination and sewer service. |
 | [`nearby_for_property`](docs/tools.md#nearby_for_property) | Utilities, transport, energy, schools and EV charging nearby. |
 | **City records** | |
-| [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, decisions, boards and town budgets for a city. |
+| [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, votes, boards and budgets for a city, with year-over-year and per-resident figures. |
 | [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides. |
 | [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area. |
 | [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 13 more cities. |
 | [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place) | Search the code of about 500 cities and counties. |
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
 | [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF and NYC. |
-| [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF and NYC. |
+| [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF, NYC and 14 more cities. |
 | [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs and their history, for SF and NYC. |
 | **Energy and facilities** | |
 | [`energy_service_for_property`](docs/tools.md#energy_service_for_property) | Grid, electric utility, retail supplier and gas utility. |
@@ -172,6 +174,9 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area. |
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county. |
 | [`list_reference_data`](docs/tools.md#list_reference_data) | Ranked lists of seaports, risk tracts or power plants. |
+| **Schools** | |
+| `schools_for_property` | Zoned and nearby public schools, private schools and colleges for an address. |
+| `school_lookup` | A public or private school or college by name. |
 
 </details>
 
@@ -256,10 +261,11 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Officials&nbsp;and&nbsp;budgets | About 220 more cities, towns and counties, including Atlanta, Baltimore, Jacksonville, Memphis, Miami, Oklahoma City, Philadelphia, San Antonio, San Diego and Seattle |
 | Votes&nbsp;by&nbsp;member | Austin, Chicago, Columbus, Corpus Christi, Dallas, League City, Los Angeles, New York City, Plano, Portland, Round Rock, San Francisco |
 | Ordinances | San Francisco, New York City (with agency rules), Seattle, Denver, Dallas, Boston, Oakland, Pittsburgh, Columbus, Cleveland, El Paso, Plano, Corpus Christi, Round Rock and League City, read daily |
-| Rezonings | San Francisco and New York City; Austin and Chicago on property cards |
+| Rezonings | San Francisco, New York City, Austin, Chicago, Dallas, Columbus, Plano, Round Rock, League City, Corpus Christi, Seattle, Denver, Oakland, Pittsburgh, Cleveland, El Paso |
 | Landmarks | San Francisco and New York City; National Register listings nationwide |
 | Energy&nbsp;use | New York City, San Francisco, Los Angeles, Seattle, Chicago, Denver, Philadelphia, Washington DC |
 | Tax&nbsp;rates | Texas, Florida, Maryland, New Jersey, Tennessee |
+| Budgets | About 125 cities and towns; year-over-year and per resident; payroll by department for San Francisco, Los Angeles, New York City, Chicago, Seattle |
 | Development | On property cards and development areas: Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Houston, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Palo Alto, Philadelphia, Portland, San Antonio, San Diego, Seattle, Washington DC. Citywide lists by stage (`developments_for_place`): San Francisco, New York City |
 
 </details>
