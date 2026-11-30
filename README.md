@@ -119,45 +119,34 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 ## Tools
 
-<details open>
-<summary>Property</summary>
+| Group | Tools |
+|---|---|
+| Property | [`property_profile`](docs/tools.md#property_profile), [`lookup_property`](docs/tools.md#lookup_property), [`show_property_map`](docs/tools.md#show_property_map), [`show_property_photo`](docs/tools.md#show_property_photo), [`districts_for_property`](docs/tools.md#districts_for_property) |
+| Zoning | [`zoning_for_property`](docs/tools.md#zoning_for_property), [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) |
+| Risk and site | [`hazards_for_property`](docs/tools.md#hazards_for_property), [`site_screen_for_property`](docs/tools.md#site_screen_for_property), [`nearby_for_property`](docs/tools.md#nearby_for_property) |
+| City records | [`city_hall_for_place`](docs/tools.md#city_hall_for_place), [`municipal_for_property`](docs/tools.md#municipal_for_property), [`projects_for_property`](docs/tools.md#projects_for_property), [`ordinances_for_place`](docs/tools.md#ordinances_for_place), [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place), [`affordable_for_place`](docs/tools.md#affordable_for_place), [`developments_for_place`](docs/tools.md#developments_for_place), [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place), [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) |
+| Energy and facilities | [`energy_service_for_property`](docs/tools.md#energy_service_for_property), [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property), [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place), [`energy_plant_history`](docs/tools.md#energy_plant_history), [`electricity_state_profile`](docs/tools.md#electricity_state_profile), [`grid_demand_mix`](docs/tools.md#grid_demand_mix), [`grid_interchange`](docs/tools.md#grid_interchange), [`coal_shipments`](docs/tools.md#coal_shipments), [`mineral_production`](docs/tools.md#mineral_production), [`lookup_facility`](docs/tools.md#lookup_facility), [`data_center_projects`](docs/tools.md#data_center_projects) |
+| Area and coverage | [`census_for_area`](docs/tools.md#census_for_area), [`coverage_for_county`](docs/tools.md#coverage_for_county), [`list_reference_data`](docs/tools.md#list_reference_data) |
+
+<details>
+<summary>Tool details</summary>
 
 | Tool | Returns |
 |---|---|
+| **Property** | |
 | [`property_profile`](docs/tools.md#property_profile) | Everything about a property in one card. |
 | [`lookup_property`](docs/tools.md#lookup_property) | Property type, building facts, parcel and location for an address. |
 | [`show_property_map`](docs/tools.md#show_property_map) | Map picture of the lot with nearby buildings, streets and zoning. |
 | [`show_property_photo`](docs/tools.md#show_property_photo) | Street photo of the property, or an aerial of the lot. |
 | [`districts_for_property`](docs/tools.md#districts_for_property) | House, state legislature and school districts for a property. |
-
-</details>
-
-<details>
-<summary>Zoning</summary>
-
-| Tool | Returns |
-|---|---|
+| **Zoning** | |
 | [`zoning_for_property`](docs/tools.md#zoning_for_property) | Zoning district from the official map, with its rules where held. |
 | [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 185 cities. |
-
-</details>
-
-<details>
-<summary>Risk and site</summary>
-
-| Tool | Returns |
-|---|---|
+| **Risk and site** | |
 | [`hazards_for_property`](docs/tools.md#hazards_for_property) | FEMA hazard ratings and EPA cleanup sites within a mile. |
 | [`site_screen_for_property`](docs/tools.md#site_screen_for_property) | Wetlands, protected areas, contamination and sewer service. |
 | [`nearby_for_property`](docs/tools.md#nearby_for_property) | Utilities, transport, energy, schools and EV charging nearby. |
-
-</details>
-
-<details>
-<summary>City records</summary>
-
-| Tool | Returns |
-|---|---|
+| **City records** | |
 | [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, decisions, boards and town budgets for a city. |
 | [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides. |
 | [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area. |
@@ -167,14 +156,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF and NYC. |
 | [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF and NYC. |
 | [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs and their history, for SF and NYC. |
-
-</details>
-
-<details>
-<summary>Energy and facilities</summary>
-
-| Tool | Returns |
-|---|---|
+| **Energy and facilities** | |
 | [`energy_service_for_property`](docs/tools.md#energy_service_for_property) | Grid, electric utility, retail supplier and gas utility. |
 | [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property) | A building's energy and emissions against its peers. |
 | [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Energy benchmarking and Local Law 97 across NYC or SF. |
@@ -186,21 +168,12 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`mineral_production`](docs/tools.md#mineral_production) | Mineral output and revenue from federal and tribal lands. |
 | [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, airport, port or hospital by name or ID. |
 | [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked. |
-
-</details>
-
-<details>
-<summary>Area and coverage</summary>
-
-| Tool | Returns |
-|---|---|
+| **Area and coverage** | |
 | [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area. |
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county. |
 | [`list_reference_data`](docs/tools.md#list_reference_data) | Ranked lists of seaports, risk tracts or power plants. |
 
 </details>
-
-All tools are read-only. Schemas and example responses are in the [tools reference](docs/tools.md).
 
 ## Coverage & limits
 
