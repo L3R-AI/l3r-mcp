@@ -37,7 +37,7 @@ https://mcp.l3r.io/mcp
 
 ### Claude
 
-Add from [connector directory](https://claude.ai/directory/l3r), or add a custom connector with URL.
+Add from [connector directory](https://claude.ai/directory/l3r) (listing description pending update), or add a custom connector with URL.
 
 #### Claude Code
 
