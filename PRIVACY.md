@@ -1,6 +1,6 @@
 # Privacy policy
 
-L3R MCP server (https://mcp.l3r.io/mcp). Effective 8 November 2026.
+L3R MCP server (https://mcp.l3r.io/mcp). Effective November 8, 2026.
 
 ## What we collect
 

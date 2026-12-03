@@ -46,7 +46,7 @@ show as is, and the full answer as JSON in `structuredContent`. No tool calls a 
 | [`housing_programs_for_place`](#housing_programs_for_place) | Housing incentive and exemption programs for a city, and how the law changed them | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`elections_for_place`](#elections_for_place) | Election results for a place | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 
-Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on 8 November 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on 11 November 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on 12 November 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on 17 November 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on 25 November 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on 30 November 2026. Each
+Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on November 8, 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on November 11, 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on November 12, 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on November 17, 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on November 25, 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on November 30, 2026. Each
 passed the server's own answer gates: a key allowlist at every depth, a guard against owner, holder and contact fields,
 and a size cap. Nothing was edited by hand.
 
@@ -580,8 +580,6 @@ In a density bonus district (eligible): DDB400 (Downtown density bonus 400) (zon
 From Athena by L3R (PROP-BB7EE15E11E023427CB). Sources: City of Austin zoning map, Austin City Code, Title 25, City of Austin council voting record.
 
 _Not a zoning determination: overlays are named, not applied, and others may apply. Confirm with the city or county._
-
-More: 3drights.com
 ```
 
 
@@ -1189,8 +1187,6 @@ Card:
 _Read at the property's point. Census boundaries drawn for statistics, not a legal determination: the state or local election office places each address. Election offices by state: https://vote.gov/_
 
 From Athena by L3R (PROP-440992A6740C3CD4). Sources: Census TIGER/Line.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -1295,8 +1291,6 @@ Card:
 _Read at the point. Census boundaries drawn for statistics, not a legal determination: the state or local election office places each address. Election offices by state: https://vote.gov/_
 
 From Athena by L3R. Sources: Census TIGER/Line.
-
-More: 3drights.com
 ```
 
 ## `energy_service_for_property`
@@ -1366,8 +1360,6 @@ Card:
 That's the general setup for this location, not a record for this house; the owner's bill shows the actual supplier and plan.
 
 From Athena by L3R (PROP-2B077424A725D5AEC0C). Sources: U.S. EIA Form EIA-861 service territories, via Catalyst Cooperative PUDL (CC BY 4.0), U.S. EIA Form EIA-861 sales, reliability and balancing authorities, via Catalyst Cooperative PUDL (CC BY 4.0), U.S. Energy Information Administration, Form EIA-860 2025.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -1547,8 +1539,6 @@ _Read at the property's point (no screened parcel outline is held for it)._
 _Screening only: not a flood zone determination, wetland delineation, Phase I environmental site assessment or survey. Not being in a mapped flood zone or wetland never means no flood or wetland. Confirm with the agencies before relying on it._
 
 From Athena by L3R (PROP-2B077424A725D5AEC0C). Sources: U.S. Fish and Wildlife Service, National Wetlands Inventory, USGS Protected Areas Database of the United States (PAD-US) 4.1, U.S. EPA Facility Registry Service: remediation sites (SEMS, ACRES, FFDOCKET, BRAC, LUST-ARRA), U.S. EPA RCRA corrective action areas, U.S. EPA UST Finder: leaking underground storage tank releases (national composite of state data, 2018-2021), U.S. EPA ECHO facility records.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -1762,8 +1752,6 @@ _Factual criteria against the stated thresholds only: not a recommendation, surv
 From Athena by L3R (PROP-4E1C236162F4876059B). Sources: U.S. Fish and Wildlife Service, National Wetlands Inventory; USGS Protected Areas Database of the United States 4.1; U.S. EPA Facility Registry Service: remediation sites; U.S. EPA RCRA corrective action areas; U.S. EPA UST Finder: leaking underground storage tank releases; USGS 3D Elevation Program, 1/3 arc-second DEM; U.S. Bureau of Land Management, MLRS mining claims, leases, cases and rights-of-way; U.S. Coast Guard National Response Center, reports since 1990; U.S. EPA ECHO Exporter and ICIS FE&C case downloads; ATSDR public health assessments and health consultations; U.S. EPA ECHO facility records; USACE National Channel Framework, channel reaches; USACE Navigation Data Center, navigation facilities; U.S. Census Bureau; North American Rail Network via BTS NTAD; FAA airports via BTS NTAD; USACE principal ports via BTS NTAD; MARAD commercial strategic seaports via BTS NTAD; Intermodal rail terminals; U.S. Energy Information Administration, Form EIA-860 2025; HIFLD; U.S. General Services Administration, Federal Real Property Profile, FY2025.
 
 _Screening only, not a flood, wetland or environmental determination or survey; outside a mapped zone never means no risk. Confirm with the agencies._
-
-More: 3drights.com
 ```
 
 ## `data_center_projects`
@@ -1835,8 +1823,6 @@ Card:
 _Shown only from official records (permits, zoning and land-use cases, utility dockets, incentive approvals, environmental and air permits, EIS notices, interconnection or large-load lists), each dated and linked. News, press releases and company announcements never count. A project not listed here may still exist._
 
 From Athena by L3R. Sources: Official public records, linked.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -1932,8 +1918,6 @@ No data center project with an official record is held within 15 mi.
 _Shown only from official records (permits, zoning and land-use cases, utility dockets, incentive approvals, environmental and air permits, EIS notices, interconnection or large-load lists), each dated and linked. News, press releases and company announcements never count. A project not listed here may still exist._
 
 From Athena by L3R (PROP-0141F3838A29AA9C3D4). Sources: Official public records, linked.
-
-More: 3drights.com
 ```
 
 ## `energy_plant_history`
@@ -1998,8 +1982,6 @@ Card:
 - Fuel mix (2025-09 to 2026-08): Subbituminous Coal 82%, Natural Gas 18%
 
 From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-860M to 2026-08; EIA-923 monthly to 2026-08; EIA-923 annual to 2025.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -2274,8 +2256,6 @@ Card:
 - By fuel: natural gas 138.5, coal 74.9, petroleum 0.3 million t
 
 From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-861M to 2026-08; EIA-861 to 2025; State Electricity Profiles to 2025.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -2628,8 +2608,6 @@ Card:
 - Generation by fuel, 24 hours to 2026-11-08 23:00 (UTC-6): natural gas 58%, coal 18%, wind 10%, nuclear 8%, solar 7%, hydro 0%
 
 From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-930 demand to 2026-11-11 05:00 UTC; EIA-930 by fuel to 2026-11-09 07:00 UTC.
-
-More: 3drights.com
 ```
 
 ## `grid_interchange`
@@ -2690,8 +2668,6 @@ Card:
 - Last 24 hours by neighbor: SWPP -7,709 MWh; CEN 56 MWh
 
 From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-930 interchange to 2026-11-09 04:00 UTC.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -2992,8 +2968,6 @@ Card:
   - MSHA 4800732 (WY, Powder River Basin): 75,581 tons, Subbituminous, rail, supplier BLUEGRASS COMMODITIES LP
 
 From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-923 coal receipts to 2025.
-
-More: 3drights.com
 ```
 
 <details><summary>Full JSON</summary>
@@ -3328,8 +3302,6 @@ _County FIPS 51107._
 _Not held means L3R does not hold it yet, never that it does not exist. Every county also has FEMA National Risk Index tract ratings, Census figures and nearby infrastructure._
 
 From Athena by L3R.
-
-More: 3drights.com
 ```
 
 Structured content:
@@ -3414,8 +3386,6 @@ _County FIPS 48245._
 _Not held means L3R does not hold it yet, never that it does not exist. Every county also has FEMA National Risk Index tract ratings, Census figures and nearby infrastructure._
 
 From Athena by L3R.
-
-More: 3drights.com
 ```
 
 ## `list_reference_data`
@@ -3477,8 +3447,6 @@ _3 listed (BTS National Transportation Atlas)._
 3. San Diego, CA
 
 From Athena by L3R. Sources: BTS National Transportation Atlas (U.S. Government work).
-
-More: 3drights.com
 ```
 
 **Power plants by fuel**
@@ -3499,8 +3467,6 @@ _2, largest first; EIA generator inventory 2026-08._
 2. Comanche Peak (EIA 6145): nuclear, 2,430 MW, Somervell County, operated by Luminant Generation Company LLC
 
 From Athena by L3R. Sources: U.S. Energy Information Administration (public domain).
-
-More: 3drights.com
 ```
 
 Structured content:
@@ -3833,8 +3799,6 @@ _Base-district rules from compiled districts only: overlays and special-district
 From Athena by L3R. Sources: Austin City Code, Title 25.
 
 _Not a zoning determination. Confirm with the city._
-
-More: 3drights.com
 ```
 
 (Two of the seven rows are shown.)
@@ -3904,8 +3868,6 @@ _Federal and tribal lands only: ONRR reports production and revenue from federal
 - ONRR prints Native American (tribal) production for the nation only (state US), not by state or county.
 
 From Athena by L3R. Sources: Office of Natural Resources Revenue (ONRR): calendar-year production and revenue to 2025.
-
-More: 3drights.com
 ```
 
 ---
@@ -4022,8 +3984,6 @@ _Official list: [legistar.council.nyc.gov/Legislation.aspx](https://legistar.cou
 From Athena by L3R. Sources: NYC Council.
 
 _Legislative records, not legal advice: the enacted ordinance governs; check the city's official record before relying on it._
-
-More: 3drights.com
 ```
 
 ---
@@ -4072,8 +4032,6 @@ _section 503: 1 matching section in the housing part; 1–1 shown._
 From Athena by L3R. Sources: [Ordinance PDF](https://media.api.sf.gov/documents/o0234-26.pdf), and code text via American Legal Publishing (city codifier). Checked against new ordinances Nov 24.
 
 _Law text only, not legal advice: the official code governs; check the current code before relying on it._
-
-More: 3drights.com
 ```
 
 ---
@@ -4169,8 +4127,6 @@ _95 more: page 2._
 _Stages are the city's own status words on one scale. Units are proposed units; affordable units as the city's records count them. Owners, applicants, sponsors and contacts are not shown. DBI permits are cited by number._
 
 From Athena by L3R. Sources: SF Planning Development Pipeline; SF Planning project records; SF DBI building permits; DataSF (PDDL).
-
-More: 3drights.com
 ```
 
 ---
@@ -4302,8 +4258,6 @@ _95 more: ask for page 2, or narrow with kind, status or a borough._
 _Stages are the city's own steps on one scale. Lots are those the record lists. Applicants and owners are not shown; landmarks by their official names. Community Board, Borough President and City Planning Commission recommendations are not in NYC Open Data._
 
 From Athena by L3R. Sources: NYC Council land use votes; NYC DCP Zoning Application Portal (NYC Open Data); NYC Open Data, used under the NYC.gov Terms of Use (https://www.nyc.gov/main/terms-of-use) and the Open Data Law (Local Law 11 of 2012).
-
-More: 3drights.com
 ```
 
 ---
@@ -4368,8 +4322,6 @@ _Site EUI down 26% since 2019 (80.6 to 59.9 in 2025). Years reported: 2019–202
 _ENERGY STAR runs 1 to 100 (50 is the national median; 75 or more can be certified). Site EUI is the energy a building uses per sq ft in a year (kBtu); GHG intensity is its emissions per sq ft (kg CO2e). Lower EUI and GHG are better._
 
 From Athena by L3R (PROP-D168D2CBF662B6AB). Sources: NYC LL84 (NYC Open Data); DOB Covered Buildings List FY2026 (nyc.gov); 1 RCNY 103-14 emissions factors; EPA Greenhouse Gas Equivalencies; NYC Open Data and nyc.gov, used under the NYC.gov Terms of Use (https://www.nyc.gov/main/terms-of-use).
-
-More: 3drights.com
 ```
 
 ---
@@ -4433,8 +4385,6 @@ _Median site EUI down 29% since 2018 (46.1 to 32.9 in 2025). Totals add the repo
 _ENERGY STAR runs 1 to 100 (50 is the national median; 75 or more can be certified). Site EUI is the energy a building uses per sq ft in a year (kBtu); GHG intensity is its emissions per sq ft (kg CO2e). Lower EUI and GHG are better._
 
 From Athena by L3R. Sources: SF EBO; EPA Greenhouse Gas Equivalencies; DataSF (PDDL).
-
-More: 3drights.com
 ```
 
 ---
@@ -4533,8 +4483,6 @@ _Sanborn: 119 atlases of this city at the Library of Congress; 113 more not list
 Not held: a HABS/HAER/HALS survey of this lot.
 
 From Athena by L3R (PROP-B36317DB9E3B0674). Sources: USGS Historical Topographic Map Collection; Library of Congress Sanborn Maps Collection; NYC PLUTO; NYC Landmarks Preservation Commission; NYC DOB job filings and certificates of occupancy (NYC Open Data).
-
-More: 3drights.com
 ```
 
 ## `contamination_for_county`
@@ -4595,8 +4543,6 @@ Card:
 - Not shown: state cancer cluster investigations (no state list is held as data yet).
 
 From Athena by L3R. Sources: U.S. Coast Guard National Response Center, reports since 1990; U.S. EPA ECHO Exporter and ICIS FE&C case downloads.
-
-More: 3drights.com
 ```
 
 ## `public_lands_for_place`
@@ -4665,8 +4611,6 @@ _Records as of Nov 30, 2026, published since Nov 28, 2023._
 From Athena by L3R. Sources: Federal Register; Hansen/UMD/Google/USGS/NASA Global Forest Change 2000-2024 (v1.12) (CC BY 4.0); USGS Protected Areas Database of the United States 4.1.
 
 _Records as published by the agencies and Congress; a record not shown may still exist (only records naming a unit within 10 mi or the county are placed). Not legal advice._
-
-More: 3drights.com
 ```
 
 ## `school_lookup`

@@ -16,7 +16,7 @@
 | **Property** | Type, buildings, floors, size, year built, official name, parcel number, a photo, a stable L3R key |
 | **History** | Old maps, Sanborn atlases, historic surveys, landmarks, permits over time |
 | **Place** | Census tract and 2020 to 2024 figures, districts, who holds each seat, mayor, election results |
-| **Schools** | Zoned public schools, private schools, colleges, addresses, test results, ratings, endowments |
+| **Schools** | Zoned public schools, private schools, colleges, addresses, test results, state accountability ratings, endowments |
 | **Zoning** | District from the official map, with its rules and overlays where held |
 | **Map** | The lot among nearby lots, buildings, streets, zoning |
 | **Risk and site** | FEMA hazard ratings, cleanup sites, spills, enforcement, wetlands, protected areas, sewer, shipyard criteria |

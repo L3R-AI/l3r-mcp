@@ -1,6 +1,6 @@
 # Terms of use
 
-L3R MCP server (https://mcp.l3r.io/mcp). Effective 8 November 2026.
+L3R MCP server (https://mcp.l3r.io/mcp). Effective November 8, 2026.
 
 These terms cover the use of L3R's MCP server, directly or through an AI assistant. L3R, Inc. ("L3R") provides the
 service. By calling it, or by connecting it to an assistant that calls it, you accept these terms.
@@ -19,7 +19,7 @@ means L3R does not hold it, not that it does not exist. L3R does not check resul
 
 ## 3. AI assistants
 
-The service is built to be called by AI assistants. An assistant may summarise, reword or combine a result with
+The service is built to be called by AI assistants. An assistant may summarize, reword or combine a result with
 other information, and it can get things wrong in doing so. L3R is responsible only for the result the service
 returns, not for how an assistant or any other third party presents, interprets or acts on it. Check the result
 itself, and its sources, before relying on it.
@@ -56,7 +56,8 @@ a person or a group, including under fair housing laws.
 
 You may not use the service to identify, locate, contact or harass a person. You may not use it to try to
 re-identify anyone from Census figures. You may not use it in any way that breaks the law or the terms of the
-public sources it draws on.
+public sources it draws on. U.S. export and sanctions laws apply. Access from comprehensively
+sanctioned countries is blocked.
 
 ## 9. Availability
 
