@@ -1,6 +1,6 @@
 <h1 align="center"><img src="assets/l3r-icon.png" alt="" width="40" height="40" align="absmiddle"> L3R MCP Server</h1>
 
-<p align="center">Ask about US property, cities, energy, trade and the economy. No account required.</p>
+<p align="center">Ask about US property, cities, energy, trade, and the economy. No account required.</p>
 
 <p align="center">
   <a href="https://claude.ai/directory/l3r"><img src="https://img.shields.io/badge/Add_to_Claude-000000?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"></a>
