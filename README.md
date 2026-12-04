@@ -20,15 +20,15 @@
 | **Schools** | Zoned public schools, private schools, colleges, addresses, test results, state accountability ratings, endowments |
 | **Zoning** | District from the official map, with its rules and overlays where held |
 | **Map** | The lot among nearby lots, buildings, streets, zoning |
-| **Risk and site** | FEMA hazard ratings, cleanup sites, spills, enforcement, wetlands, protected areas, sewer, shipyard criteria |
-| **Public land** | Federal land sales, exchanges, leases and projects nearby |
+| **Risk&nbsp;and&nbsp;site** | FEMA hazard ratings, cleanup sites, spills, enforcement, wetlands, protected areas, sewer, shipyard criteria |
+| **Public&nbsp;land** | Federal land sales, exchanges, leases and projects nearby |
 | **Nearby** | Water, roads, rail, ports and trade, docks, airports, drone rules, power plants, mines and claims, offshore wind, fuel, EV charging, museums, libraries, who runs the power, gas, water, roads, airport, port and hospital |
 | **Energy** | Grid, utilities, gas utility territories, plant output, prices in about 45 states, daily oil and gas spot prices, solar at the address, demand, power flows, queues, planned plants, FERC filings, offshore wind leases, electricity by country, building benchmarking |
-| **Data centers** | Projects backed by permits, zoning cases and other official records |
+| **Data&nbsp;centers** | Projects backed by permits, zoning cases and other official records |
 | **Industry** | Chip fabs with their CHIPS Act awards, AI campuses, defense plants, national labs, shipyards, industrial sites by industry, BEA output by industry, companies' filings and sites, FDA drug establishments, DOE clean energy investments |
-| **Supply chain** | Ports and containers, ships, rail service and carloads, air routes, river freight and water levels, border crossings, the Panama Canal, the National Transportation Atlas, disruptions |
-| **Markets and economy** | Rates and liquidity, federal debt and budget, a debt clock of dated official figures, people, BEA, USDA crops and markets, drought, minerals, credit, countries |
-| **City records** | Permits, council votes, ordinances, city codes, budgets, payroll, development, housing, tax rates |
+| **Supply&nbsp;chain** | Ports and containers, ships, rail service and carloads, air routes, river freight and water levels, border crossings, the Panama Canal, the National Transportation Atlas, disruptions |
+| **Markets&nbsp;and&nbsp;economy** | Rates and liquidity, federal debt and budget, a debt clock of dated official figures, people, BEA, USDA crops and markets, drought, minerals, credit, countries |
+| **City&nbsp;records** | Permits, council votes, ordinances, city codes, budgets, payroll, development, housing, tax rates |
 
 Each answer is a short Markdown card plus the full JSON.
 
@@ -73,9 +73,9 @@ Add URL as a streamable HTTP server:
 |---|---|
 | ChatGPT | The [app directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd22d6fe608191a1e63fb4ef81b969), or Settings → Apps → Advanced → Developer mode, then create an app with the URL and no authentication |
 | Cursor | `~/.cursor/mcp.json`, or the button above |
-| VS Code | The button above, or `.vscode/mcp.json` |
+| VS&nbsp;Code | The button above, or `.vscode/mcp.json` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
-| Gemini CLI | `~/.gemini/settings.json` |
+| Gemini&nbsp;CLI | `~/.gemini/settings.json` |
 | Zed | `settings.json`, under `context_servers` |
 
 </details>
@@ -141,14 +141,14 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | **Zoning** | |
 | [`zoning_for_property`](docs/tools.md#zoning_for_property) | Zoning district from the official map, with its rules where held. |
 | [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 189 cities. |
-| **Risk and site** | |
+| **Risk&nbsp;and&nbsp;site** | |
 | [`contamination_for_county`](docs/tools.md#contamination_for_county) | Spill reports, EPA enforcement and ATSDR health assessments for a county. |
 | [`disruptions`](docs/tools.md#disruptions) | Release reports, reactor trips, grid disturbances, pipeline incidents, low water and disaster declarations in a state or region, by day. |
 | [`hazards_for_property`](docs/tools.md#hazards_for_property) | FEMA hazard ratings, EPA cleanup sites, spills and enforcement within a mile. |
 | [`nearby_for_property`](docs/tools.md#nearby_for_property) | Utilities, transport, rail, docks, airports, energy, fuel, schools, museums, libraries and EV charging nearby. |
 | [`public_lands_for_place`](docs/tools.md#public_lands_for_place) | Federal land sales, exchanges, leases and projects near a place, and bills that name the land. |
 | [`site_screen_for_property`](docs/tools.md#site_screen_for_property) | Wetlands, protected areas, contamination and sewer service; shipyard criteria on request; ERCOT prices, constraints and queues in Texas. |
-| **City records** | |
+| **City&nbsp;records** | |
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
 | [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, votes, boards, mayor, budgets and payroll for a city, with year-over-year and per-resident figures. |
 | [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF, NYC and 21 more cities. |
@@ -158,7 +158,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides. |
 | [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 13 more cities. |
 | [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area. |
-| **Energy and facilities** | |
+| **Energy&nbsp;and&nbsp;facilities** | |
 | [`coal_shipments`](docs/tools.md#coal_shipments) | Coal received at a plant by mine, or shipped from a mine. |
 | [`company_footprint`](docs/tools.md#company_footprint) | A company's recent SEC filings, insider trade totals, the sites federal records name, contracts and notices. |
 | [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked. |
@@ -173,11 +173,11 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`infrastructure_operators`](docs/tools.md#infrastructure_operators) | Who runs the power, gas, water, roads, rail, airport, port and hospital for an address, city or county. |
 | [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, airport, port, spaceport, hospital, museum or library by name or ID. |
 | [`mineral_production`](docs/tools.md#mineral_production) | Mineral output and revenue from federal and tribal lands. |
-| **Markets and trade** | |
+| **Markets&nbsp;and&nbsp;trade** | |
 | [`debt_clock`](docs/tools.md#debt_clock) | Federal debt and the figures around it, each the newest one its publisher printed, with its date. |
 | [`market_signals`](docs/tools.md#market_signals) | Rates, macro, commodities, fiscal, prices, credit, people, drought, agriculture and country figures, dated and credited. |
 | [`supply_chain`](docs/tools.md#supply_chain) | Ports, routes, rail, air, river, border crossings, the Panama Canal, FDA drug establishments and clean energy investments. |
-| **Area and coverage** | |
+| **Area&nbsp;and&nbsp;coverage** | |
 | [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area. |
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county, a state or the US. |
 | [`elections_for_place`](docs/tools.md#elections_for_place) | Certified election results by county, by precinct in Minnesota, North Carolina and New York City, and mayoral races in about 36 large cities. |
@@ -197,9 +197,9 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/coverage-map-dark.png">
-    <img src="assets/coverage-map-light.png" alt="Map of US counties shaded by L3R property coverage: the boldest counties are keyed, grey ones have a county source and are being keyed" width="400">
+    <img src="assets/coverage-map-light.png" alt="Map of US counties shaded by L3R property coverage: the boldest counties are keyed for property lookup" width="400">
   </picture>
-  <br><sub><em>The boldest counties are keyed for property lookup; grey ones have a county source and are being keyed.</em></sub>
+  <br><sub><em>The boldest counties are keyed for property lookup.</em></sub>
 </p>
 
 <details>
