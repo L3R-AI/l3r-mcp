@@ -1,6 +1,6 @@
 <h1 align="center"><img src="assets/l3r-icon.png" alt="" width="40" height="40" align="absmiddle"> L3R MCP Server</h1>
 
-<p align="center">Ask about US property, cities, and energy. No account required.</p>
+<p align="center">Ask about US property, cities, energy, trade, and the economy. No account required.</p>
 
 <p align="center">
   <a href="https://claude.ai/directory/l3r"><img src="https://img.shields.io/badge/Add_to_Claude-000000?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"></a>
@@ -14,19 +14,21 @@
 
 | | Includes |
 |---|---|
-| **Property** | Type, buildings, floors, size, year built, official name, parcel number, a photo, a stable L3R key |
+| **Property** | Type, buildings, floors, size, year built, official name, parcel number, a photo, a stable L3R key; address points with their building where no county parcel is held yet |
 | **History** | Old maps, Sanborn atlases, historic surveys, landmarks, permits over time |
-| **Place** | Census tract and 2020 to 2024 figures, districts, who holds each seat, mayor, election results |
+| **Place** | Census tract and 2020 to 2024 figures, districts, who holds each seat, mayor, election results, parks, health, air, a place's pulse in sections, WARN layoff notices |
 | **Schools** | Zoned public schools, private schools, colleges, addresses, test results, state accountability ratings, endowments |
 | **Zoning** | District from the official map, with its rules and overlays where held |
 | **Map** | The lot among nearby lots, buildings, streets, zoning |
-| **Risk and site** | FEMA hazard ratings, cleanup sites, spills, enforcement, wetlands, protected areas, sewer, shipyard criteria |
-| **Public land** | Federal land sales, exchanges, leases and projects nearby |
-| **Nearby** | Water, roads, rail, ports and trade, docks, airports, drone rules, power plants, mines and claims, offshore wind, fuel, EV charging, museums, libraries |
-| **Energy** | Grid, utilities, plant output, prices, demand, power flows, queues, planned plants, FERC filings, offshore wind leases, electricity by country, building benchmarking |
-| **Data centers** | Projects backed by permits, zoning cases and other official records |
-| **Industry** | Chip fabs with their CHIPS Act awards, AI campuses, defense plants, national labs, shipyards |
-| **City records** | Permits, council votes, ordinances, city codes, budgets, payroll, development, housing, tax rates |
+| **Risk&nbsp;and&nbsp;site** | FEMA hazard ratings, cleanup sites, spills, enforcement, wetlands, protected areas, sewer, shipyard criteria |
+| **Public&nbsp;land** | Federal land sales, exchanges, leases and projects nearby |
+| **Nearby** | Water, roads, rail, ports and trade, docks, airports, drone rules, power plants, mines and claims, offshore wind, fuel, EV charging, museums, libraries, who runs the power, gas, water, roads, airport, port and hospital |
+| **Energy** | Grid, utilities, gas utility territories, plant output, prices in about 45 states, daily oil and gas spot prices, solar at the address, demand, power flows, queues, planned plants, FERC filings, offshore wind leases, electricity by country, building benchmarking |
+| **Data&nbsp;centers** | Projects backed by permits, zoning cases and other official records |
+| **Industry** | Chip fabs with their CHIPS Act awards, AI campuses, defense plants, national labs, shipyards, industrial sites by industry, BEA output by industry, companies' filings and sites, FDA drug establishments, DOE clean energy investments |
+| **Supply&nbsp;chain** | Ports and containers, ships, rail service and carloads, air routes, river freight and water levels, border crossings, the Panama Canal, the National Transportation Atlas, disruptions |
+| **Markets&nbsp;and&nbsp;economy** | Rates and liquidity, federal debt and budget, a debt clock of dated official figures, people, BEA, USDA crops and markets, drought, minerals, credit, countries |
+| **City&nbsp;records** | Permits, council votes, ordinances, city codes, budgets, payroll, development, housing, tax rates |
 
 Each answer is a short Markdown card plus the full JSON.
 
@@ -71,9 +73,9 @@ Add URL as a streamable HTTP server:
 |---|---|
 | ChatGPT | The [app directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd22d6fe608191a1e63fb4ef81b969), or Settings → Apps → Advanced → Developer mode, then create an app with the URL and no authentication |
 | Cursor | `~/.cursor/mcp.json`, or the button above |
-| VS Code | The button above, or `.vscode/mcp.json` |
+| VS&nbsp;Code | The button above, or `.vscode/mcp.json` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
-| Gemini CLI | `~/.gemini/settings.json` |
+| Gemini&nbsp;CLI | `~/.gemini/settings.json` |
 | Zed | `settings.json`, under `context_servers` |
 
 </details>
@@ -100,6 +102,14 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 - **Chip fabs:** "What CHIPS Act award did TSMC's Arizona campus get?"
 - **Offshore wind:** "Which offshore wind leases are off the New Jersey coast?"
 - **Ports:** "What does the Port of Long Beach import, and from where?"
+- **Supply chain:** "How is the Panama Canal's water level, and what draft is allowed?"
+- **Disruptions:** "Were there refinery or pipeline incidents in Texas this week?"
+- **Markets:** "Where are Treasury yields and the Fed's balance sheet this week?"
+- **Debt:** "What is the federal debt, and how much was it a year ago?"
+- **Industry:** "Where are semiconductor plants in the US, and what does the industry add to GDP?"
+- **Company:** "Which sites do federal records name for Nucor?"
+- **Place:** "Give me a pulse of Columbus, Ohio."
+- **Infrastructure:** "Who runs the power, gas and water at 401 Congress Ave in Austin?"
 
 </details>
 
@@ -109,10 +119,11 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 |---|---|
 | Property | [`districts_for_property`](docs/tools.md#districts_for_property), [`history_for_property`](docs/tools.md#history_for_property), [`lookup_property`](docs/tools.md#lookup_property), [`property_profile`](docs/tools.md#property_profile), [`show_property_map`](docs/tools.md#show_property_map), [`show_property_photo`](docs/tools.md#show_property_photo) |
 | Zoning | [`zoning_for_property`](docs/tools.md#zoning_for_property), [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) |
-| Risk&nbsp;and&nbsp;site | [`contamination_for_county`](docs/tools.md#contamination_for_county), [`hazards_for_property`](docs/tools.md#hazards_for_property), [`nearby_for_property`](docs/tools.md#nearby_for_property), [`public_lands_for_place`](docs/tools.md#public_lands_for_place), [`site_screen_for_property`](docs/tools.md#site_screen_for_property) |
+| Risk&nbsp;and&nbsp;site | [`contamination_for_county`](docs/tools.md#contamination_for_county), [`disruptions`](docs/tools.md#disruptions), [`hazards_for_property`](docs/tools.md#hazards_for_property), [`nearby_for_property`](docs/tools.md#nearby_for_property), [`public_lands_for_place`](docs/tools.md#public_lands_for_place), [`site_screen_for_property`](docs/tools.md#site_screen_for_property) |
 | City&nbsp;records | [`affordable_for_place`](docs/tools.md#affordable_for_place), [`city_hall_for_place`](docs/tools.md#city_hall_for_place), [`developments_for_place`](docs/tools.md#developments_for_place), [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place), [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place), [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place), [`municipal_for_property`](docs/tools.md#municipal_for_property), [`ordinances_for_place`](docs/tools.md#ordinances_for_place), [`projects_for_property`](docs/tools.md#projects_for_property) |
-| Energy&nbsp;and&nbsp;facilities | [`coal_shipments`](docs/tools.md#coal_shipments), [`data_center_projects`](docs/tools.md#data_center_projects), [`electricity_state_profile`](docs/tools.md#electricity_state_profile), [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place), [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property), [`energy_plant_history`](docs/tools.md#energy_plant_history), [`energy_service_for_property`](docs/tools.md#energy_service_for_property), [`grid_demand_mix`](docs/tools.md#grid_demand_mix), [`grid_interchange`](docs/tools.md#grid_interchange), [`lookup_facility`](docs/tools.md#lookup_facility), [`mineral_production`](docs/tools.md#mineral_production) |
-| Area&nbsp;and&nbsp;coverage | [`census_for_area`](docs/tools.md#census_for_area), [`coverage_for_county`](docs/tools.md#coverage_for_county), [`elections_for_place`](docs/tools.md#elections_for_place), [`list_reference_data`](docs/tools.md#list_reference_data) |
+| Energy&nbsp;and&nbsp;facilities | [`coal_shipments`](docs/tools.md#coal_shipments), [`company_footprint`](docs/tools.md#company_footprint), [`data_center_projects`](docs/tools.md#data_center_projects), [`electricity_state_profile`](docs/tools.md#electricity_state_profile), [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place), [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property), [`energy_plant_history`](docs/tools.md#energy_plant_history), [`energy_service_for_property`](docs/tools.md#energy_service_for_property), [`grid_demand_mix`](docs/tools.md#grid_demand_mix), [`grid_interchange`](docs/tools.md#grid_interchange), [`industry`](docs/tools.md#industry), [`infrastructure_operators`](docs/tools.md#infrastructure_operators), [`lookup_facility`](docs/tools.md#lookup_facility), [`mineral_production`](docs/tools.md#mineral_production) |
+| Markets&nbsp;and&nbsp;trade | [`debt_clock`](docs/tools.md#debt_clock), [`market_signals`](docs/tools.md#market_signals), [`supply_chain`](docs/tools.md#supply_chain) |
+| Area&nbsp;and&nbsp;coverage | [`census_for_area`](docs/tools.md#census_for_area), [`coverage_for_county`](docs/tools.md#coverage_for_county), [`elections_for_place`](docs/tools.md#elections_for_place), [`list_reference_data`](docs/tools.md#list_reference_data), [`livability_for_place`](docs/tools.md#livability_for_place), [`place_pulse`](docs/tools.md#place_pulse) |
 | Schools | [`school_lookup`](docs/tools.md#school_lookup), [`schools_for_property`](docs/tools.md#schools_for_property) |
 
 <details>
@@ -130,13 +141,14 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | **Zoning** | |
 | [`zoning_for_property`](docs/tools.md#zoning_for_property) | Zoning district from the official map, with its rules where held. |
 | [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 189 cities. |
-| **Risk and site** | |
+| **Risk&nbsp;and&nbsp;site** | |
 | [`contamination_for_county`](docs/tools.md#contamination_for_county) | Spill reports, EPA enforcement and ATSDR health assessments for a county. |
+| [`disruptions`](docs/tools.md#disruptions) | Release reports, reactor trips, grid disturbances, pipeline incidents, low water and disaster declarations in a state or region, by day. |
 | [`hazards_for_property`](docs/tools.md#hazards_for_property) | FEMA hazard ratings, EPA cleanup sites, spills and enforcement within a mile. |
 | [`nearby_for_property`](docs/tools.md#nearby_for_property) | Utilities, transport, rail, docks, airports, energy, fuel, schools, museums, libraries and EV charging nearby. |
 | [`public_lands_for_place`](docs/tools.md#public_lands_for_place) | Federal land sales, exchanges, leases and projects near a place, and bills that name the land. |
 | [`site_screen_for_property`](docs/tools.md#site_screen_for_property) | Wetlands, protected areas, contamination and sewer service; shipyard criteria on request; ERCOT prices, constraints and queues in Texas. |
-| **City records** | |
+| **City&nbsp;records** | |
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
 | [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, votes, boards, mayor, budgets and payroll for a city, with year-over-year and per-resident figures. |
 | [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF, NYC and 21 more cities. |
@@ -146,23 +158,32 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides. |
 | [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 13 more cities. |
 | [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area. |
-| **Energy and facilities** | |
+| **Energy&nbsp;and&nbsp;facilities** | |
 | [`coal_shipments`](docs/tools.md#coal_shipments) | Coal received at a plant by mine, or shipped from a mine. |
+| [`company_footprint`](docs/tools.md#company_footprint) | A company's recent SEC filings, insider trade totals, the sites federal records name, contracts and notices. |
 | [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked. |
 | [`electricity_state_profile`](docs/tools.md#electricity_state_profile) | State electricity prices, sales, customers and CO2. |
 | [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Building energy use, top emitters and Local Law 97 across 13 cities and counties. |
 | [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property) | A building's energy and emissions against its peers. |
 | [`energy_plant_history`](docs/tools.md#energy_plant_history) | Monthly and annual generation and fuel mix for a power plant. |
-| [`energy_service_for_property`](docs/tools.md#energy_service_for_property) | Grid, electric utility, retail supplier and gas utility; queues, retirements and renewables nearby. |
+| [`energy_service_for_property`](docs/tools.md#energy_service_for_property) | Grid, electric utility, retail supplier and gas utility; queues, retirements and renewables nearby; solar at the address and the utility's rates. |
 | [`grid_demand_mix`](docs/tools.md#grid_demand_mix) | Hourly demand, forecast and fuel mix for a grid region. |
 | [`grid_interchange`](docs/tools.md#grid_interchange) | Hourly electricity flows between balancing authorities. |
-| [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, airport, port, hospital, museum or library by name or ID. |
+| [`industry`](docs/tools.md#industry) | An industry's output and inputs, a place's GDP by industry, and industrial sites by industry or state. |
+| [`infrastructure_operators`](docs/tools.md#infrastructure_operators) | Who runs the power, gas, water, roads, rail, airport, port and hospital for an address, city or county. |
+| [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, airport, port, spaceport, hospital, museum or library by name or ID. |
 | [`mineral_production`](docs/tools.md#mineral_production) | Mineral output and revenue from federal and tribal lands. |
-| **Area and coverage** | |
+| **Markets&nbsp;and&nbsp;trade** | |
+| [`debt_clock`](docs/tools.md#debt_clock) | Federal debt and the figures around it, each the newest one its publisher printed, with its date. |
+| [`market_signals`](docs/tools.md#market_signals) | Rates, macro, commodities, fiscal, prices, credit, people, drought, agriculture and country figures, dated and credited. |
+| [`supply_chain`](docs/tools.md#supply_chain) | Ports, routes, rail, air, river, border crossings, the Panama Canal, FDA drug establishments and clean energy investments. |
+| **Area&nbsp;and&nbsp;coverage** | |
 | [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area. |
-| [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county. |
+| [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county, a state or the US. |
 | [`elections_for_place`](docs/tools.md#elections_for_place) | Certified election results by county, by precinct in Minnesota, North Carolina and New York City, and mayoral races in about 36 large cities. |
-| [`list_reference_data`](docs/tools.md#list_reference_data) | Lists: ports and the US-flag fleet, offshore wind leases, mining projects, critical minerals, private schools, electricity by country, risk tracts, power plants and more. |
+| [`list_reference_data`](docs/tools.md#list_reference_data) | Lists: ports and the US-flag fleet, offshore wind leases, mining projects, critical minerals, private schools, electricity by country, risk tracts, power plants, freight, markets, WARN notices and more. |
+| [`livability_for_place`](docs/tools.md#livability_for_place) | Parks, public health, air, toxic releases, housing growth and city spending for a place. |
+| [`place_pulse`](docs/tools.md#place_pulse) | A city or county in sections: budget, people, livability, economy, transport, infrastructure, housing and plans. |
 | **Schools** | |
 | [`school_lookup`](docs/tools.md#school_lookup) | A public or private school or college by name; colleges with endowment and research spending. |
 | [`schools_for_property`](docs/tools.md#schools_for_property) | Zoned and nearby schools and colleges for an address. |
@@ -176,9 +197,9 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/coverage-map-dark.png">
-    <img src="assets/coverage-map-light.png" alt="Map of US counties shaded by L3R property coverage: the boldest counties are keyed, grey ones have a county source and are being keyed" width="400">
+    <img src="assets/coverage-map-light.png" alt="Map of US counties shaded by L3R property coverage: the boldest counties are keyed for property lookup" width="400">
   </picture>
-  <br><sub><em>The boldest counties are keyed for property lookup; grey ones have a county source and are being keyed.</em></sub>
+  <br><sub><em>The boldest counties are keyed for property lookup.</em></sub>
 </p>
 
 <details>
@@ -193,11 +214,13 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Spills | National Response Center reports are first notices, not verified by NRC |
 | History | Sanborn atlases are listed by city; the sheet showing the lot isn't identified |
 | Public&nbsp;land | Federal notices from the last 3 years that name nearby federal land or the county |
-| Energy&nbsp;service | Confirmed where a state map covers the address, otherwise likely |
+| Energy&nbsp;service | Confirmed where a state map covers the address, otherwise likely; gas utility maps for New York, Colorado, Washington, Virginia, Kansas, Utah, New Jersey and California's investor-owned utilities |
 | Districts | Names and numbers only; election offices decide |
 | Elections | General elections from 2020; by county, or by precinct where boundaries are held |
 | Drones | FAA and NPS rules as published; never flight permission |
 | Grid | Hourly figures, refreshed daily, not live |
+| Markets&nbsp;and&nbsp;debt | The newest figure each publisher printed, with its date; no ticking estimates, forecasts or advice |
+| Companies&nbsp;and&nbsp;industry | Sites that federal records name, not every site or business; insiders as totals, never named |
 | City&nbsp;records | Vary by city; see City records below |
 | Local&nbsp;Law&nbsp;97 | An estimate from benchmarking, not a DOB determination |
 | Usage | One address per call; per session up to 600 calls an hour and 3,000 a day, bursts of 120 ([details](https://mcp.l3r.io/limits)) |
@@ -236,11 +259,12 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Fuel&nbsp;and&nbsp;gas | Refineries, petroleum terminals, LNG terminals, gas storage fields, offshore platforms, CO2 storage |
 | Data&nbsp;centers | Data center sites backed by official records |
 | Strategic&nbsp;campuses | CHIPS Act chip fabs, AI campuses, defense plants, national labs |
-| Transport | Airports, ports with trade by commodity, docks and terminals, shipyards, the US-flag fleet, locks, Amtrak stations, intermodal rail terminals, spaceports |
+| Transport | Airports, ports with trade by commodity, docks and terminals, shipyards, the US-flag fleet, locks, Amtrak stations, intermodal rail terminals, spaceports, border crossings, the Panama Canal |
 | Water | Community water systems, wastewater plants, dams |
 | Mining | Mines, quarries and mineral deposits; BLM mining claims, MSHA mine records, federal permitting status |
 | Public | Public schools, hospitals, museums, public libraries, federal property |
 | Emissions | Toxics release and greenhouse gas reporting facilities |
+| Industrial&nbsp;sites | Sites federal records name, joined across registries into one facility spine with their industry; FDA-registered drug establishments |
 | Towers | Antenna structures |
 | Venues | Stadiums and arenas, with home teams |
 
@@ -297,6 +321,8 @@ Where Census figures appear, also show:
 
 > This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.
 
+Where an answer carries another notice, show it too: FEMA's National Risk Index statement, the building outline notice ("Building outline: Overture Maps (ODbL)"), NJDEP's disclaimer on New Jersey gas territories, and the IMF World Economic Outlook edition on country figures.
+
 Full credits are in each answer's `attribution` field.
 
 </details>
@@ -306,7 +332,7 @@ Full credits are in each answer's `attribution` field.
 
 | Data | Sources |
 |---|---|
-| Parcels&nbsp;and&nbsp;buildings | County assessors, state GIS offices, city open data, USA Structures (CC BY 4.0) |
+| Parcels&nbsp;and&nbsp;buildings | County assessors, state GIS offices, city open data, USA Structures (CC BY 4.0), USDOT National Address Database, state 911 address points, building outline area from Overture Maps (ODbL) |
 | Building&nbsp;names | City landmark commissions, National Register of Historic Places, GSA |
 | Zoning | City and county maps and codes |
 | Permits | City and county building departments and open data portals |
@@ -316,7 +342,8 @@ Full credits are in each answer's `attribution` field.
 | History | Library of Congress (Sanborn maps, HABS/HAER/HALS), USGS Historical Topographic Maps, city permit records |
 | Public&nbsp;land | Federal Register, EPA EIS notices, congress.gov, USGS PAD-US, Hansen/UMD/Google/USGS/NASA tree cover loss (CC BY 4.0) |
 | Nearby | EIA, EPA, FAA, FRA, FHWA, NHTSA, USACE, NCES, CMS, IMLS, DOE AFDC (NLR data, no endorsement implied) |
-| Energy | EIA (public domain) and via Catalyst Cooperative PUDL (CC BY 4.0); FERC; ERCOT; NYISO; NREL; IRENA (with credit); WRI Aqueduct 4.0 (CC BY 4.0) |
+| Energy | EIA (public domain) and via Catalyst Cooperative PUDL (CC BY 4.0); daily spot prices U.S. EIA (source: LSEG); FERC; ERCOT; NYISO; PJM; CAISO; SPP; ISO-NE; NLR, formerly NREL (no endorsement implied); IRENA (with credit); WRI Aqueduct 4.0 (CC BY 4.0) |
+| Gas&nbsp;utility&nbsp;territories | New York DPS, Colorado OIT, Washington UTC, Virginia SCC, Kansas KCC (DASC), Utah UGRC (CC BY 4.0), NJDEP GIS with the NJ Board of Public Utilities (with NJDEP's disclaimer), California CPUC |
 | Data&nbsp;centers | Official public records, each linked: permits, zoning cases, utility and state commission filings, air and water permits |
 | City&nbsp;records | City councils, clerks and Legistar records, budgets, planning and landmark commissions |
 | Elections | States' certified returns via MIT Election Data and Science Lab (CC0); city and county election offices for mayoral races; NYC election districts from DCP |
@@ -325,7 +352,11 @@ Full credits are in each answer's `attribution` field.
 | Development&nbsp;and&nbsp;parks | City building, planning and parks departments |
 | Energy&nbsp;benchmarking | City building energy disclosure programs, EPA |
 | Minerals | Office of Natural Resources Revenue, USGS, BLM mining claims and plans, MSHA, the federal permitting dashboard (FAST-41) |
-| Ports&nbsp;and&nbsp;shipping | Census foreign trade by port, USACE, MARAD, NOAA AIS vessel traffic |
+| Ports&nbsp;and&nbsp;shipping | Census foreign trade by port, USACE, MARAD, NOAA AIS vessel traffic, BTS National Transportation Atlas, Panama Canal Authority |
+| Supply&nbsp;chain | BTS, Surface Transportation Board, railroads' weekly carload reports (with credit), USGS and NOAA water levels, USDA AMS, BTS border crossing and T-100 air traffic data, FDA, DOE Clean Energy Investment Map |
+| Disruptions | NRC event reports, DOE-417 disturbance reports, PHMSA, National Response Center and TCEQ release reports, FEMA disaster declarations |
+| Markets&nbsp;and&nbsp;economy | U.S. Treasury, Federal Reserve Board, Federal Reserve Bank of New York, CBO, BEA, Census, Department of Labor, CFTC, USDA (WASDE, NASS, AMS Market News), U.S. Drought Monitor (NDMC, USDA, NOAA), CMS, World Bank World Development Indicators and Pink Sheet (CC BY 4.0), IMF World Economic Outlook (with its edition) |
+| Companies | SEC EDGAR, USAspending, state labor agencies' WARN notices |
 | Offshore&nbsp;wind | BOEM leases and planning areas, Federal Register |
 | Strategic&nbsp;campuses | Commerce CHIPS Program Office, DoD and DOE site records, EPA facility records, state utility commissions |
 | Schools | U.S. Department of Education (NCES, EDFacts, College Scorecard, IPEDS), NSF HERD, state education agencies |

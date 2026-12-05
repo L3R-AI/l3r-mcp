@@ -20,9 +20,9 @@ show as is, and the full answer as JSON in `structuredContent`. No tool calls a 
 | [`grid_demand_mix`](#grid_demand_mix) | Hourly electricity demand and fuel mix by balancing authority (EIA-930) | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`grid_interchange`](#grid_interchange) | Electricity interchange between balancing authorities (EIA-930) | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`coal_shipments`](#coal_shipments) | Coal shipments from mines to power plants (EIA) | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
-| [`lookup_facility`](#lookup_facility) | Look up a US facility (plant, data center, airport, port, water system and more) | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
-| [`coverage_for_county`](#coverage_for_county) | What L3R holds for a US county | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
-| [`list_reference_data`](#list_reference_data) | Ranked lists from public reference data (ports, FEMA risk tracts, power plants) | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`lookup_facility`](#lookup_facility) | Look up a US facility (plant, data center, airport, port, water system, spaceport and more) | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`coverage_for_county`](#coverage_for_county) | What L3R covers: a county, a state or the US | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`list_reference_data`](#list_reference_data) | Ranked lists from public reference data (ports, FEMA risk tracts, power plants and more) | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`show_property_map`](#show_property_map) | Show a property's map | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`city_hall_for_place`](#city_hall_for_place) | What's happening at city hall | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`projects_for_property`](#projects_for_property) | Planning and entitlement cases at a property | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
@@ -45,8 +45,17 @@ show as is, and the full answer as JSON in `structuredContent`. No tool calls a 
 | [`schools_for_property`](#schools_for_property) | Schools for a US property or point | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`housing_programs_for_place`](#housing_programs_for_place) | Housing incentive and exemption programs for a city, and how the law changed them | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`elections_for_place`](#elections_for_place) | Election results for a place | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`disruptions`](#disruptions) | Disruptions in a state or region | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`company_footprint`](#company_footprint) | Company footprint | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`industry`](#industry) | Industry by NAICS or place | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`infrastructure_operators`](#infrastructure_operators) | Who runs the infrastructure | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`market_signals`](#market_signals) | Market signals by topic | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`debt_clock`](#debt_clock) | Debt clock: dated official figures | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`supply_chain`](#supply_chain) | Supply chain: ports, rail, air, river, border | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`place_pulse`](#place_pulse) | Place pulse for a city or county | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
+| [`livability_for_place`](#livability_for_place) | Livability: parks, health, environment, housing and spending for a US place | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 
-Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on November 8, 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on November 11, 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on November 12, 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on November 17, 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on November 25, 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on November 30, 2026. Each
+Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on November 8, 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on November 11, 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on November 12, 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on November 17, 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on November 25, 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on November 30, 2026. The sections for `disruptions`, `company_footprint`, `industry`, `infrastructure_operators`, `market_signals`, `debt_clock`, `supply_chain`, `place_pulse` and `livability_for_place`, added on December 4, 2026, give each tool's description and input. Each
 passed the server's own answer gates: a key allowlist at every depth, a guard against owner, holder and contact fields,
 and a size cap. Nothing was edited by hand.
 
@@ -86,6 +95,15 @@ and a size cap. Nothing was edited by hand.
 - [`energy_benchmarking_for_place`](#energy_benchmarking_for_place)
 - [`housing_programs_for_place`](#housing_programs_for_place)
 - [`elections_for_place`](#elections_for_place)
+- [`disruptions`](#disruptions)
+- [`company_footprint`](#company_footprint)
+- [`industry`](#industry)
+- [`infrastructure_operators`](#infrastructure_operators)
+- [`market_signals`](#market_signals)
+- [`debt_clock`](#debt_clock)
+- [`supply_chain`](#supply_chain)
+- [`place_pulse`](#place_pulse)
+- [`livability_for_place`](#livability_for_place)
 - [Errors and refusals](#errors-and-refusals)
 
 ---
@@ -145,6 +163,7 @@ Accepted forms of `query`, exactly one per call:
 | `more` | Which of zoning, hazards and nearby hold something for this property. |
 | `missing` | What is not held, for example `PROPERTY_TYPE_NOT_HELD`. A missing fact is left out, never estimated. |
 | `attribution` | Credits to show with the result. |
+| `detail` | string | no | 'full' adds investor facts (Opportunity Zone, LIHTC and NMTC, fair market rents, tax rates and exemptions, transit, county growth) and schools to the card (default 'short': the property's own facts). |
 
 Roof footprint is ground area from aerial mapping. It is not living area or square footage. An NYC condominium unit is
 described by its building's billing lot. No owners, values, sale prices, outlines or bulk lists are returned.
@@ -1499,6 +1518,7 @@ Give `property_key`, `query`, or `lat` with `lon`.
 | `NO_POINT` | The property has no public point to screen. |
 | `AMBIGUOUS` | More than one property fits. Add detail. |
 | `UNMATCHED` | Nothing found. |
+| `detail` | string | no | 'full' adds the contamination records themselves (default 'short': their counts; hazards_for_property lists them). |
 
 ### Response fields
 
@@ -1784,6 +1804,7 @@ Give `project_id`, or `property_key`, `query` or `lat` with `lon` for the projec
 | `NOT_HELD` | The project data is not available right now. |
 | `AMBIGUOUS` | More than one property fits. Add detail. |
 | `UNMATCHED` | Nothing found. |
+| `page` | integer | no | County or town lists: the page, 1 first (the card says when there is more). |
 
 ### Response fields
 
@@ -2220,6 +2241,8 @@ Give `state`, or `property_key` or `query`.
 |---|---|
 | `READ` | Profile returned. |
 | `NOT_HELD` | No data held. |
+| `country` | string | no | Mode international: one country, e.g. China, Germany, US. |
+| `mode` | string | no | Electricity (default), fuel (the state's fuel supply chain) or international (electricity by country). |
 
 ### Response fields
 
@@ -3415,6 +3438,28 @@ A short ranked list from public reference data. No property, parcel or owner is 
 |---|---|
 | `READ` | List returned, with the true count beside the capped list. |
 | `NOT_HELD` | No data held for this list. |
+| `airport` | string | no | air_routes: a US airport code, e.g. 'ATL', or its name. |
+| `balancing_authority` | string | no | planned_grid, reactor_status: an EIA balancing authority code or ISO name, e.g. ERCO, ERCOT, PJM, CISO, SWPP, MISO (instead of state). |
+| `campus_type` | string | no | strategic_campuses: semiconductor, ai_campus, defense_plant, national_lab or shipyard. |
+| `carrier` | string | no | Airline: a U.S. carrier code, e.g. 'DL', or its name. |
+| `city` | string | no | private_schools: a city with its state, e.g. 'Austin, TX' (or give county with state); rail_service: the city whose yards to show, e.g. 'Chicago, IL'. |
+| `commodity` | string | no | commodity_ports: an HS chapter (85) or heading (8703); minerals, mineral_imports, metals_monthly: a mineral, e.g. lithium, copper, rare earths; industry: a BEA industry name or code (e.g. 'Construction', '23') for its top input industries. |
+| `company` | string | no | company_signals: one company's ticker (UNP), SEC CIK or exact SEC name. |
+| `days` | integer | no | refinery_events, plant_upsets: the last N days (default 7, at most 30); nuclear_events: the last N days (default 90); pipeline_incidents: default 365; disruptions: default 7, at most 30; warn_notices: default 90, at most 730. |
+| `flow` | string | no | port_commodities, commodity_ports: imports (default) or exports. |
+| `min_channel_depth_ft` | integer | no | shipyard_sites: the channel depth test in feet (default 35). |
+| `month` | string | no | upcoming_elections: one month as YYYY-MM, e.g. 2027-02. |
+| `operator` | string | no | pipeline_incidents: a pipeline operator company, as PHMSA prints it (part of the name). |
+| `page` | integer | no | strategic_campuses: the page of the list (limit rows a page, at most 25; default 1). |
+| `port` | string | no | port_commodities, port_routes: one port by city and state, e.g. 'Long Beach, CA', a Census port code '2709' or 'USACE 4110'; border_crossing: a land port, e.g. 'Laredo, TX', '2304'; port_teu: a container port, e.g. 'Savannah'; choke_check: Long Beach, Los Angeles, Houston, Savannah, Seattle, Tacoma, St. Louis or Duluth. |
+| `railroad` | string | no | rail_service: one Class I railroad, e.g. 'Union Pacific', 'BNSF', 'CSX', 'Norfolk Southern', 'CN' or 'CPKC'. |
+| `region` | string | no | offshore_wind_leases: Atlantic, Pacific or Gulf; water_levels: a river (Mississippi, Ohio, Missouri, Illinois, Tennessee, Columbia, Colorado); disruptions: gulf_coast, west_coast, east_coast, great_lakes, mississippi or ohio_valley; global: one country's name or ISO3 code. |
+| `sort` | string | no | private_schools: 'enrollment' (default, largest first) or 'students_per_teacher' (highest first); data_center_density: mw_per_acre (default), w_per_sq_ft, mw or acres. |
+| `status` | string | no | fast41_mining_projects: 'In Progress', 'Complete' or 'Paused'. |
+| `vessel` | string | no | Vessel: one commercial ship's exact name or its IMO number, e.g. 'IMO 9811000'. |
+| `vessel_type` | string | no | us_flag_fleet: tanker, container, bulk, roro, general cargo, tug, passenger, lng, barge or offshore. |
+| `window_days` | integer | no | basis_spreads, da_rt_spreads: the last 30 (default) or 90 days. |
+| `year` | string | no | port_commodities, commodity_ports: a full year held (default the newest), 'ytd'; port_commodities also 'month' (the newest month, beside the same month a year before), 'YYYY-MM'; data_center_withdrawals: one year, or 'ytd'. |
 
 ### Response fields
 
@@ -3567,6 +3612,14 @@ What is happening at city hall for one city: council, planning commission and zo
 |---|---|
 | `READ` | The card for the city. |
 | `NOT_COVERED` | The city is not held. The answer lists the covered cities. |
+| `body` | string | no | With ask meeting_detail and date: the body, e.g. 'City Council'. |
+| `compare_city` | string | no | With ask budget_compare: the second city with its state, e.g. 'Austin, TX'. |
+| `county` | string | no | County name, e.g. Travis (for a parcel number). |
+| `date` | string | no | With ask meeting_detail: the meeting's date, YYYY-MM-DD. |
+| `from_date` | string | no | With city or a property: the first day, YYYY-MM-DD (with to_date, or 30 days on). |
+| `part` | integer | no | With ask meeting_detail: the part of a long meeting (75 items a part); with topic: the next 10 of each list the card says has more; with ask city_owned: the next 10 largest lots (at most 5 parts); default 1. |
+| `to_date` | string | no | With city or a property: the last day, YYYY-MM-DD. |
+| `zip` | string | no | Five-digit ZIP code. |
 
 ### Limits
 
@@ -3606,6 +3659,10 @@ Give a property, or one of `area`, `parks` or `nycha`.
 | `MATCHED` | A property, with its cases. |
 | `READ`, `OK` | An `area`, or a `parks` or `nycha` list. |
 | `LOCATION_ONLY` | The address was not matched to a property. |
+| `county` | string | no | County name, e.g. Travis (for a parcel number). |
+| `public_housing` | string | no | Alone: one city with its state (e.g. 'Houston, TX') or one housing authority (e.g. 'Dallas Housing Authority', 'HACLA' or 'TX009'): its HUD public housing developments and units by housing authority, ten a page. |
+| `state` | string | no | Two-letter state, e.g. TX (needed for a parcel number). |
+| `zip` | string | no | Five-digit ZIP code. |
 
 ### Limits
 
@@ -3637,6 +3694,9 @@ The city or county that governs one property: its form of government, who repres
 |---|---|
 | `MATCHED` | The governing city or county. |
 | `UNMATCHED`, `AMBIGUOUS` | The address did not resolve. Add detail. |
+| `county` | string | no | County name, e.g. Travis (for a parcel number). |
+| `state` | string | no | Two-letter state, e.g. TX (needed for a parcel number). |
+| `zip` | string | no | Five-digit ZIP code. |
 
 ### Limits
 
@@ -3668,6 +3728,7 @@ City-level affordable housing for one US city: top developers and sponsors, publ
 |---|---|
 | `READ` | The card for the city. |
 | `NOT_COVERED` | The city is not held. The answer lists the held cities. |
+| `page` | integer | no | With question 'lihtc': the page of projects, 1 first. |
 
 ### Limits
 
@@ -3696,6 +3757,11 @@ It takes what `lookup_property` takes.
 | `city`, `state`, `county`, `zip` | string | no | For an address or parcel number without them. |
 | `compact` | boolean | no | The short card: header, Building and Zoning tables, one Activity line. |
 | `census` | string | no | `summary` for the one Census line, `full` for the whole table. |
+| `county` | string | no | County name, e.g. Travis (for a parcel number). |
+| `detail` | string | no | 'full' adds investor facts (Opportunity Zone, LIHTC and NMTC, fair market rents, tax rates and exemptions, transit, county growth) and schools to the card (default 'short': the property's own facts). |
+| `lon` | number | no | Longitude of the same point, WGS84 decimal degrees (e.g. -97.7404). |
+| `state` | string | no | Two-letter state, e.g. TX (needed for a parcel number). |
+| `zip` | string | no | Five-digit ZIP code. |
 
 ### Statuses
 
@@ -3888,6 +3954,7 @@ A city's recent ordinances or local laws, newest first, read daily from the gove
 | `kind` | string | no | All (default), laws (ordinances, local laws) or rules (agency rules: New York City). |
 | `topic` | string | no | Only items on this subject, e.g. 'housing' (housing, building and land use) or an agency such as 'HPD'. |
 | `page` | integer | no | The page, 1 first (the card says when there is more). |
+| `number` | string | no | One ordinance, local law or file by its number, whatever its status, with its full record: e.g. '26-1435', 'Ord. 278-26', 'Local Law 171 of 2026', 'Int 0978-2026'. |
 
 ### Limits
 
@@ -4819,6 +4886,167 @@ Card:
 - 2024 Proposition Kk (Statutory), Denver County: Yes 74.1%, No 25.9%
 Source: Colorado's certified returns as standardized by the MIT Election Data and Science Lab (Harvard Dataverse, CC0 1.0).
 ```
+
+---
+
+## `disruptions`
+
+Disruption reports for one state or region over the last N days (default 7, at most 30), each dated and credited and tied to the facility, gauge or county it touches: refinery and plant release reports, nuclear reactor trips and power cuts, electric disturbance events (DOE-417), pipeline incidents, low water on rivers, lakes and at ports, and FEMA disaster declarations.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `days` | integer | no | The last N days (default 7). |
+| `region` | string | no | Instead of state: gulf_coast, west_coast, east_coast, great_lakes, mississippi or ohio_valley. |
+| `state` | string | no | Two-letter state, e.g. TX. |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `company_footprint`
+
+One company by ticker, SEC CIK or exact SEC name: its SEC filings of the last 90 days and newest 8-K items, its insiders' open-market purchase and sale totals (no person named), the industrial sites whose federal records name it (L3R facility spine: count by state, the largest listed with industry), and pipeline incidents reported under its name; its federal contracts (USAspending), reported XBRL figures, state WARN layoff notices and DOE-announced clean energy investments naming it, where held. Facts, not advice.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `company` | string | yes | A ticker (UNP), an SEC CIK or the company's exact SEC name. |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `industry`
+
+One industry (a NAICS code or words, e.g. '3344' or 'semiconductor') or one place (state, or a 5-digit county FIPS): BEA value added, gross output and top input industries where held; a place's GDP by industry where held; and counts of industrial sites in the L3R facility spine by NAICS industry, or by state for an industry; for drug makers, FDA-registered drug establishments; for clean energy industries or a state, DOE's announced clean energy investments. Site counts are of sites federal records name, not of all businesses.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `fips` | string | no | A 5-digit county FIPS code, e.g. 48453. |
+| `industry` | string | no | A NAICS code (2 to 6 digits) or words, e.g. 'cement'. |
+| `state` | string | no | Two-letter state, e.g. TX. |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `infrastructure_operators`
+
+Who runs the infrastructure serving one US address: the grid and electric wires utility (EIA-861), the gas utility where an open map holds one, the water system, the nearest highways, rail, airport (FAA), port and hospital, each with its source; for a city or county, where held, the bodies behind its power, water, transit, toll roads, airport, port docks and hospitals with their ownership type. Anything not held is said as not held.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `city` | string | no | City, for an address without one in the text. |
+| `county` | string | no | County name (for a parcel number). |
+| `place` | string | no | Or a city or county with its state, e.g. 'Abilene, TX'. |
+| `property_key` | string | no | Or an L3R PROP- key from lookup_property. |
+| `query` | string | no | One street address or parcel identifier. |
+| `state` | string | no | Two-letter state, e.g. TX. |
+| `zip` | string | no | Five-digit ZIP code. |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `market_signals`
+
+Public economic series on one topic, each figure with its date, the reading before and a year earlier, credited to its government publisher. topic: rates_liquidity (Treasury yields and spreads, Fed balance sheet, auctions), macro (jobless claims, Census indicators, TSA travel), commodities (CFTC positioning, WASDE balance sheets, crop condition), fiscal (federal debt and budget, CBO), prices (Fed H.15 rates, H.10 dollar), credit (corporate bond yields, regional Fed surveys), people (population, claims and Medicaid by state), drought (the U.S. Drought Monitor week for a state or county), agriculture (USDA crop and market figures held) or global (country figures held; with country, its electricity). Facts with dates, not forecasts or advice.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `country` | string | no | Global: one country, e.g. Germany. |
+| `fips` | string | no | Drought: a 5-digit county FIPS instead of state. |
+| `limit` | integer | no | Rows, 1 to 50 (default 10). |
+| `region` | string | no | A region or district where the topic's list takes one. |
+| `state` | string | no | Two-letter state, e.g. TX. |
+| `topic` | string | yes | One of: rates_liquidity, macro, commodities, fiscal, prices, credit, people, drought, agriculture, global. |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `debt_clock`
+
+US federal debt and the figures around it, each the newest one its publisher printed, with its date, the reading before, a year earlier and its source; no ticking estimates and no projections other than CBO's published ones. section: summary (default), debt (federal, consumer and sector debt; per person, household and taxpayer), oil (stocks, SPR, imports, retail fuel, monthly prices), revenue, spending, budget (every function, the largest agencies, receipts by source), security, money (M1, M2, Fed balance sheet), reserves (gold, SDRs, reserve position), people, unfunded (published projections), tariffs, ratios (each divisor named), place (a state, county or city's government debt and budget) or country (a country beside the US, with its inflation, money growth, reserves, gold and the dollar rate). Figures not held are named. Facts, not advice.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `country` | string | no | A country name or ISO3 code, e.g. Japan or JPN. |
+| `place` | string | no | A city with its state ('Austin, TX'), a county or a GEOID. |
+| `section` | string | no | One section (default summary). |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `supply_chain`
+
+Freight and trade figures for one part of the US supply chain, from federal and port sources, each dated and credited. mode: port (one port's container TEUs and trade by commodity), route (a port's trade partners), rail (a Class I railroad's weekly service, national carloads), air (one airport's traffic by route), river (barge freight and river levels), border (inbound crossings at one land port), choke (one port corridor's containers, rail yards and water level against a year ago; 'Panama Canal' too), material (the ports handling one HS commodity; without commodity, the critical minerals list), canal (the Panama Canal: Gatun Lake, drafts, transits, booking slots), fda (FDA-registered drug establishments in a state or city, and FDA import refusals by country) or clean_energy (DOE's announced clean energy investments by state).
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `airport` | string | no | Air: a US airport code, e.g. 'ATL'. |
+| `city` | string | no | Rail: the city whose yards to show, e.g. 'Chicago, IL'; fda: a city in state. |
+| `commodity` | string | no | Material: an HS chapter (85) or heading (8703). |
+| `flow` | string | no | Imports (default) or exports. |
+| `limit` | integer | no | Rows, 1 to 50 (default 10). |
+| `mode` | string | yes | One of: port, route, rail, air, river, border, choke, material, canal, fda, clean_energy. |
+| `port` | string | no | Port, route, border, choke: one port, e.g. 'Long Beach, CA', 'Laredo, TX'. |
+| `railroad` | string | no | Rail: one Class I railroad, e.g. 'BNSF'. |
+| `river` | string | no | River: Mississippi, Ohio, Missouri, Illinois, Tennessee or Columbia. |
+| `state` | string | no | Two-letter state, e.g. TX. |
+| `year` | string | no | A full year held (default the newest) or 'ytd'. |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `place_pulse`
+
+One US city or county in sections, each line dated and sourced: fiscal health (the adopted budget), people (Census ACS, wages), livability (parks, health, air), economy now (development pipeline, data center projects), industry and transport (rail, airport, ports), infrastructure (who runs power, water, transit, toll roads, airport, port docks and hospitals, where held), housing (affordable housing) and plans (rezonings, capital plans, planning meetings). A section with nothing held says so. Facts, not a score or advice.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `place` | string | yes | A city with its state ('Abilene, TX'), a county ('Barton County, KS') or a 5- or 7-digit Census GEOID. |
+| `state` | string | no | Two-letter state, when place does not carry it. |
+
+Each answer ends with its source line; full credits are in `attribution`.
+
+---
+
+## `livability_for_place`
+
+Official figures for one US county or city, an address (its county and tract), or a named project with its year and point (before and after), each with its year and source, shown side by side and never as cause and effect: parks (park acres per 1,000 residents from the city's own park layer; resident ratings where the city publishes a survey: San Francisco, New York City for acres), public health (CDC PLACES 2025 release, BRFSS 2023, age-adjusted: asthma, frequent mental distress, depression, loneliness, lack of support, cancer, COPD, inactivity, general health, sleep, beside the state and US), environment (EPA AirData bad-air and good days and median AQI by year; EPA Toxics Release Inventory 2024 pounds released, air, carcinogens, top chemicals and facilities; AirToxScreen 2020 modelled cancer risk beside the state; spill reports, EPA enforcement and ATSDR conclusions quoted), housing growth (Census building permits by year and population), and city spending beside outcomes (San Francisco Rec and Park budget by fiscal year beside park ratings, acres and air). A project (e.g. project 'Alaskan Way Viaduct removal', year 2019, with lat and lon or an address) gives homes permitted within a radius (default 0.5 mi) in the seven years before and after, beside the rest of the city (Seattle so far). Give place ('Jefferson County, TX', 'San Francisco, CA' or a GEOID), query (an address) or project with year; topics to keep to some of: parks, health, air, industry, contamination, housing, spending. Status READ, NOT_HELD or UNMATCHED. Facts only; no person is named.
+
+### Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `lat` | number | no | The project's latitude (WGS84). |
+| `lon` | number | no | The project's longitude (WGS84). |
+| `place` | string | no | A county or city with its state ('Jefferson County, TX', 'San Francisco, CA') or a 5-digit county or 7-digit place GEOID. |
+| `project` | string | no | A named project for before and after, e.g. 'Alaskan Way Viaduct removal' (with year, and lat and lon or query). |
+| `query` | string | no | Or one street address (its county's figures and its tract). |
+| `radius_mi` | number | no | The project's circle in miles (default 0.5). |
+| `topics` | array of strings | no | Only these sections. |
+| `year` | integer | no | The project's year. |
+
+Each answer ends with its source line; full credits are in `attribution`.
 
 ---
 
