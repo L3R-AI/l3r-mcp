@@ -279,19 +279,19 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Record | Where |
 |---|---|
 | Permits | About 120 cities and counties, plus New Jersey statewide |
-| Meetings | About 30 cities |
-| Votes | 12 cities, by member |
-| Ordinances | About 150 places; code sections amended by a newer ordinance say so |
-| Rezonings | About 17 cities |
-| Officials | Mayors and council seats for about 220 more places; mayoral results for 36 large cities |
+| Meetings | Austin, Boston, Chicago, Dallas, Houston, Los Angeles, New York City and about 25 more |
+| Votes | Austin, Chicago, Dallas, Los Angeles, New York City, Portland, San Francisco and 5 more |
+| Ordinances | Boston, Dallas, Denver, New York City, San Francisco, Seattle and about 145 more; amended code sections say so |
+| Rezonings | Austin, Boston, Chicago, Dallas, New York City, San Francisco, Seattle and 10 more |
+| Officials | Atlanta, Miami, Philadelphia, San Antonio, San Diego and about 215 more; mayoral results for 36 large cities |
 | Budgets | About 135 cities, 37 by department; payroll for 17 cities; police spending beside FBI crime rates |
-| Development | Projects by stage in about 30 cities |
+| Development | Austin, Boston, Dallas, Denver, Los Angeles, Miami, New York City and about 25 more |
 | Landmarks | San Francisco and New York City; National Register listings nationwide |
-| Lot&nbsp;history | Old USGS maps and Sanborn atlases nationwide; permit history where permits are held |
-| Energy&nbsp;use | Benchmarking in 13 cities |
-| Tax&nbsp;rates | 9 states plus New York City by tax class; California's 1% levy |
+| Lot&nbsp;history | Old USGS maps and Sanborn atlases nationwide; permits in San Francisco, New York City, Chicago, Los Angeles and Seattle |
+| Energy&nbsp;use | Boston, Chicago, Denver, Los Angeles, New York City, Philadelphia, San Francisco, Seattle, Washington DC and 4 more |
+| Tax&nbsp;rates | CO, CT, FL, MD, MI, NJ, NY, TN, TX; New York City by tax class; California's 1% levy |
 
-*Which cities: [docs/city-records.md](docs/city-records.md).*
+*Full lists: [docs/city-records.md](docs/city-records.md).*
 
 </details>
 
