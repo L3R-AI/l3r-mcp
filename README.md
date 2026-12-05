@@ -212,19 +212,19 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Farms&nbsp;and&nbsp;ranches | One tax parcel at a time; a holding's other parcels aren't linked |
 | Hazards | FEMA ratings by Census tract; flood zones in San Francisco for now |
 | Site&nbsp;screen | A first look; layers not held are named, never shown as clear |
-| Spills | National Response Center reports are first notices, not verified by NRC |
-| History | Sanborn atlases are listed by city; the sheet showing the lot isn't identified |
+| Spills | National Response Center reports are first notices, not verified |
+| History | Sanborn atlases listed by city; the sheet for the lot isn't identified |
 | Public&nbsp;land | Federal notices from the last 3 years that name nearby federal land or the county |
-| Energy&nbsp;service | Confirmed where a state map covers the address, otherwise likely; gas utility maps for New York, Colorado, Washington, Virginia, Kansas, Utah, New Jersey and California's investor-owned utilities |
+| Energy&nbsp;service | Confirmed where a state map covers the address, otherwise likely |
+| Gas&nbsp;utility | State maps for NY, CO, WA, VA, KS, UT, NJ and California's investor-owned utilities |
+| Grid | Hourly figures refreshed daily, not live; each card says how current it is |
 | Districts | Names and numbers only; election offices decide |
-| Elections | General elections from 2020; by county, or by precinct where boundaries are held |
+| Elections | General elections from 2020, by county or precinct where boundaries are held |
 | Drones | FAA and NPS rules as published; never flight permission |
-| Grid | Hourly figures, refreshed daily, not live |
-| Economy | The newest figure each publisher printed, with its date; no ticking estimates, forecasts or advice |
-| Companies&nbsp;and&nbsp;industry | Sites that federal records name, not every site or business; insiders as totals, never named |
-| City&nbsp;records | Vary by city; see City records below |
+| Economy | The newest figure each publisher printed, with its date; no estimates, forecasts or advice |
+| Companies | Sites federal records name, not every site; insiders as totals, never named |
 | Local&nbsp;Law&nbsp;97 | An estimate from benchmarking, not a DOB determination |
-| Usage | One address per call; per session up to 600 calls an hour and 3,000 a day, bursts of 120 ([details](https://mcp.l3r.io/limits)) |
+| Usage | One address per call; up to 600 calls an hour and 3,000 a day per session ([details](https://mcp.l3r.io/limits)) |
 
 </details>
 
@@ -256,16 +256,16 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 
 | Group | Includes |
 |---|---|
-| Power | Power plants, nuclear plants, hydropower projects, wind turbines, large solar arrays, offshore wind leases |
-| Fuel&nbsp;and&nbsp;gas | Refineries, petroleum terminals, LNG terminals, gas storage fields, offshore platforms, CO2 storage |
-| Data&nbsp;centers | Data center sites backed by official records |
-| Strategic&nbsp;campuses | CHIPS Act chip fabs, AI campuses, defense plants, national labs |
-| Transport | Airports, ports with trade by commodity, docks and terminals, shipyards, the US-flag fleet, locks, Amtrak stations, intermodal rail terminals, spaceports, border crossings, the Panama Canal |
+| Power | Power plants, nuclear plants, hydropower, wind turbines, large solar arrays, offshore wind leases |
+| Fuel&nbsp;and&nbsp;gas | Refineries, petroleum and LNG terminals, gas storage, offshore platforms, CO2 storage |
+| Data&nbsp;centers | Sites from permits, air permits and city energy reports; telecom facilities as their own type |
+| Strategic&nbsp;campuses | CHIPS Act fabs, AI campuses, defense plants, national labs |
+| Transport | Airports, ports, docks, shipyards, locks, rail terminals, Amtrak stations, spaceports, border crossings |
 | Water | Community water systems, wastewater plants, dams |
-| Mining | Mines, quarries and mineral deposits; BLM mining claims, MSHA mine records, federal permitting status |
-| Public | Public schools, hospitals, museums, public libraries, federal property |
+| Mining | Mines, quarries, mineral deposits, mining claims, permitting status |
+| Industrial&nbsp;sites | Federal records joined into one site per plant, with its industry and parent company; FDA drug plants |
 | Emissions | Toxics release and greenhouse gas reporting facilities |
-| Industrial&nbsp;sites | Sites federal records name, joined across registries into one facility spine with their industry; FDA-registered drug establishments |
+| Public | Schools, hospitals, museums, libraries, federal property |
 | Towers | Antenna structures |
 | Venues | Stadiums and arenas, with home teams |
 
@@ -279,18 +279,17 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Record | Where |
 |---|---|
 | Permits | About 120 cities and counties, plus New Jersey statewide |
-| Meetings&nbsp;and&nbsp;decisions | Alameda, Austin, Baltimore, Boston, Burlingame, Charlotte, Chicago, Columbus, Corpus Christi, Culver City, Dallas, Garland, Houston, Inglewood, Jacksonville, League City, Los Angeles, Malibu, Memphis, Milwaukee, New York City, Pasadena TX, Plano, Portland, Round Rock, San Francisco, San Rafael, Seattle, and 11 smaller towns |
-| Officials&nbsp;and&nbsp;budgets | About 220 more cities, towns and counties, including Atlanta, Miami, Oklahoma City, Philadelphia, San Antonio and San Diego |
-| Mayors | On city hall, district and municipal cards, from city websites and state lists; mayoral race results for about 36 large cities |
-| Votes&nbsp;by&nbsp;member | Austin, Chicago, Columbus, Corpus Christi, Dallas, League City, Los Angeles, New York City, Plano, Portland, Round Rock, San Francisco; Boston roll calls 2008 to March 2024 |
-| Ordinances | Boston, Cleveland, Columbus, Corpus Christi, Dallas, Denver, El Paso, League City, New York City (with agency rules), Oakland, Pittsburgh, Plano, Round Rock, San Francisco, Seattle; read daily |
-| Rezonings | Austin, Boston, Chicago, Cleveland, Columbus, Corpus Christi, Dallas, Denver, El Paso, League City, New York City, Oakland, Pittsburgh, Plano, Round Rock, San Francisco, Seattle; Los Angeles zone changes 2013 to 2015 |
+| Meetings | About 30 cities, including Austin, Boston, Chicago, Dallas, Houston, Los Angeles and New York City |
+| Votes | 12 cities' votes by member, including Chicago, Los Angeles, New York City and San Francisco |
+| Ordinances | About 150 places; code sections amended by a newer ordinance say so |
+| Rezonings | About 17 cities, including Austin, Boston, Chicago, Dallas, New York City and Seattle |
+| Officials | Mayors and council seats for about 220 more places; mayoral results for 36 large cities |
+| Budgets | About 135 cities, 37 by department; payroll for 17 cities; police spending beside FBI crime rates |
+| Development | Projects by stage in about 30 cities, including Austin, Boston, Denver, Miami and New York City |
 | Landmarks | San Francisco and New York City; National Register listings nationwide |
-| Lot&nbsp;history | Old USGS maps and Sanborn atlases nationwide; permit history in San Francisco, New York City, Chicago, Los Angeles, Seattle and other cities where permits are held |
-| Energy&nbsp;use | Berkeley, Boston, Chicago, Denver, Kansas City MO, Los Angeles, Montgomery County MD, New York City, Orlando, Philadelphia, San Francisco, Seattle, Washington DC; citywide and on property cards |
-| Tax&nbsp;rates | Colorado, Connecticut, Florida, Maryland, Michigan, New Jersey, New York (with New York City by tax class), Tennessee, Texas; California's 1% general levy |
-| Budgets | About 135 cities and towns, 37 by department; year-over-year and per resident; police spending beside FBI crime rates; payroll by department for 17 cities including Boston, Philadelphia and Nashville; Census employees and payroll for every county, city and town |
-| Development | Citywide lists by stage for Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Philadelphia, Portland, San Antonio, San Diego, San Francisco, Seattle, Washington DC |
+| Lot&nbsp;history | Old USGS maps and Sanborn atlases nationwide; permit history where permits are held |
+| Energy&nbsp;use | Benchmarking in 13 cities, including Boston, Chicago, New York City, San Francisco and Seattle |
+| Tax&nbsp;rates | 9 states plus New York City by tax class; California's 1% levy |
 
 </details>
 
