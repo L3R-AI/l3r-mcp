@@ -279,17 +279,17 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Record | Where |
 |---|---|
 | Permits | About 120 cities and counties, plus New Jersey statewide |
-| Meetings | Austin, Boston, Chicago, Dallas, Houston, Los Angeles, New York City and about 25 more |
-| Votes | Austin, Chicago, Dallas, Los Angeles, New York City, Portland, San Francisco and 5 more |
+| Meetings | Alameda, Austin, Baltimore, Boston, Burlingame, Charlotte, Chicago, Columbus, Corpus Christi, Culver City, Dallas, Garland, Houston, Inglewood, Jacksonville, League City, Los Angeles, Malibu, Memphis, Milwaukee, New York City, Pasadena TX, Plano, Portland, Round Rock, San Francisco, San Rafael, Seattle and 11 smaller towns |
+| Votes | Austin, Chicago, Columbus, Corpus Christi, Dallas, League City, Los Angeles, New York City, Plano, Portland, Round Rock, San Francisco; Boston roll calls 2008 to March 2024 |
 | Ordinances | Boston, Dallas, Denver, New York City, San Francisco, Seattle and about 145 more; amended code sections say so |
-| Rezonings | Austin, Boston, Chicago, Dallas, New York City, San Francisco, Seattle and 10 more |
+| Rezonings | Austin, Boston, Chicago, Cleveland, Columbus, Corpus Christi, Dallas, Denver, El Paso, League City, New York City, Oakland, Pittsburgh, Plano, Round Rock, San Francisco, Seattle; Los Angeles 2013 to 2015 |
 | Officials | Atlanta, Miami, Philadelphia, San Antonio, San Diego and about 215 more; mayoral results for 36 large cities |
 | Budgets | About 135 cities, 37 by department; payroll for 17 cities; police spending beside FBI crime rates |
-| Development | Austin, Boston, Dallas, Denver, Los Angeles, Miami, New York City and about 25 more |
+| Development | Aspen, Atlanta, Austin, Beverly Hills, Boston, Charlotte, Dallas, Denver, Fort Worth, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Philadelphia, Portland, San Antonio, San Diego, San Francisco, Seattle, Washington DC |
 | Landmarks | San Francisco and New York City; National Register listings nationwide |
-| Lot&nbsp;history | Old USGS maps and Sanborn atlases nationwide; permits in San Francisco, New York City, Chicago, Los Angeles and Seattle |
-| Energy&nbsp;use | Boston, Chicago, Denver, Los Angeles, New York City, Philadelphia, San Francisco, Seattle, Washington DC and 4 more |
-| Tax&nbsp;rates | CO, CT, FL, MD, MI, NJ, NY, TN, TX; New York City by tax class; California's 1% levy |
+| Lot&nbsp;history | Old USGS maps and Sanborn atlases nationwide; permits in Chicago, Los Angeles, New York City, San Francisco and Seattle |
+| Energy&nbsp;use | Berkeley, Boston, Chicago, Denver, Kansas City MO, Los Angeles, Montgomery County MD, New York City, Orlando, Philadelphia, San Francisco, Seattle, Washington DC |
+| Tax&nbsp;rates | Colorado, Connecticut, Florida, Maryland, Michigan, New Jersey, New York (New York City by tax class), Tennessee, Texas; California's 1% levy |
 
 *Full lists: [docs/city-records.md](docs/city-records.md).*
 
