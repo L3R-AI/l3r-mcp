@@ -205,7 +205,7 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 
 | Topic | Limit |
 |---|---|
-| Parcels | 123M+ properties in 2,200+ counties so far |
+| Parcels | 128M+ properties in 2,200+ counties so far, plus address and building records in 383 more |
 | National&nbsp;data | Census, energy, economic and federal facility figures for every state and county |
 | Farms&nbsp;and&nbsp;ranches | One tax parcel at a time; a holding's other parcels aren't linked |
 | Hazards | FEMA ratings by Census tract; flood zones in San Francisco for now |
