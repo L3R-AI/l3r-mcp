@@ -27,7 +27,7 @@
 | **Data&nbsp;centers** | Projects backed by permits, zoning cases and other official records |
 | **Industry** | Chip fabs with their CHIPS Act awards, AI campuses, defense plants, national labs, shipyards, industrial sites by industry, BEA output by industry, companies' filings and sites, FDA drug establishments, DOE clean energy investments |
 | **Supply&nbsp;chain** | Ports and containers, ships, rail service and carloads, air routes, river freight and water levels, border crossings, the Panama Canal, the National Transportation Atlas, disruptions |
-| **Markets&nbsp;and&nbsp;economy** | Rates and liquidity, federal debt and budget, a debt clock of dated official figures, people, BEA, USDA crops and markets, drought, minerals, credit, countries |
+| **Economy** | Rates and liquidity, federal debt and budget, a debt clock of dated official figures, people, BEA, USDA crops and markets, drought, minerals, credit, countries |
 | **City&nbsp;records** | Permits, council votes, ordinances, city codes, budgets, payroll, development, housing, tax rates |
 
 Each answer is a short Markdown card plus the full JSON.
@@ -122,7 +122,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | Risk&nbsp;and&nbsp;site | [`contamination_for_county`](docs/tools.md#contamination_for_county), [`disruptions`](docs/tools.md#disruptions), [`hazards_for_property`](docs/tools.md#hazards_for_property), [`nearby_for_property`](docs/tools.md#nearby_for_property), [`public_lands_for_place`](docs/tools.md#public_lands_for_place), [`site_screen_for_property`](docs/tools.md#site_screen_for_property) |
 | City&nbsp;records | [`affordable_for_place`](docs/tools.md#affordable_for_place), [`city_hall_for_place`](docs/tools.md#city_hall_for_place), [`developments_for_place`](docs/tools.md#developments_for_place), [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place), [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place), [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place), [`municipal_for_property`](docs/tools.md#municipal_for_property), [`ordinances_for_place`](docs/tools.md#ordinances_for_place), [`projects_for_property`](docs/tools.md#projects_for_property) |
 | Energy&nbsp;and&nbsp;facilities | [`coal_shipments`](docs/tools.md#coal_shipments), [`company_footprint`](docs/tools.md#company_footprint), [`data_center_projects`](docs/tools.md#data_center_projects), [`electricity_state_profile`](docs/tools.md#electricity_state_profile), [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place), [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property), [`energy_plant_history`](docs/tools.md#energy_plant_history), [`energy_service_for_property`](docs/tools.md#energy_service_for_property), [`grid_demand_mix`](docs/tools.md#grid_demand_mix), [`grid_interchange`](docs/tools.md#grid_interchange), [`industry`](docs/tools.md#industry), [`infrastructure_operators`](docs/tools.md#infrastructure_operators), [`lookup_facility`](docs/tools.md#lookup_facility), [`mineral_production`](docs/tools.md#mineral_production) |
-| Markets&nbsp;and&nbsp;trade | [`debt_clock`](docs/tools.md#debt_clock), [`market_signals`](docs/tools.md#market_signals), [`supply_chain`](docs/tools.md#supply_chain) |
+| Economy | [`debt_clock`](docs/tools.md#debt_clock), [`market_signals`](docs/tools.md#market_signals), [`supply_chain`](docs/tools.md#supply_chain) |
 | Area&nbsp;and&nbsp;coverage | [`census_for_area`](docs/tools.md#census_for_area), [`coverage_for_county`](docs/tools.md#coverage_for_county), [`elections_for_place`](docs/tools.md#elections_for_place), [`list_reference_data`](docs/tools.md#list_reference_data), [`livability_for_place`](docs/tools.md#livability_for_place), [`place_pulse`](docs/tools.md#place_pulse) |
 | Schools | [`school_lookup`](docs/tools.md#school_lookup), [`schools_for_property`](docs/tools.md#schools_for_property) |
 
@@ -173,7 +173,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`infrastructure_operators`](docs/tools.md#infrastructure_operators) | Who runs the power, gas, water, roads, rail, airport, port and hospital for an address, city or county. |
 | [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, airport, port, spaceport, hospital, museum or library by name or ID. |
 | [`mineral_production`](docs/tools.md#mineral_production) | Mineral output and revenue from federal and tribal lands. |
-| **Markets&nbsp;and&nbsp;trade** | |
+| **Economy** | |
 | [`debt_clock`](docs/tools.md#debt_clock) | Federal debt and the figures around it, each the newest one its publisher printed, with its date. |
 | [`market_signals`](docs/tools.md#market_signals) | Rates, macro, commodities, fiscal, prices, credit, people, drought, agriculture and country figures, dated and credited. |
 | [`supply_chain`](docs/tools.md#supply_chain) | Ports, routes, rail, air, river, border crossings, the Panama Canal, FDA drug establishments and clean energy investments. |
@@ -219,7 +219,7 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Elections | General elections from 2020; by county, or by precinct where boundaries are held |
 | Drones | FAA and NPS rules as published; never flight permission |
 | Grid | Hourly figures, refreshed daily, not live |
-| Markets&nbsp;and&nbsp;debt | The newest figure each publisher printed, with its date; no ticking estimates, forecasts or advice |
+| Economy | The newest figure each publisher printed, with its date; no ticking estimates, forecasts or advice |
 | Companies&nbsp;and&nbsp;industry | Sites that federal records name, not every site or business; insiders as totals, never named |
 | City&nbsp;records | Vary by city; see City records below |
 | Local&nbsp;Law&nbsp;97 | An estimate from benchmarking, not a DOB determination |
@@ -355,7 +355,7 @@ Full credits are in each answer's `attribution` field.
 | Ports&nbsp;and&nbsp;shipping | Census foreign trade by port, USACE, MARAD, NOAA AIS vessel traffic, BTS National Transportation Atlas, Panama Canal Authority |
 | Supply&nbsp;chain | BTS, Surface Transportation Board, railroads' weekly carload reports (with credit), USGS and NOAA water levels, USDA AMS, BTS border crossing and T-100 air traffic data, FDA, DOE Clean Energy Investment Map |
 | Disruptions | NRC event reports, DOE-417 disturbance reports, PHMSA, National Response Center and TCEQ release reports, FEMA disaster declarations |
-| Markets&nbsp;and&nbsp;economy | U.S. Treasury, Federal Reserve Board, Federal Reserve Bank of New York, CBO, BEA, Census, Department of Labor, CFTC, USDA (WASDE, NASS, AMS Market News), U.S. Drought Monitor (NDMC, USDA, NOAA), CMS, World Bank World Development Indicators and Pink Sheet (CC BY 4.0), IMF World Economic Outlook (with its edition) |
+| Economy | U.S. Treasury, Federal Reserve Board, Federal Reserve Bank of New York, CBO, BEA, Census, Department of Labor, CFTC, USDA (WASDE, NASS, AMS Market News), U.S. Drought Monitor (NDMC, USDA, NOAA), CMS, World Bank World Development Indicators and Pink Sheet (CC BY 4.0), IMF World Economic Outlook (with its edition) |
 | Companies | SEC EDGAR, USAspending, state labor agencies' WARN notices |
 | Offshore&nbsp;wind | BOEM leases and planning areas, Federal Register |
 | Strategic&nbsp;campuses | Commerce CHIPS Program Office, DoD and DOE site records, EPA facility records, state utility commissions |
