@@ -287,7 +287,7 @@ This is L3R's public slice, constantly updating. Facts appear only where publish
 | Landmarks | [51 places](docs/city-records.md#landmarks-51) with their own landmark list; National Register listings nationwide |
 | Lot&nbsp;history | Old USGS maps and Sanborn atlases nationwide; permit history in [78 places](docs/city-records.md#lot-history-permit-history-78) |
 | Energy&nbsp;use | Berkeley, Boston, Chicago, Denver, Kansas City (MO), Los Angeles, Montgomery County (MD), New York City, Orlando, Philadelphia, San Francisco, Seattle, Washington DC |
-| Tax&nbsp;rates | Colorado, Connecticut, Florida, Maryland, Michigan, New Jersey, New York (New York City by tax class), Tennessee, Texas; California's 1% levy |
+| Tax&nbsp;rates | CO, CT, FL, MD, MI, NJ, NY (New York City by tax class), TN, TX; CA 1% levy |
 
 *Full lists: [docs/city-records.md](docs/city-records.md).*
 
