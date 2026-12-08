@@ -24,7 +24,7 @@
 | **Data&nbsp;centers** | Projects from permits, zoning cases and other official records, each with its stage; a site finder by county |
 | **Industry** | Chip fabs and CHIPS awards, AI campuses, defense plants, national labs, shipyards, company sites, self-storage |
 | **Supply&nbsp;chain** | Ports, ships, rail service and carloads, air cargo, river and lock freight, border crossings, the Panama Canal |
-| **World** | Electricity by country, world power plants and hydrogen projects, ports and trade, strategic sites, megaprojects and new cities, minerals, mining licences and geology, government, treaties and sanctions, central banks and reserves, CERN, research funding, country groups; grid queues in the UK, Australia and Canada |
+| **World** | Power, ports and trade, minerals and mining, government and treaties, central banks, megaprojects, CERN and research funding |
 | **Economy** | Rates, GDP, inflation, bond yields, federal debt, jobs, crops and markets, drought |
 | **City&nbsp;records** | Permits, council votes, ordinances, city codes, budgets and city utility payments, payroll, programs, economic development deals, Texas TIRZ zones, housing, tax rates |
 
