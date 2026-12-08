@@ -12,21 +12,21 @@
 | | Includes |
 |---|---|
 | **Property** | Type, buildings, floors, size, year built, official name, parcel number, photo, footprints and heights, a stable L3R key |
-| **Neighborhoods** | Subdivisions and communities by name: plats, lots, homes, districts and places |
-| **Place** | Census figures, districts and who holds each seat, mayor, elections, parks, health, air, ski areas and resort towns |
+| **Neighborhoods** | Subdivisions and communities by name: plats, lots, homes, districts and places; Texas master-planned communities with their districts, MUD tax rates and owners' associations |
+| **Place** | Census figures, districts and who holds each seat, mayor, elections, parks, health, air, ski areas and resort towns, nonprofits |
 | **History** | Old maps, Sanborn atlases, historic surveys, landmarks, permits over time |
 | **Schools** | Zoned public schools, private schools, colleges, test results, accountability ratings |
 | **Zoning** | District from the official map, with its rules and overlays where held |
 | **Risk&nbsp;and&nbsp;site** | FEMA hazard ratings, cleanup sites, spills, enforcement, wetlands, protected areas, sewer |
 | **Public&nbsp;land** | Federal land sales, exchanges and leases; abandoned rail lines and rail-trails |
-| **Nearby** | Water, roads, rail, docks, airports, drone rules, mines, fuel, EV charging, museums, libraries, who runs each utility |
-| **Energy** | Grid, utilities, prices, plant output, queues and planned plants, solar at the address, power waits for large loads, equipment wait times |
-| **Data&nbsp;centers** | Projects from permits, zoning cases and other official records; a site finder by county |
+| **Nearby** | Water, roads, rail, docks, airports, drone rules and drone delivery reviews, mines, fuel, EV charging, museums, libraries, who runs each utility |
+| **Energy** | Grid, utilities, prices, plant output, queues and planned plants, ERCOT requests by county, solar at the address, power waits for large loads, equipment wait times |
+| **Data&nbsp;centers** | Projects from permits, zoning cases and other official records, each with its stage; a site finder by county |
 | **Industry** | Chip fabs and CHIPS awards, AI campuses, defense plants, national labs, shipyards, company sites, self-storage |
 | **Supply&nbsp;chain** | Ports, ships, rail service and carloads, air cargo, river and lock freight, border crossings, the Panama Canal |
-| **World** | Electricity by country, world power plants and hydrogen projects, ports and trade, strategic sites, minerals, country groups; grid queues in the UK, Australia and Canada |
+| **World** | Electricity by country, world power plants and hydrogen projects, ports and trade, strategic sites, megaprojects and new cities, minerals, mining licences and geology, government, treaties and sanctions, central banks and reserves, CERN, research funding, country groups; grid queues in the UK, Australia and Canada |
 | **Economy** | Rates, GDP, inflation, bond yields, federal debt, jobs, crops and markets, drought |
-| **City&nbsp;records** | Permits, council votes, ordinances, city codes, budgets, payroll, programs, housing, tax rates |
+| **City&nbsp;records** | Permits, council votes, ordinances, city codes, budgets and city utility payments, payroll, programs, economic development deals, Texas TIRZ zones, housing, tax rates |
 
 Each answer is a short Markdown card plus the full JSON.
 
@@ -54,6 +54,16 @@ Add from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd
 
 ```sh
 codex mcp add l3r --url https://mcp.l3r.io/mcp
+```
+
+### Gemini
+
+#### Gemini CLI
+
+Add to `~/.gemini/settings.json`:
+
+```json
+{ "mcpServers": { "l3r": { "httpUrl": "https://mcp.l3r.io/mcp" } } }
 ```
 
 ### Other clients
@@ -140,7 +150,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | **City&nbsp;records** | |
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city: sponsors, funding and pipeline. |
 | [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, votes, boards, mayor, budgets and payroll for a city, with year-over-year and per-resident figures. |
-| [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF, NYC and 21 more cities. |
+| [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF, NYC and 21 more cities; Texas master-planned communities by name. |
 | [`housing_programs_for_place`](docs/tools.md#housing_programs_for_place) | Housing incentive programs and their history, for SF and NYC. |
 | [`land_use_changes_for_place`](docs/tools.md#land_use_changes_for_place) | Rezonings and landmark designations for SF, NYC and 16 more cities. |
 | [`municipal_code_for_place`](docs/tools.md#municipal_code_for_place) | Search the code of about 500 cities and counties. |
@@ -150,7 +160,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | **Energy&nbsp;and&nbsp;facilities** | |
 | [`coal_shipments`](docs/tools.md#coal_shipments) | Coal received at a plant by mine, or shipped from a mine, with the rail lines serving the plant and EIA transport rates. |
 | [`company_footprint`](docs/tools.md#company_footprint) | A company's recent SEC filings, insider trade totals, the sites federal records name, contracts and notices. |
-| [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked. |
+| [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked, each with its stage. |
 | [`electricity_state_profile`](docs/tools.md#electricity_state_profile) | State electricity prices, sales, customers and CO2. |
 | [`energy_benchmarking_for_place`](docs/tools.md#energy_benchmarking_for_place) | Building energy use, top emitters and Local Law 97 across 13 cities and counties. |
 | [`energy_benchmarking_for_property`](docs/tools.md#energy_benchmarking_for_property) | A building's energy and emissions against its peers. |
@@ -160,9 +170,9 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`grid_interchange`](docs/tools.md#grid_interchange) | Hourly electricity flows between balancing authorities. |
 | [`industry`](docs/tools.md#industry) | An industry's output and inputs, a place's GDP by industry, and industrial sites by industry or state. |
 | [`infrastructure_operators`](docs/tools.md#infrastructure_operators) | Who runs the power, gas, water, roads, rail, airport, port and hospital for an address, city or county. |
-| [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, port, airport, spaceport, neighborhood, hospital or library by name or ID, in the US or abroad. |
+| [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, port, airport, spaceport, drone delivery site, neighborhood, hospital, library or nonprofit by name or ID, in the US or abroad. |
 | [`mineral_production`](docs/tools.md#mineral_production) | Mineral output and revenue from federal and tribal lands. |
-| [`world_for_country`](docs/tools.md#world_for_country) | A country's electricity, power plants, ports, trade, minerals and strategic sites; country groups side by side. |
+| [`world_for_country`](docs/tools.md#world_for_country) | A country's electricity, power plants, ports, trade, minerals, strategic sites, government, treaties, money and research; country groups side by side. |
 | **Economy** | |
 | [`debt_clock`](docs/tools.md#debt_clock) | Federal debt and the figures around it, each the newest one its publisher printed, with its date. |
 | [`market_signals`](docs/tools.md#market_signals) | Rates, macro, commodities, fiscal, prices, credit, people, drought, agriculture and country figures, dated and credited. |
@@ -171,7 +181,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area. |
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county, a state or the US. |
 | [`elections_for_place`](docs/tools.md#elections_for_place) | Certified election results by county, by precinct in Minnesota, North Carolina and New York City, and mayoral races in about 36 large cities. |
-| [`list_reference_data`](docs/tools.md#list_reference_data) | Lists: data center site counts, power waits, weekly rail carloads, ski areas and resort towns, ports and the US-flag fleet, offshore wind leases, mining projects, critical minerals, private schools, electricity by country, risk tracts, power plants, freight, markets, WARN notices and more. |
+| [`list_reference_data`](docs/tools.md#list_reference_data) | Lists: data center site counts, power waits, weekly rail carloads, ski areas and resort towns, ports and the US-flag fleet, offshore wind leases, mining projects, critical minerals, private schools, nonprofits, electricity by country, risk tracts, power plants, freight, markets, WARN notices and more. |
 | [`livability_for_place`](docs/tools.md#livability_for_place) | Parks, public health, air, toxic releases, housing growth and city spending for a place. |
 | [`place_pulse`](docs/tools.md#place_pulse) | A city or county in sections: budget, people, livability, economy, transport, infrastructure, housing and plans. |
 | **Schools** | |

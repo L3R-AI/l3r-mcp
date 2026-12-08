@@ -55,7 +55,7 @@ show as is, and the full answer as JSON in `structuredContent`. No tool calls a 
 | [`place_pulse`](#place_pulse) | Place pulse for a city or county | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`livability_for_place`](#livability_for_place) | Livability: parks, health, environment, housing and spending for a US place | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 
-Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on November 8, 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on November 11, 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on November 12, 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on November 17, 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on November 25, 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on November 30, 2026. The sections for `disruptions`, `company_footprint`, `industry`, `infrastructure_operators`, `market_signals`, `debt_clock`, `supply_chain`, `place_pulse` and `livability_for_place`, added on December 4, 2026, give each tool's description and input. Each
+Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on November 8, 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on November 11, 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on November 12, 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on November 17, 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on November 25, 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on November 30, 2026. The sections for `disruptions`, `company_footprint`, `industry`, `infrastructure_operators`, `market_signals`, `debt_clock`, `supply_chain`, `place_pulse` and `livability_for_place`, added on December 4, 2026, give each tool's description and input. The `world_for_country` example and the Texas master-planned community example for `developments_for_place` were captured on December 8, 2026; where an example ends in `...`, the rest of the card is left out. Each
 passed the server's own answer gates: a key allowlist at every depth, a guard against owner, holder and contact fields,
 and a size cap. Nothing was edited by hand.
 
@@ -1811,6 +1811,7 @@ Give `project_id`, or `property_key`, `query` or `lat` with `lon` for the projec
 - `project`: `project_id`, `name`, `state`, `county`, `location_precision` (a point, or the county), `status`, `status_date`, `history[]` (each step with its date and the record that shows it), `evidence[]` and `n_evidence`. MW and square feet appear only where an official record states them. The developer or applicant company appears as the record prints it (a business, never a person), with its parent only where an SEC or state filing shows it.
 - Each `evidence` item has `record_type`, `stage`, `date`, `agency`, `url` and `record_id`.
 - `status` is the latest official record: proposed, zoning approved, building permit issued, permitted, under construction, energised, denied or withdrawn, or approval voided by court.
+- `status_group` is the project's stage: proposed, permitted, under construction, operational, unknown or withdrawn. County and town lists add `status_counts`, the number of projects at each stage, and the card leads with them.
 - With a property: `projects[]` with `distance_mi`, and `radius_mi`.
 - `basis`, `not_held[]` and `attribution`.
 
@@ -3137,14 +3138,14 @@ From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-9
 
 One facility card for a US site that L3R's open data holds: a power plant (fuel, MW, status), data center (name,
 operator company where a government record names it, status and MW), airport, port, community water system, wastewater
-plant, public school, hospital, antenna structure or mine. There is no search or list.
+plant, public school, hospital, antenna structure, mine, drone delivery site from the FAA's reviews or tax-exempt organization (by EIN). There is no search or list.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string, at most 200 characters | no | City or county, with `name`. Optional. |
-| `facility_id` | string, at most 200 characters | no | One facility ID: `EIA 3470`, an FAA code such as `HOU`, `FACILITY-…`, an EPA PWSID or NPDES ID, `MSHA …`, `ASR …` or an NCES ID. |
+| `facility_id` | string, at most 200 characters | no | One facility ID: `EIA 3470`, an FAA code such as `HOU`, `FACILITY-…`, an EPA PWSID or NPDES ID, `MSHA …`, `ASR …`, an NCES ID, a drone delivery site `DRONESITE-…` or a nonprofit's EIN such as `94-1105628`. |
 | `name` | string, at most 200 characters | no | Or the facility's name as the publisher prints it. Give `state` with it. |
 | `state` | string, at most 200 characters | no | Two-letter state, with `name`. |
 
@@ -3440,6 +3441,13 @@ New in v1.35:
 - `world_minerals`, `mineral_facilities`, `mineral_chain`, `spruce_pine`: mine production by country, mines and plants worldwide, battery supply chains, and the Spruce Pine quartz district.
 - `grid_connections`, `national_power_stations`: grid queues and power stations in the UK, Australia and Canada from national records.
 
+New in v1.36:
+
+- `nonprofits`: tax-exempt organizations in a city or county from the IRS exempt organizations files, with counts by NTEE group; `ntee` keeps one group.
+- `planned_grid` now lists ERCOT generation requests for a Texas county.
+- `drone_delivery` now carries the FAA's reviews of 38 operations, with drafts labeled as drafts and no FAA decision.
+- A `country` filter (a name, ISO2 or ISO3 code) on the world lists; a landlocked country's port list says it has no seaport.
+
 ### Input
 
 | Field | Type | Required | Description |
@@ -3448,7 +3456,7 @@ New in v1.35:
 | `state` | string, at most 200 characters | no | Two-letter state. For `power_plants`: alone, or with `county` or `counties`. |
 | `hazard` | string, at most 200 characters | no | `nri_tracts`: `overall` (the default) or a hazard, for example `wildfire`, `coastal_flooding`, `inland_flooding`, `earthquake`, `hurricane`, `tornado` or `heat_wave`. |
 | `counties` | array of strings | no | `power_plants`: several county names with state, for example `Alameda` and `Contra Costa`. |
-| `county` | string | no | `power_plants`: one county name with state, for example `Monterey`. |
+| `county` | string | no | `power_plants`, `planned_grid` (ERCOT requests), `nonprofits` and other county lists: one county name with state, for example `Monterey`. |
 | `fuel` | string, at most 200 characters | no | `power_plants`: `solar`, `wind`, `hydro`, `nuclear`, `gas`, `coal`, `oil`, `biomass`, `geothermal` or `storage`. |
 | `metro` | string | no | `power_plants`: a Census metro or micro area by name or code, for example `41860`. |
 | `min_acres` | integer | no | `dc_site_finder`: smallest lot in acres (default 20). |
@@ -3465,16 +3473,18 @@ New in v1.35:
 | `NOT_HELD` | No data held for this list. |
 | `airport` | string | no | air_routes: a US airport code, e.g. 'ATL', or its name. |
 | `balancing_authority` | string | no | planned_grid, reactor_status: an EIA balancing authority code or ISO name, e.g. ERCO, ERCOT, PJM, CISO, SWPP, MISO (instead of state). |
-| `campus_type` | string | no | strategic_campuses: semiconductor, ai_campus, defense_plant, national_lab or shipyard. |
+| `campus_type` | string | no | strategic_campuses: semiconductor, ai_campus, defense_plant, national_lab or shipyard; with a country outside the US, a kind of site as `world_for_country` names it, e.g. megaproject or economic_zone. |
+| `country` | string | no | One country by name or ISO code (Japan, JP, JPN): strategic_campuses, world_ports, world_minerals, mineral_facilities, grid_connections, national_power_stations and the renewables lists. A landlocked country says so. |
+| `ntee` | string | no | nonprofits: one NTEE major group, a letter or its name, e.g. E or 'health care'. |
 | `carrier` | string | no | Airline: a U.S. carrier code, e.g. 'DL', or its name. |
-| `city` | string | no | private_schools: a city with its state, e.g. 'Austin, TX' (or give county with state); rail_service: the city whose yards to show, e.g. 'Chicago, IL'. |
+| `city` | string | no | private_schools: a city with its state, e.g. 'Austin, TX' (or give county with state); rail_service: the city whose yards to show, e.g. 'Chicago, IL'; drone_delivery: a city a review names, e.g. 'Frisco, TX'; nonprofits: a city with its state. |
 | `commodity` | string | no | commodity_ports: an HS chapter (85) or heading (8703); minerals, mineral_imports, metals_monthly: a mineral, e.g. lithium, copper, rare earths; industry: a BEA industry name or code (e.g. 'Construction', '23') for its top input industries. |
 | `company` | string | no | company_signals: one company's ticker (UNP), SEC CIK or exact SEC name. |
 | `days` | integer | no | refinery_events, plant_upsets: the last N days (default 7, at most 30); nuclear_events: the last N days (default 90); pipeline_incidents: default 365; disruptions: default 7, at most 30; warn_notices: default 90, at most 730. |
 | `flow` | string | no | port_commodities, commodity_ports: imports (default) or exports. |
 | `min_channel_depth_ft` | integer | no | shipyard_sites: the channel depth test in feet (default 35). |
 | `month` | string | no | upcoming_elections: one month as YYYY-MM, e.g. 2027-02. |
-| `operator` | string | no | pipeline_incidents: a pipeline operator company, as PHMSA prints it (part of the name). |
+| `operator` | string | no | pipeline_incidents: a pipeline operator company, as PHMSA prints it (part of the name); drone_delivery: a drone operator, e.g. 'Wing', 'Zipline' or 'Amazon'. |
 | `page` | integer | no | strategic_campuses: the page of the list (limit rows a page, at most 25; default 1). |
 | `port` | string | no | port_commodities, port_routes: one port by city and state, e.g. 'Long Beach, CA', a Census port code '2709' or 'USACE 4110'; border_crossing: a land port, e.g. 'Laredo, TX', '2304'; port_teu: a container port, e.g. 'Savannah'; choke_check: Long Beach, Los Angeles, Houston, Savannah, Seattle, Tacoma, St. Louis or Duluth. |
 | `railroad` | string | no | rail_service: one Class I railroad, e.g. 'Union Pacific', 'BNSF', 'CSX', 'Norfolk Southern', 'CN' or 'CPKC'. |
@@ -3649,10 +3659,12 @@ What is happening at city hall for one city: council, planning commission and zo
 ### Limits
 
 - Covered now: Austin, Chicago, Dallas, Houston, LA, NYC and SF, plus smaller cities read from their own websites: Alamo Heights, Highland Park, Horseshoe Bay, Marble Falls, University Park, West Lake Hills and Wimberley in Texas, and Spring Lake and Spring Lake Township in Michigan.
-- Houston and LA come from council agendas, minutes and files held by L3R.
-- Budgets (`ask` `budget`, or `topic` `budget`): totals, General Fund spending by department and named capital projects by fiscal year, each cited to the city's own document, page or dataset. Held for Austin, Dallas, Houston, LA, NYC, SF, Chicago and Seattle, and for the smaller cities (West Lake Hills, Wimberley, Marble Falls, Horseshoe Bay, Highland Park, University Park, Alamo Heights, Spring Lake and Spring Lake Township). Other places say none is held.
+- Houston, Dallas, Charlotte and Harris County council records are read from the cities' own sites; El Paso gives meeting dates only. LA comes from council files held by L3R.
+- Economic development is its own item class: Chapter 380, development and TIRZ agreements, term sheets and arenas, e.g. topic `Mavericks arena`. Texas TIRZ zones are listed with them.
+- A file number as `topic`, e.g. `26-3648A`, finds that item.
+- Budgets (`ask` `budget`, or `topic` `budget`): totals, General Fund spending by department and named capital projects by fiscal year, each cited to the city's own document, page or dataset. Held for Austin, Dallas, Houston, LA, NYC, SF, Chicago and Seattle, and for the smaller cities (West Lake Hills, Wimberley, Marble Falls, Horseshoe Bay, Highland Park, University Park, Alamo Heights, Spring Lake and Spring Lake Township). Other places say none is held. For San Antonio, the budget lines add what CPS Energy and SAWS pay the city.
 - Dallas publishes no votes, so its vote questions say so.
-- Each item links the city's own meeting or record page. The card says as of when.
+- Each item links the city's own meeting or record page. The card says as of when, and notes when a city's record has not been read lately.
 - Officials may be named. Applicants, owners, attorneys and speakers never are.
 
 ---
@@ -4132,11 +4144,13 @@ _Law text only, not legal advice: the official code governs; check the current c
 
 New developments across San Francisco or New York City, from the cities' own open data: projects and units by stage, then a table of projects (newest status change first) with address, stage, units and affordable units, each linked to its official record, and who approved the first one.
 
+Texas master-planned communities by name (for example `Rough Hollow`, `Spanish Oaks` or `Bridgeland`) or by city (`Lakeway, TX`): acreage, developer company, planned and built homes, phases, the MUD or PID with its tax rate from the Texas Comptroller, and owners' associations from the state HOA registry, each from an official record.
+
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `place` | string | yes | 'San Francisco', 'New York City', one NYC borough (e.g. 'Brooklyn') or one SF neighborhood (e.g. 'Mission, San Francisco'). |
+| `place` | string | yes | 'San Francisco', 'New York City', one NYC borough (e.g. 'Brooklyn'), one SF neighborhood (e.g. 'Mission, San Francisco'), or a Texas master-planned community by name (e.g. 'Rough Hollow'). |
 | `state` | string | no | Two-letter state, CA or NY. |
 | `stage` | string | no | Only this stage: planning, approved, permit filed, permit approved, permit issued, construction or completed. |
 | `min_units` | integer | no | Only projects with at least this many units. |
@@ -4146,6 +4160,7 @@ New developments across San Francisco or New York City, from the cities' own ope
 
 - San Francisco (citywide or one neighborhood) and New York City (citywide or one borough).
 - 5 projects a page; projects are named only where the official record names them.
+- Texas master-planned communities: districts, MUD tax rates and owners' associations as official records print them.
 
 ### Example
 
@@ -4219,6 +4234,25 @@ _95 more: page 2._
 _Stages are the city's own status words on one scale. Units are proposed units; affordable units as the city's records count them. Owners, applicants, sponsors and contacts are not shown. DBI permits are cited by number._
 
 From Athena by L3R. Sources: SF Planning Development Pipeline; SF Planning project records; SF DBI building permits; DataSF (PDDL).
+```
+
+
+**A Texas master-planned community**
+
+```json
+{"name": "developments_for_place", "arguments": {"place": "Rough Hollow", "state": "TX"}}
+```
+
+```markdown
+### Master-planned community: Rough Hollow and Lakeway Highlands
+
+**Rough Hollow and Lakeway Highlands** (Travis County; Lakeway), Building out.
+- Jurisdiction: City of Lakeway (city limits and extraterritorial jurisdiction)
+- Acreage: about 2,086 acres ([record](https://www.lakeway-tx.gov/DocumentCenter/View/39217/First-Amended-and-Restated-Rough-Hollow-Development-Agreement-Final))
+- Developer: RH Lakeway Development, Ltd.; RH Lakeway Holdings, Ltd. (landowners under the City's development agreement) ([record](https://www.lakeway-tx.gov/DocumentCenter/View/39217/First-Amended-and-Restated-Rough-Hollow-Development-Agreement-Final))
+- On the Travis CAD 2026 roll: 2,133 parcels, 1,928 with a building, 203 with none (lots not yet built on, and common areas)
+- District: Travis County MUD No. 11 (MUD) ([record](https://interchange.puc.texas.gov/Documents/42866_70_820075.PDF)); 2025 tax rate $0.3025 per $100 (debt service $0.2300, operations $0.0725), taxable value $525,774,620 ([Texas Comptroller](https://comptroller.texas.gov/taxes/property-tax/docs/2025-special-district-rates-levies.xlsx))
+...
 ```
 
 ---
@@ -5017,19 +5051,35 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `world_for_country`
 
-One country outside the US, or a group of countries side by side, each fact from an official record or a credited dataset. Sections: strategic sites by kind (supercomputers, AI factories, chip fabs, fusion devices, research and government labs, space sites, the central bank, Antarctic stations) and defence sites, each per its record; minerals (USGS mine production, the IEA outlook labeled as projections, mines and plants); energy (Ember electricity by year and month, Global Energy Monitor power plants, IEA hydrogen projects); for the UK, Australia and Canada, grid queues and plants from national records; ports (NGA World Port Index, with tonnes or containers from Eurostat and UK DfT) and trade (CEPII BACI). A group (G7, G20, BRICS, NATO, EU, OPEC, OPEC+, ASEAN, SCO, Quad, AUKUS) compares its members, credited to each group's official site. 25 sites a page. For one site, plant or port, use `lookup_facility`.
+One country outside the US, or a group of countries side by side, each fact from an official record or a credited dataset. Sections: strategic sites by kind (supercomputers, AI factories, chip fabs, fusion devices, research and government labs, CERN accelerators, experiments and computing sites, space sites, the central bank, Antarctic stations, sovereign funds, economic and free zones, megaprojects and new cities, desalination plants), with Gulf and global south sites, and defence sites, each per its record; minerals (USGS mine production, the IEA outlook labeled as projections, mines and plants); subsurface (EITI status, mining licences and cadastres, the geology catalogue); energy (Ember electricity by year and month, Global Energy Monitor power plants, IEA hydrogen projects); for the UK, Australia and Canada, grid queues and plants from national records; ports (NGA World Port Index, with tonnes or containers from Eurostat and UK DfT) and trade (CEPII BACI); government (form of government, offices, legislature, divisions); treaties (memberships and US sanctions); economy (oil and non-oil GDP); money (the central bank, policy rates, central bank assets, reserves, gold reserves for 31 areas, CBDC status for 7, MiCA stablecoin issuers, debt); cern (membership, contributions, computing sites); research_funding (EU grants, ITER awards, private fusion). A group (G7, G20, BRICS, NATO, EU, OPEC, OPEC+, ASEAN, SCO, Quad, AUKUS) compares its members, credited to each group's official site; with `section` `money`, `World` gives every BIS policy rate and 4 stablecoin survey lines. 25 sites a page. For one site, plant or port, use `lookup_facility`.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `country` | string | no | A country name or ISO code, e.g. Japan, JP or JPN. |
-| `group` | string | no | A country group instead of a country: G7, G20, BRICS, NATO, EU, OPEC, OPEC+, ASEAN, SCO, Quad or AUKUS. |
-| `kind` | string | no | One kind of site: supercomputer, ai_factory, chip_fab, fusion_device, fusion_private, research_facility, gov_lab, space_site, central_bank or polar_station (default every kind). |
+| `group` | string | no | A country group instead of a country: G7, G20, BRICS, NATO, EU, OPEC, OPEC+, ASEAN, SCO, Quad or AUKUS. With `section` `money`, also `World`. |
+| `kind` | string | no | One kind of site: supercomputer, ai_factory, chip_fab, fusion_device, fusion_private, research_facility, accelerator, experiment, research_computing, gov_lab, space_site, central_bank, polar_station, sovereign_fund, economic_zone, megaproject or desalination_plant (default every kind). |
 | `page` | integer | no | The page of sites, 1 to 40 (default 1). |
-| `section` | string | no | One section: sites, us_military, own_defence, french_forces, foreign_bases, minerals, energy, ports, trade, grid_connections or energy_assets (default every section held). |
+| `section` | string | no | One section: sites, us_military, own_defence, french_forces, foreign_bases, minerals, subsurface, energy, ports, trade, grid_connections, energy_assets, government, treaties, economy, money, cern or research_funding (default every section held). |
 
 Each answer ends with its source line; full credits are in `attribution`.
+
+### Example
+
+```json
+{"name": "world_for_country", "arguments": {"country": "Japan", "section": "money"}}
+```
+
+```markdown
+### Japan
+#### Money and central bank
+- **Policy rate (BIS):** 1.25% (1 Dec 2026; Bank of Japan), up 0.75 points from 0.5% a year before; 5 years before -0.1%; 10 years before -0.1%; last moved 24 Sep 2026
+- **Central bank total assets (BIS):** JPY 626.19 trillion (Oct 2026); $3.98 trillion (Oct 2026); 91.3% of GDP (2026-Q3)
+- **Total reserves including gold (World Bank WDI):** $1.37 trillion (2025) (1 year before $1.23 trillion; 5 years before $1.39 trillion; 10 years before $1.23 trillion); excluding gold $1.25 trillion
+- **Gold held (Ministry of Finance Japan):** 846.0 metric tons (27.200 million fine troy ounces, metric tons converted by L3R; Nov 2026)
+...
+```
 
 ---
 
@@ -5059,7 +5109,7 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `place_pulse`
 
-One US city or county in sections, each line dated and sourced: fiscal health (the adopted budget), people (Census ACS, wages), livability (parks, health, air), economy now (development pipeline, data center projects), industry and transport (rail, airport, ports), infrastructure (who runs power, water, transit, toll roads, airport, port docks and hospitals, where held), housing (affordable housing) and plans (rezonings, capital plans, planning meetings). A section with nothing held says so. Facts, not a score or advice.
+One US city or county in sections, each line dated and sourced: fiscal health (the adopted budget), people (Census ACS, wages), livability (parks, health, air), economy now (development pipeline, data center projects), industry and transport (rail, airport, ports), infrastructure (who runs power, water, transit, toll roads, airport, port docks and hospitals, where held, and "Drone delivery reviewed" lines where an FAA review names the place), housing (affordable housing) and plans (rezonings, capital plans, planning meetings). A section with nothing held says so. Facts, not a score or advice.
 
 ### Input
 
