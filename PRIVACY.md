@@ -1,6 +1,6 @@
 # Privacy policy
 
-L3R MCP server (https://mcp.l3r.io/mcp). Effective November 8, 2026.
+L3R MCP server (https://mcp.l3r.io/mcp). Effective December 11, 2026.
 
 ## What we collect
 
@@ -23,7 +23,8 @@ The service's own log does not record the address or identifier you typed, or yo
 the server writes no per-request access log. Rate-limit counters are held in memory and cleared each day.
 
 Two providers that carry the traffic keep their own logs under their own policies. Cloudflare, which sits in front
-of the service, sees each request, including your network address. Railway, which hosts it, keeps the service's log
+of the service, sees each request, including your network address, and blocks access from the countries listed
+in [blocked access](docs/global-coverage.md#blocked-access). Railway, which hosts it, keeps the service's log
 lines described above. We ask that log lines be kept no longer than 90 days; how long each provider retains its own
 request logs is set by that provider's plan.
 
@@ -40,7 +41,11 @@ and what it gets back, under its own privacy policy.
 ## Security
 
 The service runs as its own application, apart from the rest of L3R's systems. It holds no keys to any of
-them. It uses a read-only database account and a storage key limited to the files it serves.
+them, except a signing key it uses to sign its answers. It uses a read-only database account and a storage key
+limited to the files it serves. Connections use hybrid post-quantum encryption (X25519MLKEM768).
+
+Each answer carries a signature over its content and the time it was made, so it can be checked later with
+[scripts/l3r_verify.py](scripts/l3r_verify.py). The signature holds no information about you.
 
 ## Contact
 
