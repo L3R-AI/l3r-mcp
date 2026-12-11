@@ -1,6 +1,6 @@
 # Terms of use
 
-L3R MCP server (https://mcp.l3r.io/mcp). Effective December 9, 2026.
+L3R MCP server (https://mcp.l3r.io/mcp). Effective December 11, 2026.
 
 These terms cover the use of L3R's MCP server, directly or through an AI assistant. L3R, Inc. ("L3R") provides the
 service. By calling it, or by connecting it to an assistant that calls it, you accept these terms.
@@ -57,8 +57,8 @@ a person or a group, including under fair housing laws.
 
 You may not use the service to identify, locate, contact or harass a person. You may not use it to try to
 re-identify anyone from Census figures. You may not use it in any way that breaks the law or the terms of the
-public sources it draws on. U.S. export and sanctions laws apply. Access from comprehensively
-sanctioned countries is blocked.
+public sources it draws on. US export and sanctions laws apply. Access from [sanctioned countries](docs/global-coverage.md#sanctioned-countries)
+and [countries of concern](docs/global-coverage.md#countries-of-concern) is blocked.
 
 ## 9. Availability
 
