@@ -14,5 +14,16 @@ Test only with your own calls, stay within the [published limits](https://mcp.l3
 
 ## Post-quantum protection
 
-- **Connections** — mcp.l3r.io uses hybrid post-quantum encryption (X25519MLKEM768). Traffic recorded today cannot be decrypted later by a quantum computer.
-- **Signed data** — Every data file L3R publishes carries two signatures, Ed25519 and post-quantum ML-DSA-65 (FIPS 204). Check any file with [scripts/l3r_verify.py](scripts/l3r_verify.py) against the [public keys](https://mcp.l3r.io/.well-known/l3r-signing-keys.json), as [docs/verify.md](docs/verify.md) shows.
+L3R protects data against future quantum attacks at every layer we control.
+
+| Layer | Protection |
+|---|---|
+| Connections to L3R | Hybrid post-quantum encryption (X25519MLKEM768) on mcp.l3r.io. Traffic recorded today cannot be decrypted later by a quantum computer. |
+| Connections from L3R to providers | Hybrid post-quantum encryption to AWS, Anthropic, OpenAI and Cloudflare, and to others as they add support |
+| Published data | Every data file carries two signatures, Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)). Check one with [scripts/l3r_verify.py](scripts/l3r_verify.py). |
+| Signed answers | Each answer carries Ed25519 and ML-DSA-65 signatures. Verify a saved answer offline, as [docs/verify.md](docs/verify.md#check-a-signed-answer) shows. |
+| Transparency log | Every signed file is logged in a public, append-only log at [mcp.l3r.io/.well-known/l3r-log/](https://mcp.l3r.io/.well-known/l3r-log/head.json), as [docs/verify.md](docs/verify.md#transparency-log) shows. |
+| Stored data | Encrypted at rest with AES-256 |
+| Certificates | Moving to post-quantum certificates as browsers adopt them |
+
+The [public keys](https://mcp.l3r.io/.well-known/l3r-signing-keys.json) cover both files and answers.

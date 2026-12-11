@@ -23,14 +23,14 @@
 | **Place** | Census, districts and officials, elections, schools, parks, health, air, nonprofits |
 | **Zoning and city records** | Zoning and overlays, permits, council votes, ordinances, codes, budgets, tax increment districts |
 | **Risk and site** | FEMA hazards, cleanup sites, wetlands, protected areas, sewer, drone rules, public land |
-| **Energy and power** | Grid, utilities, prices, plants, queues, power waits, equipment lead times |
-| **Industry and frontier tech** | Data centers, chip fabs, AI campuses, quantum and supercomputers, defense, labs, shipyards |
-| **Logistics and supply chain** | Warehouses, ports, ships, rail, air cargo and airlines, river freight, borders |
+| **Energy and power** | Grid, utilities, prices, plants, queues, pumped storage, reserve margins, power waits, equipment lead times |
+| **Industry and frontier tech** | Data centers, chip fabs, AI campuses, quantum and supercomputers, aerospace backlogs and suppliers, defense, labs, shipyards |
+| **Logistics and supply chain** | Warehouses, ports, ships, rail, air cargo, airlines and their history, aircraft lessors, company aircraft, river freight, borders |
 | **Water** | Dams, desalination plants with production and prices |
-| **Funds, firms and markets** | Advisers and funds, 13F, private offerings, company financials, order routing, connections |
-| **Banking and crypto** | Banks and neobanks in Europe, stablecoins and flows, crypto licenses, freezes, agent payments, tokenization |
-| **Risk lists and security** | Sanctions, FATF and Treasury lists, enforcement, quantum readiness, exploited vulnerabilities |
-| **World and economy** | Power, ports, trade, minerals, heritage, central banks; rates, GDP, inflation, debt, jobs |
+| **Funds, firms and markets** | Advisers and funds, 13F, private offerings, IPO exits, pension commitments, company financials, order routing, roll-ups, connections |
+| **Banking and crypto** | Banks and neobanks in Europe, cross-border bank claims, stablecoins and flows, crypto licenses, freezes, agent payments, tokenization |
+| **Risk lists and security** | Sanctions refreshed daily, FATF and Treasury lists, enforcement, quantum readiness, certificates, grid security penalties, exploited vulnerabilities |
+| **World and economy** | Power, ports, trade, minerals and strategic goods flows, heritage, central banks; rates, GDP, inflation, debt, jobs |
 
 Each answer is a short Markdown card plus the full JSON.
 
@@ -39,6 +39,18 @@ Each answer is a short Markdown card plus the full JSON.
 ```text
 https://mcp.l3r.io/mcp
 ```
+
+**Focused endpoints (optional)** — the same server filtered to 8 to 15 tools, for clients that pick better from a short list.
+
+| Endpoint | Tools for |
+|---|---|
+| `https://mcp.l3r.io/mcp/property` | One US address, building or parcel |
+| `https://mcp.l3r.io/mcp/places` | A US city, county or neighborhood |
+| `https://mcp.l3r.io/mcp/markets` | The US economy, industries, trade, companies and data center projects |
+| `https://mcp.l3r.io/mcp/energy` | Power plants, the grid, utilities, minerals, federal lands and contamination |
+| `https://mcp.l3r.io/mcp/world` | Countries outside the US, global trade and markets |
+
+Each endpoint's tools are listed in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
 ### Claude
 
@@ -99,20 +111,20 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 <details>
 <summary>Example questions</summary>
 
-- **Building** — "How many units are in 432 Park Ave, and how tall is it next to its neighbors?"
-- **Zoning** — "Could I build a duplex on an RS-3 lot in Tulsa, and how tall?"
-- **Neighborhood** — "How many homes are in Rough Hollow in Lakeway, and how big is the typical one?"
-- **Site screen** — "Are there wetlands, cleanup sites or sewer gaps that could slow a build at 1 Canal St in New Orleans?"
-- **Data centers** — "Where in Prince William County could a 100-acre data center go near a 230 kV line?"
-- **Power waits** — "How long are large loads waiting for power in Ohio versus Virginia?"
-- **Grid** — "How much of ERCOT's demand did solar cover yesterday afternoon versus a year ago?"
-- **Ports** — "What does Long Beach import from China, and how has it changed this year?"
-- **Supply chain** — "Are containers, rail dwell or water levels slowing the Port of Houston right now?"
-- **Company** — "Where does Equinix own data centers by state, and which sites do federal records name?"
-- **World energy** — "How does Germany's power mix last month compare with a year ago, and what are its biggest coal plants?"
+- **Data centers** — "Can a 50 MW data center go on this Loudoun County parcel?"
+- **Banks** — "How much do US banks have in Germany, and German banks in the US?"
+- **Aircraft** — "How big are AerCap's and Air Lease's fleets, and what's Boeing's backlog?"
+- **Roll-ups** — "Who's buying up fire truck makers?"
+- **Order routing** — "Who pays Robinhood for its stock orders?"
+- **Quantum** — "Are US banks ready for quantum computers?"
+- **Stablecoins** — "How much RLUSD is outstanding on the XRP Ledger?"
+- **Building** — "How many units are in 432 Park Ave?"
+- **Zoning** — "How tall can I build on an RS-3 lot in Tulsa?"
+- **Power waits** — "How long do large loads wait for power in Ohio versus Texas?"
+- **Grid** — "How much of ERCOT's power came from solar yesterday?"
+- **Ports** — "What does Long Beach import, and from where?"
 - **Countries** — "How do BRICS members compare on electricity and minerals?"
-- **Grid abroad** — "How much of Great Britain's grid queue is data centers?"
-- **Rail** — "Which abandoned rail lines in Michigan became trails, and when were they abandoned?"
+- **Rail** — "Which abandoned rail lines in Michigan became trails?"
 
 </details>
 
@@ -358,7 +370,7 @@ Full credits are in each answer's `attribution` field.
 
 ## Security & terms
 
-**L3R is post-quantum protected.** Hybrid post-quantum encryption (X25519MLKEM768) on all connections, and published data files [signed](docs/verify.md) with ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)).
+**L3R is post-quantum protected.** Hybrid post-quantum encryption (X25519MLKEM768) on all connections, and published data files and every answer [signed](docs/verify.md) with Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)). [Details](SECURITY.md#post-quantum-protection).
 
 **US export and sanctions laws apply.** Access from [sanctioned countries](docs/global-coverage.md#sanctioned-countries) and [countries of concern](docs/global-coverage.md#countries-of-concern) is blocked.
 
