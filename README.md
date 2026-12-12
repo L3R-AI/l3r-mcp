@@ -40,8 +40,6 @@ Each answer is a short Markdown card plus the full JSON.
 https://mcp.l3r.io/mcp
 ```
 
-## Topic endpoints
-
 Each endpoint carries only the 8–15 tools for one topic.
 
 | Endpoint | Covers |
