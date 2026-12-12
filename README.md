@@ -384,4 +384,4 @@ Questions: [mcp@l3r.io](mailto:mcp@l3r.io) or [open an issue](../../issues).
 
 ---
 
-Built by L3R.
+Built by L3R
