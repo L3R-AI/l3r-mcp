@@ -54,6 +54,8 @@ Each endpoint carries only the 8–15 tools for one topic.
 
 The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
+Use the main endpoint unless your client works better with fewer tools.
+
 ### ChatGPT
 
 Add from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd22d6fe608191a1e63fb4ef81b969), or turn on Developer mode and add a connector with URL and no authentication.
