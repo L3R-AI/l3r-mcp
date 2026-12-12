@@ -40,7 +40,7 @@ Each answer is a short Markdown card plus the full JSON.
 https://mcp.l3r.io/mcp
 ```
 
-#### Focused endpoints
+## Topic endpoints
 
 Each endpoint carries only the 8–15 tools for one topic.
 
@@ -54,7 +54,7 @@ Each endpoint carries only the 8–15 tools for one topic.
 
 The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
-Use the main endpoint unless your client works better with fewer tools.
+## Add to a client
 
 ### ChatGPT
 
