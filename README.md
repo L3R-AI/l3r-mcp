@@ -40,17 +40,19 @@ Each answer is a short Markdown card plus the full JSON.
 https://mcp.l3r.io/mcp
 ```
 
-**Focused endpoints (optional)** — the same server filtered to 8 to 15 tools, for clients that pick better from a short list.
+### Focused endpoints (optional)
 
-| Endpoint | Tools for |
+Each endpoint carries only the 8–15 tools for one topic, which helps clients that choose better from a short list.
+
+| Endpoint | Covers |
 |---|---|
-| `https://mcp.l3r.io/mcp/property` | One US address, building or parcel |
+| `https://mcp.l3r.io/mcp/property` | A US address, building or parcel |
 | `https://mcp.l3r.io/mcp/places` | A US city, county or neighborhood |
 | `https://mcp.l3r.io/mcp/markets` | The US economy, industries, trade, companies and data center projects |
 | `https://mcp.l3r.io/mcp/energy` | Power plants, the grid, utilities, minerals, federal lands and contamination |
 | `https://mcp.l3r.io/mcp/world` | Countries outside the US, global trade and markets |
 
-Each endpoint's tools are listed in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
+The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
 ### Claude
 
