@@ -376,11 +376,11 @@ Full credits are in each answer's `attribution` field.
 
 **US export and sanctions laws apply.** Access from [sanctioned countries](docs/global-coverage.md#sanctioned-countries) and [countries of concern](docs/global-coverage.md#countries-of-concern) is blocked.
 
+[Terms](TERMS.md) | [Privacy](PRIVACY.md) | [Security](SECURITY.md)
+
 ## Contact
 
 Questions: [mcp@l3r.io](mailto:mcp@l3r.io) or [open an issue](../../issues).
-
-[Terms](TERMS.md) | [Privacy](PRIVACY.md) | [Security](SECURITY.md)
 
 ---
 
