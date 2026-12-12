@@ -54,16 +54,6 @@ Each endpoint carries only the 8–15 tools for one topic.
 
 The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
-### Claude
-
-Add from [connector directory](https://claude.ai/directory/l3r) (listing description pending update), or add a custom connector with URL.
-
-#### Claude Code
-
-```sh
-claude mcp add --transport http l3r https://mcp.l3r.io/mcp
-```
-
 ### ChatGPT
 
 Add from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd22d6fe608191a1e63fb4ef81b969), or turn on Developer mode and add a connector with URL and no authentication.
@@ -72,6 +62,16 @@ Add from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd
 
 ```sh
 codex mcp add l3r --url https://mcp.l3r.io/mcp
+```
+
+### Claude
+
+Add from [connector directory](https://claude.ai/directory/l3r) (listing description pending update), or add a custom connector with URL.
+
+#### Claude Code
+
+```sh
+claude mcp add --transport http l3r https://mcp.l3r.io/mcp
 ```
 
 ### Gemini
