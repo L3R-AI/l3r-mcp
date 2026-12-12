@@ -19,6 +19,12 @@ Tiers match the world map: the number of distinct data families shown for a coun
 
 **Tier 3:** Afghanistan, Albania, Algeria, Angola, Armenia, Azerbaijan, Bahrain, Bangladesh, Belarus, Bosnia and Herz., Botswana, Cambodia, Cameroon, Chile, Colombia, Costa Rica, Cyprus, Côte d'Ivoire, Dem. Rep. Congo, Denmark, Dominican Rep., Ecuador, El Salvador, Estonia, Ethiopia, Fiji, Gabon, Ghana, Guatemala, Honduras, Iceland, Israel, Jordan, Kuwait, Kyrgyzstan, Latvia, Lebanon, Luxembourg, Madagascar, Malawi, Malaysia, Mali, Malta, Mauritania, Mongolia, Mozambique, Myanmar, Nigeria, Oman, Pakistan, Panama, Paraguay, Peru, Qatar, Senegal, Serbia, Sierra Leone, Slovakia, Slovenia, South Africa, Sri Lanka, Suriname, Tajikistan, Thailand, Tunisia, Uganda, Uzbekistan, Zambia, Zimbabwe.
 
+## Property (1)
+
+| Country | Coverage |
+|---|---|
+| United Kingdom | Properties across Great Britain by postcode, UPRN or point; Land Registry outlines in England and Wales; planning designations in England. No owners, prices or street-address search. |
+
 ## Electricity and power plants (220)
 
 Annual and monthly electricity generation by source, power plants by fuel and status, and hydrogen projects, from national statistics and open energy datasets (Ember, Global Energy Monitor, IEA).
