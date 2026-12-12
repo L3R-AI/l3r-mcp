@@ -113,20 +113,20 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 <details>
 <summary>Example questions</summary>
 
-- **Data centers** — "Can a 50 MW data center go on this Loudoun County parcel?"
-- **Banks** — "How much do US banks have in Germany, and German banks in the US?"
-- **Aircraft** — "How big are AerCap's and Air Lease's fleets, and what's Boeing's backlog?"
-- **Roll-ups** — "Who's buying up fire truck makers?"
-- **Order routing** — "Who pays Robinhood for its stock orders?"
-- **Quantum** — "Are US banks ready for quantum computers?"
-- **Stablecoins** — "How much RLUSD is outstanding on the XRP Ledger?"
-- **Building** — "How many units are in 432 Park Ave?"
-- **Zoning** — "How tall can I build on an RS-3 lot in Tulsa?"
-- **Power waits** — "How long do large loads wait for power in Ohio versus Texas?"
-- **Grid** — "How much of ERCOT's power came from solar yesterday?"
-- **Ports** — "What does Long Beach import, and from where?"
-- **Countries** — "How do BRICS members compare on electricity and minerals?"
-- **Rail** — "Which abandoned rail lines in Michigan became trails?"
+- **Data centers**: "Can a 50 MW data center go on this parcel near Ashburn, Virginia?"
+- **Zoning**: "How tall can I build on an RS-3 lot in Tulsa?"
+- **Building**: "How many units are in 432 Park Ave?"
+- **Tariffs**: "What's the US duty on permanent magnets from China?"
+- **Ownership**: "Which development and investment arms sit under CBRE?"
+- **Power waits**: "How long do large loads wait for power in Columbus, Ohio, versus Dallas?"
+- **Grid**: "How much of Texas's power came from solar yesterday?"
+- **Ports**: "What does the Port of Long Beach import, and from where?"
+- **Blockchains**: "When did Solana last halt, and for how long?"
+- **Stablecoins**: "Which stablecoin issuers hold US bank charters?"
+- **Banks**: "How much do US banks have in Germany, and German banks in the US?"
+- **Roll-ups**: "Who's buying up HVAC companies in Texas?"
+- **Rail**: "Which abandoned rail lines in Michigan became trails?"
+- **Countries**: "How do BRICS members compare on electricity and minerals?"
 
 </details>
 
