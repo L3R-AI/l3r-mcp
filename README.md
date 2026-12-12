@@ -230,6 +230,7 @@ This is L3R's public slice. Facts appear only where publishers allow. A missing 
 | Topic | Limit |
 |---|---|
 | Properties | 128M+ in 2,229 counties, plus 4.8M from address records ([how keys work](docs/properties-parcels.md)) |
+| UK property | Great Britain, by postcode, UPRN or point |
 | Parcels | County parcel numbers and outlines as published |
 | Buildings | 97M+ building records on 71M properties |
 | Hazards | FEMA ratings by Census tract; flood zones in San Francisco for now |
