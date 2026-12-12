@@ -108,28 +108,6 @@ Add URL as a streamable HTTP server:
 
 Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typescript/lookup.ts), [curl](examples/curl/examples.sh).
 
-## Try it
-
-<details>
-<summary>Example questions</summary>
-
-- **Data centers**: "Can a 50 MW data center go on this parcel near Ashburn, Virginia?"
-- **Zoning**: "How tall can I build on an RS-3 lot in Tulsa?"
-- **Building**: "How many units are in 432 Park Ave?"
-- **Tariffs**: "What's the US duty on permanent magnets from China?"
-- **Ownership**: "Which development and investment arms sit under CBRE?"
-- **Power waits**: "How long do large loads wait for power in Columbus, Ohio, versus Dallas?"
-- **Grid**: "How much of Texas's power came from solar yesterday?"
-- **Ports**: "What does the Port of Long Beach import, and from where?"
-- **Blockchains**: "When did Solana last halt, and for how long?"
-- **Stablecoins**: "Which stablecoin issuers hold US bank charters?"
-- **Banks**: "How much do US banks have in Germany, and German banks in the US?"
-- **Roll-ups**: "Who's buying up HVAC companies in Texas?"
-- **Rail**: "Which abandoned rail lines in Michigan became trails?"
-- **Countries**: "How do BRICS members compare on electricity and minerals?"
-
-</details>
-
 ## Tools
 
 | Group | Tools |
@@ -207,6 +185,26 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | **Schools** | |
 | [`school_lookup`](docs/tools.md#school_lookup) | A public or private school or college by name |
 | [`schools_for_property`](docs/tools.md#schools_for_property) | Zoned and nearby schools and colleges for an address |
+
+</details>
+
+<details>
+<summary>Example questions</summary>
+
+- **Data centers**: "Can a 50 MW data center go on this parcel near Ashburn, Virginia?"
+- **Zoning**: "How tall can I build on an RS-3 lot in Tulsa?"
+- **Building**: "How many units are in 432 Park Ave?"
+- **Tariffs**: "What's the US duty on permanent magnets from China?"
+- **Flood risk**: "Is this Houston address in a FEMA flood zone?"
+- **Power waits**: "How long do large loads wait for power in Columbus, Ohio, versus Dallas?"
+- **Grid**: "How much of Texas's power came from solar yesterday?"
+- **Ports**: "What does the Port of Long Beach import, and from where?"
+- **Blockchains**: "When did Solana last halt, and for how long?"
+- **Stablecoins**: "Which stablecoin issuers hold US bank charters?"
+- **Banks**: "How much do US banks have in Germany, and German banks in the US?"
+- **Roll-ups**: "Who's buying up HVAC companies in Texas?"
+- **Rail**: "Which abandoned rail lines in Michigan became trails?"
+- **Countries**: "How do BRICS members compare on electricity and minerals?"
 
 </details>
 
@@ -370,7 +368,7 @@ Full credits are in each answer's `attribution` field.
 
 </details>
 
-## Security & terms
+## Terms & security
 
 L3R is **post-quantum protected**. Hybrid post-quantum encryption (X25519MLKEM768) on all connections, and published data files and every answer [signed](docs/verify.md) with Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)). [Details](SECURITY.md#post-quantum-protection).
 
