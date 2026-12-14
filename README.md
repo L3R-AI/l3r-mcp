@@ -42,16 +42,15 @@ https://mcp.l3r.io/mcp
 
 Each endpoint carries only the 8–15 tools for one topic.
 
-- **Property**: a US address, building or parcel  
-  `https://mcp.l3r.io/mcp/property`
-- **Places**: a US city, county or neighborhood  
-  `https://mcp.l3r.io/mcp/places`
-- **Markets**: the US economy, industries, trade, companies and data center projects  
-  `https://mcp.l3r.io/mcp/markets`
-- **Energy**: power plants, the grid, utilities, minerals, federal lands and contamination  
-  `https://mcp.l3r.io/mcp/energy`
-- **World**: countries outside the US, global trade and markets  
-  `https://mcp.l3r.io/mcp/world`
+Property covers a US address, building or parcel. Places covers a US city, county or neighborhood. Markets covers the US economy, industries, trade, companies and data center projects. Energy covers power plants, the grid, utilities, minerals, federal lands and contamination. World covers countries outside the US, global trade and markets.
+
+| Endpoint | URL |
+|---|---|
+| Property | `https://mcp.l3r.io/mcp/property` |
+| Places | `https://mcp.l3r.io/mcp/places` |
+| Markets | `https://mcp.l3r.io/mcp/markets` |
+| Energy | `https://mcp.l3r.io/mcp/energy` |
+| World | `https://mcp.l3r.io/mcp/world` |
 
 The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
