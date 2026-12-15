@@ -23,10 +23,12 @@
 | **Place** | Census, districts and officials, elections, schools, parks, health, air, nonprofits |
 | **Zoning and city records** | Zoning and overlays, permits, council votes, ordinances, codes, budgets, tax increment districts |
 | **Risk and site** | FEMA hazards, cleanup sites, wetlands, protected areas, sewer, drone rules, public land |
-| **Energy and power** | Grid, utilities, prices, plants, queues, pumped storage, reserve margins, power waits, equipment lead times |
+| **Energy and power** | Grid, utilities, prices, plants, queues, pumped storage, reserve margins, power waits, equipment lead times, firm gas pipeline capacity by company |
 | **Industry and frontier tech** | Data centers, chip fabs, AI campuses, quantum and supercomputers, aerospace backlogs and suppliers, defense, labs, shipyards |
 | **Logistics and supply chain** | Warehouses, ports, ships, rail, air cargo, airlines and their history, aircraft lessors, company aircraft, river freight, borders |
 | **Water** | Dams, desalination plants with production and prices |
+| **Natural world** | Named natural features worldwide: peaks, volcanoes, rivers, lakes, glaciers, islands; terrain, land cover, sea depths |
+| **Correctional facilities** | Federal, state and immigration detention facilities with population; closed prisons and their reuse |
 | **Funds, firms and markets** | Advisers and funds, 13F, private offerings, IPO exits, pension commitments, company financials, order routing, roll-ups, connections |
 | **Banking and crypto** | Banks and neobanks in Europe, cross-border bank claims, stablecoins and flows, crypto licenses, freezes, agent payments, tokenization |
 | **Risk lists and security** | Sanctions refreshed daily, FATF and Treasury lists, enforcement, quantum readiness, certificates, grid security penalties, exploited vulnerabilities |
@@ -179,7 +181,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area |
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county, a state or the US |
 | [`elections_for_place`](docs/tools.md#elections_for_place) | Certified election results by county, by precinct in Minnesota |
-| [`list_reference_data`](docs/tools.md#list_reference_data) | Ranked lists and counts across 150+ topics, from funds and banks to ports, power and minerals |
+| [`list_reference_data`](docs/tools.md#list_reference_data) | Ranked lists and counts across 150+ topics, from funds and banks to ports, power, minerals and prisons |
 | [`livability_for_place`](docs/tools.md#livability_for_place) | Parks, public health, air, toxic releases, housing growth and city spending for a place |
 | [`place_pulse`](docs/tools.md#place_pulse) | A city or county in sections, from budget and people to livability, economy and transport |
 | **Schools** | |
@@ -205,6 +207,8 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 - **Roll-ups**: "Who's buying up HVAC companies in Texas?"
 - **Rail**: "Which abandoned rail lines in Michigan became trails?"
 - **Countries**: "How do BRICS members compare on electricity and minerals?"
+- **Prisons**: "Which prisons and immigration detention centers are in Texas?"
+- **Nature**: "What volcanoes are in Indonesia?"
 
 </details>
 
@@ -233,7 +237,9 @@ This is L3R's public slice. Facts appear only where publishers allow. A missing 
 | UK property | Great Britain, by postcode, UPRN or point |
 | Parcels | County parcel numbers and outlines as published |
 | Buildings | 97M+ building records on 71M properties |
-| Hazards | FEMA ratings by Census tract; flood zones in San Francisco for now |
+| Hazards | FEMA ratings by Census tract; FEMA flood zones in about 2,500 counties across all states |
+| Correctional facilities | 553 facilities: federal, immigration detention, state for MD, IA, CT, CA, UT and AR, and some local; 40 closed sites. Other states' prisons and most county jails are not held yet |
+| Natural world | Named features and country terrain, land cover and sea depths from open global datasets; figures as each source gives them |
 | Site screen | A first look; layers not held are named, never shown as clear |
 | Grid | Hourly figures refreshed daily, not live |
 | Elections | General elections from 2020 |
@@ -360,11 +366,13 @@ Full credits are in each answer's `attribution` field.
 | Place and people | Census (ACS 2020 to 2024, TIGER/Line), election offices, MIT Election Lab (CC0), FBI |
 | History | Library of Congress, USGS, National Register of Historic Places |
 | Risk and land | FEMA, EPA, USGS, USFWS, BLM, USACE, Federal Register, tree cover loss (Hansen/UMD/Google/USGS/NASA, CC BY 4.0) |
-| Energy | EIA, FERC, the grid operators, state utility commissions, Catalyst PUDL (CC BY 4.0), NLR, formerly NREL (no endorsement implied), IRENA, WRI Aqueduct (CC BY 4.0); spot prices EIA (source: LSEG); NJ gas territories with NJDEP's disclaimer |
+| Energy | EIA, FERC (including Form 549-B), the grid operators, state utility commissions, Catalyst PUDL (CC BY 4.0), NLR, formerly NREL (no endorsement implied), IRENA, WRI Aqueduct (CC BY 4.0); spot prices EIA (source: LSEG); NJ gas territories with NJDEP's disclaimer |
 | Data centers and industry | Official records and company filings, each linked on its card |
 | Transport and supply chain | BTS, USACE, MARAD, NOAA, FAA, Surface Transportation Board, railroads' reports (with credit), Census trade |
 | Economy and companies | Treasury, Federal Reserve, BEA, Census, Labor, USDA, SEC, World Bank (CC BY 4.0), IMF |
 | Schools | U.S. Department of Education, NSF, state education agencies |
+| Correctional facilities | Federal Bureau of Prisons, ICE, and the corrections departments of Maryland, Iowa, Connecticut, California, Utah and Arkansas |
+| Natural world | GEBCO, GeoNames (CC BY 4.0), HydroLAKES (CC BY 4.0), HydroRIVERS (HydroSHEDS licence), NOAA NCEI, Natural Earth, Copernicus DEM, ESA WorldCover (CC BY 4.0) |
 | World | Ember (CC BY 4.0), Global Energy Monitor (CC BY 4.0), IEA (with credit; minerals CC BY 4.0), USGS (CC0), NGA, Eurostat (CC BY 4.0), CEPII BACI (Licence Ouverte 2.0), national governments and grid operators (OGL v3.0, OGL Canada, AEMO with credit, CC BY 4.0) |
 
 </details>
