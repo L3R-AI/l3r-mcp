@@ -42,6 +42,8 @@ Counts are read from the files the MCP itself serves, **as of December 9, 2026**
 | City buildings | 1,279,100 | New York City and San Francisco buildings with their own building number |
 | Condominium unit keys | 379,436 | Unit lots in New York City and San Francisco with their own key |
 
+The 2,229 counties with parcel keys, New York City and San Francisco included, are home to about 92% of Americans, 311.7 million of 340.1 million people in the Census Bureau's Vintage 2024 county population estimates.
+
 Properties and parcels are nearly the same number, because outside New York City and San Francisco each parcel number is one key. Buildings outnumber properties with a building because many parcels hold more than one. New York City and San Francisco lots are keyed in their own city tables and are not part of the 128 million.
 
 ## How keys stay stable
