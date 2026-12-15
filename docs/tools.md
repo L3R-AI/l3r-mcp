@@ -703,8 +703,8 @@ Give `property_key`, `query`, or `lat` with `lon`.
 
 ### Limits
 
-A rating describes the Census tract, not the parcel. The FEMA flood zone is not given yet, and not being shown in a
-mapped flood zone never means no flood risk. An EPA site nearby is not a finding about the property, and absence from
+A rating describes the Census tract, not the parcel. FEMA flood zones are held for about 2,500 counties across all
+states, and where a county is not loaded the card says so. Not being shown in a mapped flood zone never means no flood risk. An EPA site nearby is not a finding about the property, and absence from
 EPA's lists is not a clean bill. Screening information only, not a hazard, flood or environmental determination.
 
 ### Examples
@@ -860,7 +860,7 @@ Zoning, rights or permits for this property? Ask Athena, L3R's assistant → htt
 
 ## `nearby_for_property`
 
-Use this when someone asks what is near a US address: utilities, highways, rail, airports, transmission lines, schools, hospitals, parks or other infrastructure. What is around a US property, kept short: the nearest item per category with its straight-line distance and source (limit 1 to 3). Give property_key or query. Default topics: utilities, transport, energy (plants, pipelines, transmission, queues), renewables, data_centers, community (school, hospital), broadband, ev and military.
+Use this when someone asks what is near a US address: utilities, highways, rail, airports, transmission lines, schools, hospitals, parks or other infrastructure. What is around a US property, kept short: the nearest item per category with its straight-line distance and source (limit 1 to 3). Give property_key or query. Default topics: utilities, transport, energy (plants, pipelines, transmission, queues), renewables, data_centers, community (school, hospital, correctional facility), broadband, ev and military.
 
 Only when asked: towers, mines (BLM claims counted, never a claim name or claimant), space, dams, industry, federal, wind_solar, subsurface, energy_sites ('nuclear plants near X', hydro, terminals, refineries), fuel, rail, maritime, bridges, freight, aviation (airspace and drone rules at the point: never flight permission), roads and culture (IMLS museums, last updated 2018, and libraries). E.g. 'power plants near X' -> topics=['energy']; 'any dams near X' -> topics=['dams']; 'can I fly a drone at X' -> topics=['aviation']. Straight-line distances only, never a survey or locate. A category with nothing shown is listed in not_held; it never means the thing does not exist.
 
@@ -873,6 +873,7 @@ Official public records only; no owners, values or sales. Or give lat and lon: t
 | `city` | string | no |  |
 | `county` | string | no | County (for a parcel number). |
 | `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
+| `level` | string | no | Correctional lists: federal, immigration detention, state or local. |
 | `limit` | integer, 1 to 3 | no | Items per category, 1 to 3 (default 1). |
 | `lon` | number, -180 to 180 | no | Longitude, WGS84. |
 | `property_key` | string | no | A PROP- key from lookup_property. |
@@ -892,7 +893,7 @@ Give `property_key`, `query`, or `lat` with `lon`.
 | `energy` | Nearest EIA-860 power plant: fuel and MW. |
 | `renewables` | Nearest solar, wind or storage project, operating or proposed, within 10 miles. |
 | `data_centers` | Registry rows that a government record places: name, status and MW. |
-| `community` | Nearest public school (NCES) and hospital (CMS). |
+| `community` | Nearest public school (NCES), hospital (CMS) and correctional facility within 25 miles. |
 | `broadband` | Top fixed providers at the point with max advertised speeds, from the FCC National Broadband Map. Satellite is not listed. |
 | `ev` | Nearest open public EV charging station (AFDC): network, DC fast and Level 2 ports. |
 | `towers` | FCC-registered antenna structures: type and height. Only when asked. |
@@ -3485,7 +3486,7 @@ Status READ or NOT_HELD; the true count comes with the capped list. Give the lin
 
 ### Lists
 
-Every list the server answers, 156 in all, from the `list` argument's own catalogue. Arguments not marked required are optional filters; each is described under Input.
+Every list the server answers, 170 in all, from the `list` argument's own catalogue. Arguments not marked required are optional filters; each is described under Input.
 
 | List | What it lists | Required arguments |
 |---|---|---|
@@ -3613,6 +3614,11 @@ Every list the server answers, 156 in all, from the `list` argument's own catalo
 | `trump_family_stakes` | Trump family DJT and ABTC stakes over time | none |
 | `market_infrastructure_tokenization` | DTCC tokenization records (SEC, FR) | none |
 | `agent_payments` | AI agent payment protocols and products | none |
+| `monetary_projects` | Central bank projects and CBDCs | none |
+| `intl_institutions` | World Bank projects, EU law dates | none |
+| `payment_rails` | Payment rails, corridors, Swift, ISO standards | none |
+| `migration` | UK censuses, US green cards, migrants | none |
+| `crypto_protocols` | Crypto standards, CVEs, outages, exploits | none |
 | `heritage_sites` | Heritage register sites by country | country |
 | `subdivisions` | A county's subdivisions by parcels | county with state |
 | `digital_bonds` | Blockchain bonds: issuer, amount, platform | none |
@@ -3629,6 +3635,7 @@ Every list the server answers, 156 in all, from the `list` argument's own catalo
 | `water_agreements` | Colorado River guidelines and shortage | none |
 | `frontier_build` | Quantum, AI, fab, fusion, launch site counts | none |
 | `earth_stations` | Satellite earth stations (FCC C-band) | none |
+| `natural_features` | Named peaks, rivers, lakes, volcanoes, glaciers | type, country or query |
 | `desalination_plants` | Desalination plants from official records | country |
 | `israel_funded_companies` | Israel Innovation Authority investees | none |
 | `institutions` | Advisers, broker-dealers, 13F filers by AUM | none |
@@ -3636,15 +3643,23 @@ Every list the server answers, 156 in all, from the `list` argument's own catalo
 | `private_offerings` | Form D private offerings (SEC) | none |
 | `beneficial_owners` | An issuer's insiders and 5% holders (SEC) | entity |
 | `entity_profile` | One entity's IDs, filings, financials | entity |
+| `lp_commitments` | Pension commitments and returns | none |
+| `ipo_exits` | IPO selling holders and proceeds | entity or issuer |
 | `sanctions_screening` | Screen against UK, EU, OFAC sanctions | query |
 | `financial_enforcement` | FinCEN and OFAC enforcement actions | none |
 | `jurisdiction_risk` | A country's FATF status and ratings | country |
 | `quantum_readiness` | Post-quantum TLS readiness and PQC dates | none |
+| `tariff_actions` | US tariff actions (Federal Register) | none |
+| `tariff_rates` | Tariff rates by HTS code | query |
 | `known_exploited_vulnerabilities` | CISA's exploited CVEs by vendor or product | none |
 | `banks_europe` | European banks: supervisor, LEI, size, claims | none |
 | `europe_markets` | Europe venues, exchanges, CCPs, CSDs, FX hub | none |
 | `order_routing` | Broker order routing, market maker shares | none |
+| `connections` | An entity's or a place's sourced links | entity, or state |
 | `rollup_radar` | Healthcare roll-ups by owner, niche, state | none |
+| `space_missions` | NASA missions by centre: status, cost | none |
+| `correctional_facilities` | Prisons, jails and ICE detention by state | none |
+| `correctional_closures` | Closed prisons: status, sale, reuse | none |
 
 ### Input
 
@@ -3663,7 +3678,7 @@ Every list the server answers, 156 in all, from the `list` argument's own catalo
 | `commodity` | string | no | Commodity_ports (HS code), minerals, material_flow, industry: one commodity. |
 | `company` | string | no | Company_signals, equipment_wait, motor_carriers, crypto_enforcement, rollup_radar, order_routing: one company. |
 | `counties` | array of strings, at most 25 | no | Power_plants, planned_grid: several counties, with state. |
-| `country` | string | no | World_ports, world_minerals, heritage_sites, other world lists: one country (strategic_campuses: US too). |
+| `country` | string | no | World_ports, world_minerals, heritage_sites, natural_features, other world lists: one country (strategic_campuses: US too). |
 | `county` | string | no | Power_plants, dc_site_finder, subdivisions, other county lists: county name. |
 | `days` | integer, 1 to 730 | no | Refinery_events, pipeline_incidents, disruptions, warn_notices, known_exploited_vulnerabilities: the last N days. |
 | `entity` | string | no | Entity_profile, fund_holdings_13f, beneficial_owners, crypto_licences, order_routing, banks_europe: name or LEI. |
@@ -3690,23 +3705,24 @@ Every list the server answers, 156 in all, from the `list` argument's own catalo
 | `month` | string | no | Upcoming_elections, stablecoin_freezes, crypto_enforcement: YYYY-MM. |
 | `ntee` | string | no | Nonprofits: one NTEE major group, e.g. E. |
 | `operator` | string | no | Pipeline_incidents, drone_delivery, drone_world, earth_stations: one operator's name. |
+| `operator_type` | string | no | Correctional lists: government or contract. |
 | `page` | integer, 1 to 20 | no | The page, 1 first. |
 | `port` | string | no | Port_commodities, port_routes, border_crossing, port_teu, choke_check: one port. |
 | `product` | string | no | Known_exploited_vulnerabilities: a product, e.g. Exchange. |
 | `program_type` | string | no | City_programs, reuse_incentives: one program type, e.g. tif; israel_funded_companies: program words. |
 | `quarter` | string | no | Fund_holdings_13f: e.g. 2026Q2. |
-| `query` | string | no | Heritage_sites: a site's name; sanctions_screening: a name, LEI, IMO or address. |
+| `query` | string | no | Heritage_sites, natural_features: a name; sanctions_screening: a name, LEI, IMO or address. |
 | `railroad` | string | no | Rail_service: a Class I railroad; abandoned_rail: any railroad. |
 | `regime` | string | no | Digital_asset_licensees: e.g. `trust bank`. |
 | `region` | string | no | Offshore_wind_leases, water_levels, disruptions, global, heritage_sites: one region. |
 | `service` | string | no | Crypto_licences: a MiCA service, e.g. `custody`. |
 | `sort` | string | no | Private_schools, data_center_density: the order, e.g. enrollment, mw_per_acre. |
 | `state` | string | no | Two-letter state: filters most US lists. |
-| `status` | string | no | Fast41_mining_projects, crypto_licences, desalination_plants, quantum_readiness: one status. |
+| `status` | string | no | Fast41_mining_projects, crypto_licences, desalination_plants, quantum_readiness, correctional_closures: one status. |
 | `subset` | string | no | Aml_lists, development_groups, nuclear_projects, official_disclosures: one subset; company_signals: `financials`. |
 | `technology` | string | no | Desalination_plants: RO, MSF or MED. |
 | `token` | string | no | Stablecoin_freezes, crypto_enforcement: one token, e.g. USDT. |
-| `type` | string | no | Heritage_sites, motor_carriers, institutions, private_offerings, dams: one type; israel_funded_companies: a stage. |
+| `type` | string | no | Heritage_sites, natural_features, motor_carriers, institutions, private_offerings, dams: one type; israel_funded_companies: a stage. |
 | `utility` | string | no | Power_wait: one electric utility, e.g. `Georgia Power`. |
 | `vendor` | string | no | Known_exploited_vulnerabilities: a vendor, e.g. Microsoft. |
 | `vessel` | string | no | One ship's exact name or IMO number, e.g. `IMO 9351062`. |

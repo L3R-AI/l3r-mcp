@@ -95,6 +95,20 @@ Protected monuments, buildings and sites from national heritage registers.
 | Oceania | Australia, Fiji, Kiribati, Marshall Is., Micronesia, New Zealand, Palau, Papua New Guinea, Solomon Is., Vanuatu |
 | Other | France, Mauritius, Norway, Seychelles |
 
+## Natural world (234)
+
+Named peaks, volcanoes, rivers, lakes, glaciers and undersea features, with each country's terrain, land cover and coastal sea depths, from open global datasets (GeoNames, Natural Earth, NOAA NCEI, HydroRIVERS, HydroLAKES, Copernicus DEM, ESA WorldCover, GEBCO). Figures are as each source gives them.
+
+| Region | Countries |
+|---|---|
+| Africa | Algeria, Angola, Benin, Botswana, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Rep., Chad, Comoros, Congo, Côte d'Ivoire, Dem. Rep. Congo, Djibouti, Egypt, Eq. Guinea, Eritrea, Eswatini, Ethiopia, Gabon, Gambia, Ghana, Guinea, Guinea-Bissau, Kenya, Lesotho, Liberia, Libya, Madagascar, Malawi, Mali, Mauritania, Morocco, Mozambique, Namibia, Niger, Nigeria, Rwanda, S. Sudan, Senegal, Sierra Leone, Somalia, South Africa, Sudan, São Tomé and Principe, Tanzania, Togo, Tunisia, Uganda, W. Sahara, Zambia, Zimbabwe |
+| Asia | Afghanistan, Armenia, Azerbaijan, Bahrain, Bangladesh, Bhutan, Brunei, Cambodia, China, Cyprus, Georgia, Hong Kong, India, Indonesia, Iran, Iraq, Israel, Japan, Jordan, Kazakhstan, Kuwait, Kyrgyzstan, Laos, Lebanon, Macao, Malaysia, Mongolia, Myanmar, Nepal, North Korea, Oman, Pakistan, Palestine, Philippines, Qatar, Saudi Arabia, Singapore, South Korea, Sri Lanka, Syria, Taiwan, Tajikistan, Thailand, Timor-Leste, Turkey, Turkmenistan, United Arab Emirates, Uzbekistan, Vietnam, Yemen |
+| Europe | Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herz., Bulgaria, Croatia, Czechia, Denmark, Estonia, Faeroe Is., Finland, Germany, Greece, Guernsey, Hungary, Iceland, Ireland, Isle of Man, Italy, Jersey, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Poland, Portugal, Romania, Russia, San Marino, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, United Kingdom, Vatican, Åland |
+| North America | Anguilla, Antigua and Barb., Aruba, Bahamas, Barbados, Belize, Bermuda, British Virgin Is., Canada, Cayman Is., Costa Rica, Cuba, Curaçao, Dominica, Dominican Rep., El Salvador, Greenland, Grenada, Guatemala, Haiti, Honduras, Jamaica, Mexico, Montserrat, Nicaragua, Panama, Puerto Rico, Saint Lucia, Sint Maarten, St-Barthélemy, St-Martin, St. Kitts and Nevis, St. Pierre and Miquelon, St. Vin. and Gren., Trinidad and Tobago, Turks and Caicos Is., U.S. Virgin Is., United States |
+| South America | Argentina, Bolivia, Brazil, Chile, Colombia, Ecuador, Falkland Is., Guyana, Paraguay, Peru, Suriname, Uruguay, Venezuela |
+| Oceania | American Samoa, Australia, Cook Is., Fiji, Fr. Polynesia, Guam, Kiribati, Marshall Is., Micronesia, N. Mariana Is., Nauru, New Caledonia, New Zealand, Niue, Norfolk Island, Palau, Papua New Guinea, Pitcairn Is., Samoa, Solomon Is., Tonga, Tuvalu, Vanuatu, Wallis and Futuna Is. |
+| Other | Br. Indian Ocean Ter., France, Kosovo, Maldives, Mauritius, Norway, S. Geo. and the Is., Saint Helena, Seychelles |
+
 ## Desalination (16)
 
 Named desalination plants with capacity where the record prints it.
@@ -202,7 +216,7 @@ Headline economic figures and external debt: the newest official figure with its
 
 ## Credits
 
-Ember (CC BY 4.0), Global Energy Monitor (CC BY 4.0), IEA (with credit; minerals CC BY 4.0), USGS (CC0), NGA, Eurostat (CC BY 4.0), CEPII BACI (Licence Ouverte 2.0), World Bank (CC BY 4.0), IMF (World Economic Outlook edition on country figures), national governments, regulators and grid operators (OGL v3.0, OGL Canada, AEMO with credit, CC BY 4.0). Each answer names its own sources in its `attribution` field.
+Ember (CC BY 4.0), Global Energy Monitor (CC BY 4.0), GeoNames (CC BY 4.0), HydroLAKES (CC BY 4.0), HydroRIVERS (HydroSHEDS licence), NOAA NCEI, Copernicus DEM, ESA WorldCover (CC BY 4.0), GEBCO, IEA (with credit; minerals CC BY 4.0), USGS (CC0), NGA, Eurostat (CC BY 4.0), CEPII BACI (Licence Ouverte 2.0), World Bank (CC BY 4.0), IMF (World Economic Outlook edition on country figures), national governments, regulators and grid operators (OGL v3.0, OGL Canada, AEMO with credit, CC BY 4.0). Each answer names its own sources in its `attribution` field.
 
 Boundaries on the world map: Natural Earth (public domain).
 
