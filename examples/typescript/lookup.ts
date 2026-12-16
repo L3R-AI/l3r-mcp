@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 L3R, Inc.
 // Look up a US property with the L3R MCP server, using the MCP TypeScript SDK over streamable HTTP.
 // No key or account is needed.
 //

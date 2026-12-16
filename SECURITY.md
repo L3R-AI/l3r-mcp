@@ -27,3 +27,44 @@ L3R protects data against future quantum attacks at every layer we control.
 | Certificates | Moving to post-quantum certificates as browsers adopt them |
 
 The [public keys](https://mcp.l3r.io/.well-known/l3r-signing-keys.json) cover both files and answers.
+
+## Production isolation
+
+The L3R MCP server at mcp.l3r.io:
+
+- Runs as a container on Railway, built from its own Dockerfile.
+- Is built from an allowlist of files: only the server's code and the reference files it reads. No environment files are copied into the image.
+- Reads its database through a dedicated role that can only select from a set of the server's own views and call three lookup functions. Every transaction is read only, with a 2 second statement timeout. On Railway the server refuses any other database role.
+- Reads stored files with a storage policy that allows reading one published bundle and denies every other action.
+- Its only database writes are usage and rate-limit records, through a separate role that can insert usage events and call the server's usage and limit functions, nothing else.
+- Has no tool that takes a URL as input.
+
+## Signing keys
+
+L3R signs data files, transparency log heads and MCP answers with one hybrid key pair, Ed25519 and ML-DSA-65.
+
+**Where the keys are published.** The public keys are served at
+[mcp.l3r.io/.well-known/l3r-signing-keys.json](https://mcp.l3r.io/.well-known/l3r-signing-keys.json), over https
+only. Each key's id is `l3r-<alg>-` plus the first 16 hex of the SHA-256 of its raw public key, and the verifier
+rejects a key whose id does not match.
+
+**Current keys** (active since 2026-12-09T23:39:51Z). The fingerprint is the SHA-256 of the raw public key.
+
+| Key id | Algorithm | SHA-256 fingerprint |
+|---|---|---|
+| `l3r-ed25519-23e35dd97e7dc920` | Ed25519 | `23e35dd97e7dc9205c42b980fe1d972e53a9a01fc8062c8168bde2375c67d624` |
+| `l3r-ml-dsa-65-3a0fba175f86ee89` | ML-DSA-65 | `3a0fba175f86ee89cf5ac96c1c142e6ba20941bc0a4f5ad1b8709823a375abe3` |
+
+Pin them with `--kid l3r-ed25519-23e35dd97e7dc920 --kid l3r-ml-dsa-65-3a0fba175f86ee89`, or save the keys document and
+use `--keys-file`.
+
+**What the verifier enforces today.** A key marked `revoked` verifies nothing. A key whose id is not the hash of its
+public key is ignored. Every algorithm in the suite must sign.
+
+**Rotation and revocation (planned).** No rotation has happened yet. The planned procedure:
+
+1. Publish the new keys in the keys document as `active`, beside the old ones.
+2. Sign new files, heads and answers with the new keys.
+3. Mark the old keys `retired`. Files they signed keep verifying.
+4. If a key is compromised, mark it `revoked`, announce it here and in the release notes, and re-sign the files it signed.
+5. Update the fingerprints above.
