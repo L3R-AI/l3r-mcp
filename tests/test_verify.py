@@ -234,6 +234,75 @@ class TestAnswer(unittest.TestCase):
             V.verify_answer(a, SIGNER.keys_doc(), now=self.now)
 
 
+def with_use(doc: dict, use) -> dict:
+    """A copy of a keys document with every key's "use" set (None: no use list)."""
+    doc = json.loads(json.dumps(doc))
+    for k in doc["keys"]:
+        if use is None:
+            k.pop("use", None)
+        else:
+            k["use"] = use
+    return doc
+
+
+class TestKeyUse(unittest.TestCase):
+    """The answer-only key: a key whose use list is ["answers"] never verifies a data file or a log head."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.data = b"a data file\n"
+        self.path = os.path.join(self.dir.name, "f.json")
+        write_bytes(self.path, self.data)
+        self.sig = SIGNER.sign(file_statement(self.data))
+        self.head = SIGNER.sign({"type": V.HEAD_TYPE, "log": "test", "tree_size": 0, "root_hash": "00" * 32,
+                                 "timestamp": "2026-12-16T00:00:00Z"})
+        now = dt.datetime.now(dt.timezone.utc)
+        self.answer = signed_answer(now, now + dt.timedelta(days=1))
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def test_answer_only_key_verifies_answers(self):
+        V.verify_answer(self.answer, with_use(SIGNER.keys_doc(), ["answers"]))
+
+    def test_answer_only_key_never_verifies_a_file(self):
+        with self.assertRaises(V.Invalid):
+            V.verify(self.path, self.sig, with_use(SIGNER.keys_doc(), ["answers"]))
+
+    def test_answer_only_key_never_verifies_a_log_head(self):
+        with self.assertRaises(V.Invalid):
+            V.verify_head(self.head, with_use(SIGNER.keys_doc(), ["answers"]))
+
+    def test_data_key_with_all_uses_verifies_all(self):
+        doc = with_use(SIGNER.keys_doc(), ["files", "log-heads", "answers"])
+        V.verify(self.path, self.sig, doc)
+        V.verify_head(self.head, doc)
+        V.verify_answer(self.answer, doc)
+
+    def test_key_without_a_use_list_verifies_all(self):
+        doc = with_use(SIGNER.keys_doc(), None)
+        V.verify(self.path, self.sig, doc)
+        V.verify_answer(self.answer, doc)
+
+    def test_malformed_use_verifies_nothing(self):
+        with self.assertRaises(V.Invalid):
+            V.verify_answer(self.answer, with_use(SIGNER.keys_doc(), "answers"))
+
+    def test_old_and_new_answer_keys_verify_side_by_side(self):
+        doc = with_use(SIGNER.keys_doc(), ["files", "log-heads", "answers"])
+        doc["keys"] += with_use(OTHER.keys_doc(), ["answers"])["keys"]
+        V.verify_answer(self.answer, doc)                          # signed by the older key
+        now = dt.datetime.now(dt.timezone.utc)
+        result = {"structuredContent": {"a": 1}, "content": [{"type": "text", "text": "card"}]}
+        proof = OTHER.sign({"v": 1, "type": "l3r-open-mcp-answer/v1", "checked_at": iso(now),
+                            "expires": iso(now + dt.timedelta(days=1)), **V.answer_digest(V.mcp_answer_body(result))})
+        proof["status"] = "SIGNED"
+        result["_meta"] = {"l3r_proof": proof}
+        V.verify_answer(result, doc)                               # and by the answer-only key
+        with self.assertRaises(V.Invalid):                         # the answer-only key signs no data file
+            V.verify(self.path, OTHER.sign(file_statement(self.data)), doc)
+
+
 class TestLog(unittest.TestCase):
     def setUp(self):
         self.data = b"logged file\n"
@@ -348,3 +417,14 @@ class TestFetch(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPublishedDocs(unittest.TestCase):
+    def test_no_key_placeholder_is_left(self):
+        """The answer key's rows and dates are filled in before this repository's docs are published."""
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for name in ("SECURITY.md", os.path.join("docs", "verify.md")):
+            with open(os.path.join(root, name)) as f:
+                text = f.read()
+            for marker in ("<!-- answer-keys -->", "<!-- answer-since -->", "<!-- answer-day -->"):
+                self.assertNotIn(marker, text, f"{name}: {marker} not filled in")

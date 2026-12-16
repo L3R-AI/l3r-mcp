@@ -66,6 +66,16 @@ A proof expires a day after it is signed. To check an older answer, give the tim
 The proof covers the structured content and the text of the card. Images and the rest of `_meta` are not covered.
 Both signatures must verify, so an answer stays trustworthy as long as either algorithm holds.
 
+The MCP server signs answers with its own answer key, whose `use` list is `answers` only. Answers signed before
+<!-- answer-day --> carry the data key's ids. Both verify with the published keys, and `--kid` takes either pair. See
+[SECURITY.md](../SECURITY.md#signing-keys) for the key ids.
+
+### Key use
+
+Each key in the keys document has a `use` list: `files` (data files), `log-heads` (transparency log heads) and
+`answers`. The script checks a file only with `files` keys, a log head only with `log-heads` keys and an answer only
+with `answers` keys. A key with no `use` list counts for all three.
+
 ## Transparency log
 
 L3R keeps a public, append-only log of every data file it signs, in the style of Certificate Transparency

@@ -38,33 +38,52 @@ The L3R MCP server at mcp.l3r.io:
 - Reads stored files with a storage policy that allows reading one published bundle and denies every other action.
 - Its only database writes are usage and rate-limit records, through a separate role that can insert usage events and call the server's usage and limit functions, nothing else.
 - Has no tool that takes a URL as input.
+- Runs as an unprivileged user. It starts as root for one step, handing its cache folder to that user, then drops
+  root for good and cannot regain privileges.
+- Does not load the shared modules that start other programs or fetch documents, and refuses them if anything tries.
+- Holds only the answer key, which signs answers and nothing else (see [Signing keys](#signing-keys)).
 
 ## Signing keys
 
-L3R signs data files, transparency log heads and MCP answers with one hybrid key pair, Ed25519 and ML-DSA-65.
+L3R signs with two hybrid key pairs, each Ed25519 and ML-DSA-65.
+
+- **The data key** signs data files and transparency log heads. It is held away from the MCP server: the server's
+  container does not load it and has no access to where it is stored.
+- **The answer key** signs the MCP server's answers. It is the only signing key the server holds, and it can sign
+  answers only.
 
 **Where the keys are published.** The public keys are served at
 [mcp.l3r.io/.well-known/l3r-signing-keys.json](https://mcp.l3r.io/.well-known/l3r-signing-keys.json), over https
 only. Each key's id is `l3r-<alg>-` plus the first 16 hex of the SHA-256 of its raw public key, and the verifier
-rejects a key whose id does not match.
+rejects a key whose id does not match. Each key carries a `use` list: `files`, `log-heads`, `answers`.
 
-**Current keys** (active since 2026-12-09T23:39:51Z). The fingerprint is the SHA-256 of the raw public key.
+**Current keys.** The fingerprint is the SHA-256 of the raw public key.
 
-| Key id | Algorithm | SHA-256 fingerprint |
-|---|---|---|
-| `l3r-ed25519-23e35dd97e7dc920` | Ed25519 | `23e35dd97e7dc9205c42b980fe1d972e53a9a01fc8062c8168bde2375c67d624` |
-| `l3r-ml-dsa-65-3a0fba175f86ee89` | ML-DSA-65 | `3a0fba175f86ee89cf5ac96c1c142e6ba20941bc0a4f5ad1b8709823a375abe3` |
+| Key id | Algorithm | SHA-256 fingerprint | Use |
+|---|---|---|---|
+| `l3r-ed25519-23e35dd97e7dc920` | Ed25519 | `23e35dd97e7dc9205c42b980fe1d972e53a9a01fc8062c8168bde2375c67d624` | files, log-heads, answers |
+| `l3r-ml-dsa-65-3a0fba175f86ee89` | ML-DSA-65 | `3a0fba175f86ee89cf5ac96c1c142e6ba20941bc0a4f5ad1b8709823a375abe3` | files, log-heads, answers |
+<!-- answer-keys -->
+<!-- /answer-keys -->
 
-Pin them with `--kid l3r-ed25519-23e35dd97e7dc920 --kid l3r-ml-dsa-65-3a0fba175f86ee89`, or save the keys document and
-use `--keys-file`.
+The data key is active since 2026-12-09T23:39:51Z. The answer key is active since <!-- answer-since -->.
 
-**What the verifier enforces today.** A key marked `revoked` verifies nothing. A key whose id is not the hash of its
-public key is ignored. Every algorithm in the suite must sign.
+Pin keys with `--kid`, one per key id, or save the keys document and use `--keys-file`.
 
-**Rotation and revocation (planned).** No rotation has happened yet. The planned procedure:
+**What the verifier enforces.**
 
-1. Publish the new keys in the keys document as `active`, beside the old ones.
-2. Sign new files, heads and answers with the new keys.
-3. Mark the old keys `retired`. Files they signed keep verifying.
-4. If a key is compromised, mark it `revoked`, announce it here and in the release notes, and re-sign the files it signed.
-5. Update the fingerprints above.
+- A key verifies only the uses in its `use` list. The answer key never verifies a data file or a log head, so a
+  compromise of the MCP server cannot forge either. A key with no `use` list verifies all three.
+- A key marked `revoked` verifies nothing.
+- A key whose id is not the hash of its public key is ignored.
+- Every algorithm in the suite must sign.
+
+## Key rotation
+
+Keys rotate by adding the new key to the keys document beside the old one, never by replacing it.
+
+- The answer key was added this way on <!-- answer-day -->. Answers signed earlier carry the data key's ids. The data
+  key keeps `answers` in its `use` list, so those answers still verify.
+- A retired key stays listed with status `retired` and keeps verifying what it signed. A revoked key is marked
+  `revoked` and verifies nothing.
+- Each change to the keys is shown in the table above.

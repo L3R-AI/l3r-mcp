@@ -25,6 +25,11 @@ the suite is accepted, and EVERY algorithm the suite names has a valid signature
 Ed25519 + ML-DSA-65 signature stays sound while either algorithm stands. --kid limits the keys accepted (several
 allowed, so keys can rotate); --name checks the statement names the file you expected. Exit 0 when it verifies.
 
+A key may be limited to some uses by its "use" list in the keys document: "files" (data file signatures),
+"log-heads" (transparency log heads) and "answers" (signed answers). A key with a "use" list verifies only those; a
+key without one verifies all three. The open MCP server signs answers with its own answer-only key, so a signature by
+that key is never taken for a data file or a log head.
+
 The transparency log (docs/verify.md): every signed file is an entry in an append-only Merkle log in the style
 of RFC 6962 / RFC 9162 (leaf hash SHA-256(0x00 || canonical entry), node hash SHA-256(0x01 || left || right)), and
 each publish run signs a tree head {type l3r-log-head/v1, log, tree_size, root_hash, timestamp} with the same hybrid
@@ -54,11 +59,12 @@ MAX_BYTES = 5 * 1024 * 1024                  # the most a fetch reads
 TIMEOUT_S = 20                               # per connection attempt and read
 MAX_REDIRECTS = 3
 CLOCK_SKEW = dt.timedelta(minutes=5)         # how far in the future a signing time may be
-USER_AGENT = "l3r-verify/2"
+USER_AGENT = "l3r-verify/3"
 SUITES = {
     # suite id -> the algorithms that must ALL sign, the hashes the statement must carry, the ML-DSA context
     "sig/2026-12": {"algs": ["ed25519", "ml-dsa-65"], "hash": ["sha256", "sha3_256"], "ctx": "l3r-provenance-v1"},
 }
+USES = ("files", "log-heads", "answers")       # what a key's "use" list may name
 CHUNK = 1 << 20
 
 
@@ -152,8 +158,18 @@ def _verify_one(alg: str, public: bytes, sig: bytes, msg: bytes, ctx: str) -> bo
         return False
 
 
-def verify_signature(sigdoc: dict, keys_doc: dict, kids=None) -> dict:
-    """Check the signatures over the statement (not the file's bytes). -> the statement. Raises Invalid."""
+def key_allows(key: dict, use) -> bool:
+    """Whether a keys-document entry may verify a signature for `use` (one of USES; None: any use). A key with no
+    "use" list may verify all; a malformed list verifies nothing."""
+    if use is None or "use" not in key:
+        return True
+    uses = key.get("use")
+    return isinstance(uses, list) and use in uses
+
+
+def verify_signature(sigdoc: dict, keys_doc: dict, kids=None, use=None) -> dict:
+    """Check the signatures over the statement (not the file's bytes). use: what the signature is for ("files",
+    "log-heads" or "answers"); a key limited to other uses is not used. -> the statement. Raises Invalid."""
     if not isinstance(sigdoc, dict) or not isinstance(keys_doc, dict):
         raise Invalid("the signature or keys document is not a JSON object")
     st = sigdoc.get("statement")
@@ -170,6 +186,8 @@ def verify_signature(sigdoc: dict, keys_doc: dict, kids=None) -> dict:
             continue
         if allowed is not None and k.get("kid") not in allowed:
             continue
+        if not key_allows(k, use):
+            continue                       # e.g. the answer-only key never verifies a data file or a log head
         try:
             pub = _b64(k.get("public"))
         except Invalid:
@@ -207,7 +225,7 @@ def verify_bytes_digest(st: dict, got: dict) -> None:
 
 def verify(path: str, sigdoc: dict, keys_doc: dict, kids=None, name=None) -> dict:
     """Verify a file on disk against its signature document. -> the statement. Raises Invalid."""
-    st = verify_signature(sigdoc, keys_doc, kids)
+    st = verify_signature(sigdoc, keys_doc, kids, use="files")
     # a file statement names its key and carries no type: a signed answer or log head is never taken for a file
     if "type" in st or not isinstance(st.get("key"), str) or not st["key"]:
         raise Invalid(f"this is not a data file signature (type {st.get('type')!r})")
@@ -218,8 +236,8 @@ def verify(path: str, sigdoc: dict, keys_doc: dict, kids=None, name=None) -> dic
     return st
 
 
-# Athena answers and every open MCP tool result
-ANSWER_TYPES = ("l3r-athena-answer/v1", "l3r-open-mcp-answer/v1")
+# Athena answers, every open MCP tool result and the payee check
+ANSWER_TYPES = ("l3r-payee-check/v1", "l3r-athena-answer/v1", "l3r-open-mcp-answer/v1")
 MCP_PROOF_KEY = "l3r_proof"
 
 
@@ -232,7 +250,7 @@ def mcp_answer_body(result: dict) -> dict:
 
 
 def _answer_parts(answer: dict):
-    """-> (proof, body) for an answer with its proof inside: an Athena answer ({..., 'proof'}), or an open
+    """-> (proof, body) for an answer with its proof inside: an Athena or payee answer ({..., 'proof'}), or an open
     MCP tools/call result (the JSON-RPC response or its 'result', the proof in _meta.l3r_proof)."""
     if isinstance(answer, dict) and isinstance(answer.get("result"), dict) and "jsonrpc" in answer:
         answer = answer["result"]
@@ -258,7 +276,7 @@ def verify_answer(answer: dict, keys_doc: dict, kids=None, now=None) -> dict:
     if not isinstance(proof, dict) or proof.get("status") != "SIGNED":
         why = proof.get("reason") if isinstance(proof, dict) else None
         raise Invalid("the answer carries no signed proof" + (f" ({why})" if why else ""))
-    st = verify_signature(proof, keys_doc, kids)
+    st = verify_signature(proof, keys_doc, kids, use="answers")
     if st.get("type") not in ANSWER_TYPES:
         raise Invalid(f"the statement type {st.get('type')!r} is not an answer this script checks")
     verify_bytes_digest(st, answer_digest(body))
@@ -352,7 +370,7 @@ def consistent(first: int, second: int, first_root: bytes, second_root: bytes, p
 
 def verify_head(head: dict, keys_doc: dict, kids=None) -> dict:
     """A signed tree head's statement, its signatures checked. Raises Invalid."""
-    st = verify_signature(head, keys_doc, kids)
+    st = verify_signature(head, keys_doc, kids, use="log-heads")
     if st.get("type") != HEAD_TYPE or not _is_int(st.get("tree_size")) or st["tree_size"] < 0:
         raise Invalid(f"not a log head ({st.get('type')!r})")
     _hex32(st.get("root_hash"))
