@@ -63,10 +63,10 @@ rejects a key whose id does not match. Each key carries a `use` list: `files`, `
 |---|---|---|---|
 | `l3r-ed25519-23e35dd97e7dc920` | Ed25519 | `23e35dd97e7dc9205c42b980fe1d972e53a9a01fc8062c8168bde2375c67d624` | files, log-heads, answers |
 | `l3r-ml-dsa-65-3a0fba175f86ee89` | ML-DSA-65 | `3a0fba175f86ee89cf5ac96c1c142e6ba20941bc0a4f5ad1b8709823a375abe3` | files, log-heads, answers |
-<!-- answer-keys -->
-<!-- /answer-keys -->
+| `l3r-ed25519-c24cba620e891b31` | Ed25519 | `c24cba620e891b31815472ae4a8d0c5b337f6a3e4adc6ad58270637a420a1229` | answers |
+| `l3r-ml-dsa-65-1877804c9686d4fa` | ML-DSA-65 | `1877804c9686d4faac70016ea6daeea4689fc6f43880a3cb2370fb6499ea0704` | answers |
 
-The data key is active since 2026-12-09T23:39:51Z. The answer key is active since <!-- answer-since -->.
+The data key is active since 2026-12-09T23:39:51Z. The answer key is active since 2026-12-16T21:10:24Z.
 
 Pin keys with `--kid`, one per key id, or save the keys document and use `--keys-file`.
 
@@ -82,7 +82,7 @@ Pin keys with `--kid`, one per key id, or save the keys document and use `--keys
 
 Keys rotate by adding the new key to the keys document beside the old one, never by replacing it.
 
-- The answer key was added this way on <!-- answer-day -->. Answers signed earlier carry the data key's ids. The data
+- The answer key was added this way on 2026-12-16. Answers signed earlier carry the data key's ids. The data
   key keeps `answers` in its `use` list, so those answers still verify.
 - A retired key stays listed with status `retired` and keeps verifying what it signed. A revoked key is marked
   `revoked` and verifies nothing.

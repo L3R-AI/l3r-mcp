@@ -67,7 +67,7 @@ The proof covers the structured content and the text of the card. Images and the
 Both signatures must verify, so an answer stays trustworthy as long as either algorithm holds.
 
 The MCP server signs answers with its own answer key, whose `use` list is `answers` only. Answers signed before
-<!-- answer-day --> carry the data key's ids. Both verify with the published keys, and `--kid` takes either pair. See
+2026-12-16 carry the data key's ids. Both verify with the published keys, and `--kid` takes either pair. See
 [SECURITY.md](../SECURITY.md#signing-keys) for the key ids.
 
 ### Key use
