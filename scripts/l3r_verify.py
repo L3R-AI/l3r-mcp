@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 L3R, Inc.
 """Check an L3R data file against its signature (<file>.sig.json) and L3R's published signing keys.
 
-    python3 l3r_verify.py FILE SIG.json [--keys URL_OR_PATH] [--kid KID ...] [--name KEY]
-    python3 l3r_verify.py FILE SIG.json --log [LOG_URL_OR_PROOF.json]   also check the file is in the public log
-    python3 l3r_verify.py --answer ANSWER.json [--at ISO_TIME] [--keys URL_OR_PATH] [--kid KID ...]
+    python3 l3r_verify.py FILE SIG.json [--keys-file PATH | --keys-url URL] [--kid KID ...] [--name KEY]
+    python3 l3r_verify.py FILE SIG.json --log [LOG_URL]          also check the file is in the public log
+    python3 l3r_verify.py FILE SIG.json --log-proof PROOF.json   the same, with an inclusion proof you saved
+    python3 l3r_verify.py --answer ANSWER.json [--at ISO_TIME] [--keys-file PATH] [--kid KID ...]
     python3 l3r_verify.py --consistency OLD_HEAD.json [NEW_HEAD.json] [--log LOG_URL] [--proof PROOF.json]
+    add --offline to refuse every network fetch (then give --keys-file and saved proofs)
 
-Needs Python 3.9+ and `cryptography` 48 or newer (pip install "cryptography>=48"); nothing else.
+Needs Python 3.9+ and `cryptography` 48 or newer (scripts/requirements-verify.txt pins it with hashes); nothing else.
+
+Local files and network fetches never mix: FILE, SIG, --answer, --keys-file, --log-proof, --consistency and --proof
+are always read from disk; --keys-url and --log are always fetched. A fetch goes over https only, to an allowed host
+(mcp.l3r.io and l3r.io; --allow-host adds one), every redirect is checked against the same list, and a response is
+capped at --max-bytes (5 MB) with a timeout.
 
 A signature file holds a statement (the file's key, SHA-256, SHA3-256, size in bytes, when it was written, the suite
 and the signer key ids) and one signature per algorithm over the statement's canonical JSON (sorted keys, no spaces,
@@ -19,8 +28,8 @@ allowed, so keys can rotate); --name checks the statement names the file you exp
 The transparency log (docs/verify.md): every signed file is an entry in an append-only Merkle log in the style
 of RFC 6962 / RFC 9162 (leaf hash SHA-256(0x00 || canonical entry), node hash SHA-256(0x01 || left || right)), and
 each publish run signs a tree head {type l3r-log-head/v1, log, tree_size, root_hash, timestamp} with the same hybrid
-key. --log fetches the file's inclusion proof (or reads a saved one), checks the head's signatures, that the entry
-names this file's hashes and this signature's hash, and that the audit path leads to the head's root.
+key. --log fetches the file's inclusion proof (or --log-proof reads a saved one), checks the head's signatures, that
+the entry names this file's hashes and this signature's hash, and that the audit path leads to the head's root.
 --consistency checks that a head you saved earlier is a prefix of a later one: nothing logged before was changed or
 removed.
 """
@@ -28,13 +37,24 @@ from __future__ import annotations
 
 import argparse
 import base64
+import binascii
+import datetime as dt
 import hashlib
 import json
+import ssl
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 
 KEYS_URL = "https://mcp.l3r.io/.well-known/l3r-signing-keys.json"
 LOG_URL = "https://mcp.l3r.io/.well-known/l3r-log"
+ALLOWED_HOSTS = ("mcp.l3r.io", "l3r.io")     # L3R's own hosts; --allow-host adds more
+MAX_BYTES = 5 * 1024 * 1024                  # the most a fetch reads
+TIMEOUT_S = 20                               # per connection attempt and read
+MAX_REDIRECTS = 3
+CLOCK_SKEW = dt.timedelta(minutes=5)         # how far in the future a signing time may be
+USER_AGENT = "l3r-verify/2"
 SUITES = {
     # suite id -> the algorithms that must ALL sign, the hashes the statement must carry, the ML-DSA context
     "sig/2026-12": {"algs": ["ed25519", "ml-dsa-65"], "hash": ["sha256", "sha3_256"], "ctx": "l3r-provenance-v1"},
@@ -44,6 +64,10 @@ CHUNK = 1 << 20
 
 class Invalid(Exception):
     """The file or its signature does not verify."""
+
+
+class FetchRefused(Invalid):
+    """A network fetch was refused: not https, a host off the allowlist, too large, or network use was turned off."""
 
 
 def canonical(obj) -> bytes:
@@ -69,6 +93,49 @@ def key_id(alg: str, public: bytes) -> str:
     return f"l3r-{alg}-{hashlib.sha256(public).hexdigest()[:16]}"
 
 
+def _b64(value) -> bytes:
+    """Strict base64 (no stray characters). Raises Invalid."""
+    try:
+        return base64.b64decode(value if isinstance(value, (str, bytes)) else "", validate=True)
+    except (binascii.Error, ValueError):
+        raise Invalid("malformed base64") from None
+
+
+def _hex32(value) -> bytes:
+    """A 32-byte hash given as hex. Raises Invalid."""
+    try:
+        b = bytes.fromhex(value) if isinstance(value, str) else b""
+    except ValueError:
+        b = b""
+    if len(b) != 32:
+        raise Invalid("a hash in the proof is not 32 bytes of hex")
+    return b
+
+
+# times: parsed as timezone-aware datetimes, never compared as strings
+
+def parse_time(value, what: str = "time") -> dt.datetime:
+    """An ISO 8601 time with a timezone (Z or an offset) -> an aware UTC datetime. Raises Invalid."""
+    if not isinstance(value, str) or not value.strip():
+        raise Invalid(f"the {what} is missing")
+    s = value.strip()
+    if s[-1:] in ("Z", "z"):
+        s = s[:-1] + "+00:00"
+    try:
+        t = dt.datetime.fromisoformat(s)
+    except ValueError:
+        raise Invalid(f"the {what} {value!r} is not an ISO 8601 time") from None
+    if t.tzinfo is None or t.utcoffset() is None:
+        raise Invalid(f"the {what} {value!r} has no timezone")
+    return t.astimezone(dt.timezone.utc)
+
+
+def utc_now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
+
+
+# signatures
+
 def _verify_one(alg: str, public: bytes, sig: bytes, msg: bytes, ctx: str) -> bool:
     from cryptography.exceptions import InvalidSignature
     try:
@@ -87,28 +154,43 @@ def _verify_one(alg: str, public: bytes, sig: bytes, msg: bytes, ctx: str) -> bo
 
 def verify_signature(sigdoc: dict, keys_doc: dict, kids=None) -> dict:
     """Check the signatures over the statement (not the file's bytes). -> the statement. Raises Invalid."""
+    if not isinstance(sigdoc, dict) or not isinstance(keys_doc, dict):
+        raise Invalid("the signature or keys document is not a JSON object")
     st = sigdoc.get("statement")
     if not isinstance(st, dict):
         raise Invalid("no statement")
     suite = st.get("suite")
-    spec = SUITES.get(suite)
+    spec = SUITES.get(suite) if isinstance(suite, str) else None
     if spec is None or suite not in (keys_doc.get("accept") or []):
         raise Invalid(f"suite {suite!r} is not accepted")
     allowed = set(kids) if kids else None
     keys = {}
     for k in keys_doc.get("keys") or []:
-        if k.get("status") == "revoked" or (allowed is not None and k.get("kid") not in allowed):
+        if not isinstance(k, dict) or k.get("status") == "revoked":
             continue
-        pub = base64.b64decode(k["public"])
-        if key_id(k["alg"], pub) != k["kid"]:
+        if allowed is not None and k.get("kid") not in allowed:
+            continue
+        try:
+            pub = _b64(k.get("public"))
+        except Invalid:
+            continue
+        if not isinstance(k.get("alg"), str) or key_id(k["alg"], pub) != k.get("kid"):
             continue                       # a key whose id is not its own hash is never used
         keys[k["kid"]] = (k["alg"], pub)
     msg = canonical(st)
+    signer_kids = st.get("kids") if isinstance(st.get("kids"), list) else []
     good = set()
     for s in sigdoc.get("signatures") or []:
+        if not isinstance(s, dict):
+            continue
         got = keys.get(s.get("kid"))
-        if got and got[0] == s.get("alg") and s.get("kid") in (st.get("kids") or []) and \
-                _verify_one(got[0], got[1], base64.b64decode(s.get("sig") or ""), msg, spec["ctx"]):
+        if not got or got[0] != s.get("alg") or s.get("kid") not in signer_kids:
+            continue
+        try:
+            sig = _b64(s.get("sig"))
+        except Invalid:
+            continue
+        if _verify_one(got[0], got[1], sig, msg, spec["ctx"]):
             good.add(got[0])
     missing = [a for a in spec["algs"] if a not in good]
     if missing:
@@ -126,6 +208,9 @@ def verify_bytes_digest(st: dict, got: dict) -> None:
 def verify(path: str, sigdoc: dict, keys_doc: dict, kids=None, name=None) -> dict:
     """Verify a file on disk against its signature document. -> the statement. Raises Invalid."""
     st = verify_signature(sigdoc, keys_doc, kids)
+    # a file statement names its key and carries no type: a signed answer or log head is never taken for a file
+    if "type" in st or not isinstance(st.get("key"), str) or not st["key"]:
+        raise Invalid(f"this is not a data file signature (type {st.get('type')!r})")
     if name is not None and st.get("key") != name and not str(st.get("key", "")).endswith("/" + name):
         raise Invalid(f"the signature is for {st.get('key')!r}, not {name!r}")
     with open(path, "rb") as f:
@@ -167,8 +252,8 @@ def answer_digest(body: dict) -> dict:
 
 def verify_answer(answer: dict, keys_doc: dict, kids=None, now=None) -> dict:
     """Verify a signed answer (JSON with its 'proof' inside, e.g. an Athena answer). -> the statement. Raises
-    Invalid. now: an ISO time to check the expiry against (default the current time; '' skips the expiry check)."""
-    import datetime as dt
+    Invalid. now: the time to check the expiry at, an aware datetime or an ISO string with a timezone (default the
+    current time; '' skips the expiry check)."""
     proof, body = _answer_parts(answer)
     if not isinstance(proof, dict) or proof.get("status") != "SIGNED":
         why = proof.get("reason") if isinstance(proof, dict) else None
@@ -178,9 +263,18 @@ def verify_answer(answer: dict, keys_doc: dict, kids=None, now=None) -> dict:
         raise Invalid(f"the statement type {st.get('type')!r} is not an answer this script checks")
     verify_bytes_digest(st, answer_digest(body))
     if now != "":
-        t = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        if str(st.get("expires") or "") < t:
+        at = now if isinstance(now, dt.datetime) else (parse_time(now, "--at time") if now else utc_now())
+        if at.tzinfo is None:
+            raise Invalid("the check time has no timezone")
+        expires = parse_time(st.get("expires"), "expiry")
+        if at >= expires:
             raise Invalid(f"the proof expired at {st.get('expires')}")
+        if st.get("checked_at") is not None:
+            signed = parse_time(st.get("checked_at"), "signing time")
+            if signed > expires:
+                raise Invalid("the proof was signed after it expires")
+            if signed > at + CLOCK_SKEW:
+                raise Invalid(f"the proof was signed at {st.get('checked_at')}, after the check time")
     return st
 
 
@@ -198,10 +292,14 @@ def node_hash(left: bytes, right: bytes) -> bytes:
     return hashlib.sha256(b"\x01" + left + right).digest()
 
 
+def _is_int(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
 def root_from_inclusion(index: int, size: int, leaf: bytes, path: list) -> bytes:
     """The root an audit path leads to (RFC 9162 2.1.3.2). Raises Invalid on a malformed path."""
-    if not 0 <= index < size:
-        raise Invalid(f"index {index} is outside a tree of {size}")
+    if not (_is_int(index) and _is_int(size)) or not 0 <= index < size:
+        raise Invalid(f"index {index!r} is outside a tree of {size!r}")
     fn, sn, r = index, size - 1, leaf
     for p in path:
         if sn == 0:
@@ -222,7 +320,7 @@ def root_from_inclusion(index: int, size: int, leaf: bytes, path: list) -> bytes
 
 def consistent(first: int, second: int, first_root: bytes, second_root: bytes, proof: list) -> bool:
     """Whether a tree of `second` leaves extends the tree of `first` leaves unchanged (RFC 9162 2.1.4.2)."""
-    if not 0 <= first <= second:
+    if not (_is_int(first) and _is_int(second)) or not 0 <= first <= second:
         return False
     if first == second:
         return not proof and first_root == second_root
@@ -255,8 +353,9 @@ def consistent(first: int, second: int, first_root: bytes, second_root: bytes, p
 def verify_head(head: dict, keys_doc: dict, kids=None) -> dict:
     """A signed tree head's statement, its signatures checked. Raises Invalid."""
     st = verify_signature(head, keys_doc, kids)
-    if st.get("type") != HEAD_TYPE or not isinstance(st.get("tree_size"), int):
+    if st.get("type") != HEAD_TYPE or not _is_int(st.get("tree_size")) or st["tree_size"] < 0:
         raise Invalid(f"not a log head ({st.get('type')!r})")
+    _hex32(st.get("root_hash"))
     return st
 
 
@@ -264,8 +363,12 @@ def verify_inclusion(proof_doc: dict, keys_doc: dict, file_st: dict = None, sigd
     """Check an inclusion proof (GET <log>/inclusion?key=...): the head is signed, the entry matches the file's
     signature statement and the signature document's hash, and the audit path leads to the head's root. -> the head
     statement. Raises Invalid."""
+    if not isinstance(proof_doc, dict):
+        raise Invalid("the inclusion proof is not a JSON object")
     head = verify_head(proof_doc.get("head") or {}, keys_doc, kids)
-    entry = proof_doc.get("entry") or {}
+    entry = proof_doc.get("entry")
+    if not isinstance(entry, dict):
+        raise Invalid("the inclusion proof has no entry")
     idx, size = proof_doc.get("index"), proof_doc.get("tree_size")
     if size != head["tree_size"]:
         raise Invalid("the proof is for another tree size than its head")
@@ -275,8 +378,8 @@ def verify_inclusion(proof_doc: dict, keys_doc: dict, file_st: dict = None, sigd
                 raise Invalid(f"the log entry's {f} does not match the signature")
     if sigdoc is not None and entry.get("sig_sha256") != hashlib.sha256(canonical(sigdoc)).hexdigest():
         raise Invalid("the log entry names another signature document")
-    path = [bytes.fromhex(h) for h in proof_doc.get("audit_path") or []]
-    if root_from_inclusion(idx, size, leaf_hash(entry), path).hex() != head.get("root_hash"):
+    path = [_hex32(h) for h in proof_doc.get("audit_path") or []]
+    if root_from_inclusion(idx, size, leaf_hash(entry), path) != _hex32(head.get("root_hash")):
         raise Invalid("the audit path does not lead to the signed root")
     return head
 
@@ -286,55 +389,154 @@ def verify_consistency(old: dict, new: dict, proof_doc: dict, keys_doc: dict, ki
     a, b = verify_head(old, keys_doc, kids), verify_head(new, keys_doc, kids)
     if a.get("log") != b.get("log"):
         raise Invalid("the heads are from different logs")
-    if (proof_doc.get("first"), proof_doc.get("second")) != (a["tree_size"], b["tree_size"]):
+    if not isinstance(proof_doc, dict) or \
+            (proof_doc.get("first"), proof_doc.get("second")) != (a["tree_size"], b["tree_size"]):
         raise Invalid("the proof is for other tree sizes")
-    proof = [bytes.fromhex(h) for h in proof_doc.get("proof") or []]
-    if not consistent(a["tree_size"], b["tree_size"], bytes.fromhex(a["root_hash"]), bytes.fromhex(b["root_hash"]),
-                      proof):
+    proof = [_hex32(h) for h in proof_doc.get("proof") or []]
+    if not consistent(a["tree_size"], b["tree_size"], _hex32(a["root_hash"]), _hex32(b["root_hash"]), proof):
         raise Invalid(f"the log at {b['tree_size']} does not extend the log at {a['tree_size']}")
     return a, b
 
 
-def _log_get(base: str, path: str, params: dict) -> dict:
-    import urllib.parse
-    return load_json(base.rstrip("/") + "/" + path + ("?" + urllib.parse.urlencode(params) if params else ""))
+# loading: a local file and a network fetch are separate functions, picked by the flag, never by the value's shape
 
-
-def load_json(src: str) -> dict:
-    if src.startswith("https://"):
-        req = urllib.request.Request(src, headers={"user-agent": "l3r-verify/1"})
-        with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 - https only
-            return json.loads(r.read())
-    with open(src, "rb") as f:
+def load_file(path: str) -> dict:
+    """Read JSON from a local file. Never touches the network."""
+    if "://" in str(path):
+        raise Invalid(f"{path!r} is a URL, not a file: use the matching --...-url / --log flag to fetch it")
+    with open(path, "rb") as f:
         return json.loads(f.read())
 
 
-def main(argv=None) -> int:
+def check_url(url: str, hosts) -> str:
+    """The URL if it may be fetched: https, no user info, the default port, a host on the allowlist (exact match).
+    Raises FetchRefused."""
+    try:
+        u = urllib.parse.urlsplit(url)
+        port = u.port
+    except ValueError:
+        raise FetchRefused(f"{url!r} is not a valid URL") from None
+    if u.scheme != "https":
+        raise FetchRefused(f"only https is fetched, not {url!r}")
+    if u.username is not None or u.password is not None:
+        raise FetchRefused(f"a URL with user info is refused: {url!r}")
+    if port not in (None, 443):
+        raise FetchRefused(f"only the default https port is fetched: {url!r}")
+    host = (u.hostname or "").rstrip(".").lower()
+    if host not in {h.lower() for h in hosts}:
+        raise FetchRefused(f"host {host!r} is not allowed (allowed: {', '.join(sorted(hosts))}; add one with "
+                           f"--allow-host)")
+    return url
+
+
+class _AllowlistRedirect(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only to an https URL on the allowlist, at most MAX_REDIRECTS times."""
+    max_redirections = MAX_REDIRECTS
+
+    def __init__(self, hosts):
+        super().__init__()
+        self.hosts = tuple(hosts)
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        newurl = urllib.parse.urljoin(req.full_url, newurl)
+        check_url(newurl, self.hosts)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def build_opener(hosts, extra_handlers=()):
+    """A urllib opener that verifies TLS (1.2 or newer) and checks every redirect hop against the allowlist."""
+    ctx = ssl.create_default_context()
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    return urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx), _AllowlistRedirect(hosts),
+                                       *extra_handlers)
+
+
+def fetch_json(url: str, hosts=ALLOWED_HOSTS, max_bytes: int = MAX_BYTES, timeout: float = TIMEOUT_S,
+               opener=None) -> dict:
+    """Fetch JSON over https from an allowed host, reading at most max_bytes. Raises FetchRefused or Invalid."""
+    check_url(url, hosts)
+    opener = opener or build_opener(hosts)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    try:
+        with opener.open(req, timeout=timeout) as r:
+            check_url(r.geturl(), hosts)                  # the final URL, after any redirect
+            length = r.headers.get("Content-Length")
+            if length is not None and length.strip().isdigit() and int(length) > max_bytes:
+                raise FetchRefused(f"the response is {int(length)} bytes, over the {max_bytes} byte cap")
+            raw = r.read(max_bytes + 1)
+    except urllib.error.HTTPError as e:
+        raise Invalid(f"{url} answered HTTP {e.code}") from None
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, Invalid):
+            raise e.reason from None
+        raise Invalid(f"could not fetch {url}: {e.reason}") from None
+    if len(raw) > max_bytes:
+        raise FetchRefused(f"the response is over the {max_bytes} byte cap")
+    try:
+        return json.loads(raw)
+    except ValueError:
+        raise Invalid(f"{url} did not return JSON") from None
+
+
+class Fetcher:
+    """The network side, as configured on the command line. offline=True refuses every fetch."""
+
+    def __init__(self, hosts=ALLOWED_HOSTS, max_bytes=MAX_BYTES, timeout=TIMEOUT_S, offline=False, opener=None):
+        self.hosts, self.max_bytes, self.timeout, self.offline, self.opener = \
+            tuple(hosts), max_bytes, timeout, offline, opener
+
+    def json(self, url: str) -> dict:
+        if self.offline:
+            raise FetchRefused(f"--offline: not fetching {url}")
+        return fetch_json(url, self.hosts, self.max_bytes, self.timeout, self.opener)
+
+    def log(self, base: str, path: str, params: dict) -> dict:
+        return self.json(base.rstrip("/") + "/" + path + ("?" + urllib.parse.urlencode(params) if params else ""))
+
+
+def main(argv=None, opener=None) -> int:
     ap = argparse.ArgumentParser(description="Verify an L3R data file against its .sig.json, or a signed answer")
-    ap.add_argument("file", nargs="?")
-    ap.add_argument("sig", nargs="?")
-    ap.add_argument("--answer", help="a signed answer (JSON, its proof inside, e.g. an Athena answer), not a file")
-    ap.add_argument("--at", help="with --answer: check the expiry at this ISO time instead of now")
-    ap.add_argument("--keys", default=KEYS_URL, help="the keys document: an https URL or a local path")
+    ap.add_argument("file", nargs="?", help="the data file (local)")
+    ap.add_argument("sig", nargs="?", help="its .sig.json (local)")
+    ap.add_argument("--answer", help="a signed answer saved as JSON (local), its proof inside")
+    ap.add_argument("--at", help="with --answer: check the expiry at this ISO time (with a timezone) instead of now")
+    keys = ap.add_mutually_exclusive_group()
+    keys.add_argument("--keys-file", "--keys", dest="keys_file", metavar="PATH",
+                      help="a keys document you saved (local)")
+    keys.add_argument("--keys-url", metavar="URL", help=f"fetch the keys document from this URL (default {KEYS_URL})")
     ap.add_argument("--kid", action="append", help="accept only these key ids (repeat for several)")
     ap.add_argument("--name", help="the file key or file name the signature must name")
-    ap.add_argument("--log", nargs="?", const=LOG_URL, default=None,
-                    help="also check the file is in the transparency log: the log's URL (default %(const)s) or a "
-                         "saved inclusion proof (JSON)")
+    log = ap.add_mutually_exclusive_group()
+    log.add_argument("--log", nargs="?", const=LOG_URL, default=None, metavar="LOG_URL",
+                     help="also check the file is in the transparency log, fetching the proof from the log "
+                          "(default %(const)s)")
+    log.add_argument("--log-proof", metavar="PROOF.json", help="also check the file is in the log, with an inclusion "
+                                                               "proof you saved (local)")
     ap.add_argument("--consistency", nargs="+", metavar="HEAD.json",
-                    help="a signed log head you saved, and optionally a later one (default the log's current head): "
-                         "check the later log extends the earlier one")
-    ap.add_argument("--proof", help="with --consistency: a saved consistency proof instead of asking the log")
+                    help="a signed log head you saved, and optionally a later one (local; default the log's current "
+                         "head): check the later log extends the earlier one")
+    ap.add_argument("--proof", help="with --consistency: a consistency proof you saved (local)")
+    ap.add_argument("--offline", action="store_true", help="never use the network")
+    ap.add_argument("--allow-host", action="append", default=[], metavar="HOST",
+                    help="also allow fetches from this host (exact name; repeat for several)")
+    ap.add_argument("--max-bytes", type=int, default=MAX_BYTES, help="the most a fetch reads (default %(default)s)")
+    ap.add_argument("--timeout", type=float, default=TIMEOUT_S, help="seconds per fetch (default %(default)s)")
     a = ap.parse_args(argv)
+    net = Fetcher(ALLOWED_HOSTS + tuple(a.allow_host), a.max_bytes, a.timeout, a.offline, opener)
+
+    def keys_doc():
+        return load_file(a.keys_file) if a.keys_file else net.json(a.keys_url or KEYS_URL)
+
+    errors = (Invalid, KeyError, TypeError, ValueError, OSError)
     if a.consistency:
         base = a.log or LOG_URL
         try:
-            old = load_json(a.consistency[0])
-            new = load_json(a.consistency[1]) if len(a.consistency) > 1 else _log_get(base, "head.json", {})
+            old = load_file(a.consistency[0])
+            new = load_file(a.consistency[1]) if len(a.consistency) > 1 else net.log(base, "head.json", {})
             m, n = old["statement"]["tree_size"], new["statement"]["tree_size"]
-            proof = load_json(a.proof) if a.proof else _log_get(base, "consistency", {"first": m, "second": n})
-            st_a, st_b = verify_consistency(old, new, proof, load_json(a.keys), a.kid)
-        except (Invalid, KeyError, TypeError, ValueError, OSError) as e:
+            proof = load_file(a.proof) if a.proof else net.log(base, "consistency", {"first": m, "second": n})
+            st_a, st_b = verify_consistency(old, new, proof, keys_doc(), a.kid)
+        except errors as e:
             print(f"FAILED: {e}")
             return 1
         print(f"OK log {st_b['log']} at {st_b['tree_size']} (root {st_b['root_hash'][:16]}...) extends "
@@ -342,34 +544,31 @@ def main(argv=None) -> int:
         return 0
     if a.answer:
         try:
-            st = verify_answer(load_json(a.answer), load_json(a.keys), a.kid, a.at)
-        except Invalid as e:
+            st = verify_answer(load_file(a.answer), keys_doc(), a.kid, a.at)
+        except errors as e:
             print(f"FAILED: {e}")
             return 1
-        print(f"OK {st['type']} sha256={st['sha256']} checked_at={st['checked_at']} expires={st['expires']} "
-              f"suite={st['suite']} kids={','.join(st['kids'])}")
+        print(f"OK {st['type']} sha256={st['sha256']} checked_at={st.get('checked_at')} expires={st.get('expires')} "
+              f"suite={st['suite']} kids={','.join(st.get('kids') or [])}")
         return 0
     if not (a.file and a.sig):
-        ap.error("give FILE and SIG, or --answer ANSWER.json")
+        ap.error("give FILE and SIG, or --answer ANSWER.json, or --consistency HEAD.json")
     try:
-        keys = load_json(a.keys)
-        sigdoc = load_json(a.sig)
-        st = verify(a.file, sigdoc, keys, a.kid, a.name)
-        head = None
-        if a.log:
-            if a.log.startswith("https://"):
-                proof = _log_get(a.log, "inclusion", {"key": st["key"]})
-            else:
-                proof = load_json(a.log)
-            head = verify_inclusion(proof, keys, st, sigdoc, a.kid)
-    except (Invalid, KeyError, TypeError, ValueError, OSError) as e:
+        kd = keys_doc()
+        sigdoc = load_file(a.sig)
+        st = verify(a.file, sigdoc, kd, a.kid, a.name)
+        head = proof = None
+        if a.log or a.log_proof:
+            proof = load_file(a.log_proof) if a.log_proof else net.log(a.log, "inclusion", {"key": st["key"]})
+            head = verify_inclusion(proof, kd, st, sigdoc, a.kid)
+    except errors as e:
         print(f"FAILED: {e}")
         return 1
     if head:
-        print(f"OK logged at index {proof['index']} of {head['log']} (tree size {head['tree_size']}, root "
-              f"{head['root_hash'][:16]}..., signed {head['timestamp']})")
+        print(f"OK logged at index {proof['index']} of {head.get('log')} (tree size {head['tree_size']}, root "
+              f"{head['root_hash'][:16]}..., signed {head.get('timestamp')})")
     print(f"OK {st['key']} sha256={st['sha256']} bytes={st['bytes']} written_at={st.get('written_at')} "
-          f"suite={st['suite']} kids={','.join(st['kids'])}")
+          f"suite={st['suite']} kids={','.join(st.get('kids') or [])}")
     return 0
 
 

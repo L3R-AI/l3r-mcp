@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 L3R, Inc.
 # JSON-RPC over streamable HTTP with curl. The server is stateless: no session header is needed,
 # and each call is a single POST. Requires curl; jq is optional (for pretty output).
 #

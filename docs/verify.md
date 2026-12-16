@@ -7,8 +7,16 @@ A file is valid only when **both** signatures verify. It stays trustworthy as lo
 
 - The file
 - Its signature, `<file>.sig.json`
-- Python 3.9 or newer with `cryptography` 48 or newer (`pip install "cryptography>=48"`)
-- `l3r_verify.py` (`scripts/l3r_verify.py` in this repository), one file using only the standard library and `cryptography`
+- Python 3.9 or newer with `cryptography` 48 or newer
+- `l3r_verify.py` (`scripts/l3r_verify.py` in this repository, MIT licensed), one file using only the standard library and `cryptography`
+
+Install the pinned dependency (exact versions with hashes, Python 3.11 or newer):
+
+```
+pip install --require-hashes -r scripts/requirements-verify.txt
+```
+
+On Python 3.9 or 3.10, use `pip install "cryptography>=48"`.
 
 ## Check a file
 
@@ -23,9 +31,19 @@ By default the script fetches L3R's public keys from https://mcp.l3r.io/.well-kn
 
 ### Options
 
-- `--keys PATH`: uses a copy of the keys you saved yourself.
-- `--kid ID`: accepts only the key ids you name. Repeat it to accept several, for example across a key rotation.
-- `--name FILE`: checks that the signature is for the file you expected.
+- `--keys-file PATH` uses a copy of the keys you saved yourself (`--keys PATH` still works).
+- `--keys-url URL` fetches the keys from another allowed URL.
+- `--kid ID` accepts only the key ids you name. Repeat it to accept several, for example across a key rotation.
+- `--name FILE` checks that the signature is for the file you expected.
+- `--offline` never uses the network. Give `--keys-file` and saved proofs.
+
+### Network fetches
+
+- Files you name (the file, its signature, `--answer`, `--keys-file`, `--log-proof`, `--consistency`, `--proof`) are only read from disk.
+- `--keys-url` and `--log` are only fetched.
+- Fetches use https only, to `mcp.l3r.io` or `l3r.io`. `--allow-host HOST` adds a host.
+- Every redirect is checked against the same list.
+- A response is capped at 5 MB (`--max-bytes`), with a 20 second timeout (`--timeout`).
 
 ## Check a signed answer
 
@@ -43,7 +61,7 @@ python3 l3r_verify.py --answer result.json
 - `FAILED ...` (exit 1): the answer was changed, or the proof does not verify.
 
 A proof expires a day after it is signed. To check an older answer, give the time you received it with
-`--at 2026-12-11T02:46:05Z`.
+`--at 2026-12-11T02:46:05Z`. The time needs a timezone (`Z` or an offset).
 
 The proof covers the structured content and the text of the card. Images and the rest of `_meta` are not covered.
 Both signatures must verify, so an answer stays trustworthy as long as either algorithm holds.
@@ -68,6 +86,8 @@ Check a file is logged.
 ```
 python3 l3r_verify.py FILE FILE.sig.json --log
 ```
+
+With an inclusion proof you saved, use `--log-proof PROOF.json` instead.
 
 Save a head, and later check that nothing in it was changed or removed.
 
@@ -94,9 +114,19 @@ The script then checks four things:
    UTF-8). The ML-DSA signature uses the context `l3r-provenance-v1`.
 4. Each signing key is listed in the keys document, is not revoked, and its id is the SHA-256 of its public key.
 
+## Tests
+
+The tests in `tests/` check that tampered files, wrong keys, expired answers, bad Merkle proofs, other hosts, redirects
+to other hosts and oversized downloads all fail. They use no network.
+
+```
+python3 -m unittest discover -s tests
+```
+
 ## Rotation
 
 - Every signature names its algorithm and key id.
 - When L3R rotates keys, the old keys stay listed as `retired`. Older files still verify.
 - A key marked `revoked` no longer verifies anything.
 - A new suite is added to `accept` before any old suite is retired.
+- See [SECURITY.md](../SECURITY.md#signing-keys) for the published keys and their fingerprints.

@@ -1,6 +1,7 @@
 {
   "name": "l3r-mcp-example",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "start": "tsx lookup.ts"

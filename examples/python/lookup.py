@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 L3R, Inc.
 """Look up a US property, its Census figures, zoning and nearby infrastructure with the L3R MCP server.
 
 Uses the official MCP Python SDK over streamable HTTP. No key or account is needed.
