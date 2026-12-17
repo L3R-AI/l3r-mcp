@@ -403,7 +403,7 @@ L3R is **post-quantum protected**: hybrid post-quantum encryption (X25519MLKEM76
 
 ## Contact
 
-Questions: [mcp@l3r.io](mailto:mcp@l3r.io) or [open an issue](../../issues).
+[mcp@l3r.io](mailto:mcp@l3r.io) or [open an issue](../../issues).
 
 ---
 
