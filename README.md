@@ -132,24 +132,24 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 | Tool | Returns |
 |---|---|
-| **Property** | |
+| **Property (6)** | |
 | [`districts_for_property`](docs/tools.md#districts_for_property) | House, state legislature and school districts, who holds each seat, and the mayor |
 | [`history_for_property`](docs/tools.md#history_for_property) | What was on a lot over time, from old USGS maps, Sanborn atlases and HABS surveys |
 | [`lookup_property`](docs/tools.md#lookup_property) | Property type, building facts, parcel and location for an address |
 | [`property_profile`](docs/tools.md#property_profile) | Everything about a property in one card |
 | [`show_property_map`](docs/tools.md#show_property_map) | Map picture of the lot with nearby buildings, streets and zoning |
 | [`show_property_photo`](docs/tools.md#show_property_photo) | Street photo of the property, or an aerial of the lot |
-| **Zoning** | |
+| **Zoning (2)** | |
 | [`zoning_for_property`](docs/tools.md#zoning_for_property) | Zoning district from the official map, with its rules where held |
 | [`zoning_table_for_city`](docs/tools.md#zoning_table_for_city) | Zoning districts and their rules, for 189 cities |
-| **Risk and site** | |
+| **Risk and site (6)** | |
 | [`contamination_for_county`](docs/tools.md#contamination_for_county) | Spill reports, EPA enforcement and ATSDR health assessments for a county |
 | [`disruptions`](docs/tools.md#disruptions) | Release reports, reactor trips, grid disturbances, pipeline incidents |
 | [`hazards_for_property`](docs/tools.md#hazards_for_property) | FEMA hazard ratings, EPA cleanup sites, spills and enforcement within a mile |
 | [`nearby_for_property`](docs/tools.md#nearby_for_property) | Utilities, transport, rail, docks, airports, energy, fuel, schools, museums |
 | [`public_lands_for_place`](docs/tools.md#public_lands_for_place) | Federal land sales, exchanges, leases and projects near a place |
 | [`site_screen_for_property`](docs/tools.md#site_screen_for_property) | Wetlands, protected areas, contamination and sewer service |
-| **City records** | |
+| **City records (9)** | |
 | [`affordable_for_place`](docs/tools.md#affordable_for_place) | Affordable housing for a city, with sponsors, funding and pipeline |
 | [`city_hall_for_place`](docs/tools.md#city_hall_for_place) | Hearings, votes, boards, mayor, budgets and payroll for a city |
 | [`developments_for_place`](docs/tools.md#developments_for_place) | New housing projects by stage, citywide, for SF, NYC and 21 more cities |
@@ -159,7 +159,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`municipal_for_property`](docs/tools.md#municipal_for_property) | Who governs a property, who represents it, and who decides |
 | [`ordinances_for_place`](docs/tools.md#ordinances_for_place) | New ordinances and local laws for SF, NYC and 13 more cities |
 | [`projects_for_property`](docs/tools.md#projects_for_property) | Planning cases, permits and development for an address or area |
-| **Energy and facilities** | |
+| **Energy and facilities (14)** | |
 | [`coal_shipments`](docs/tools.md#coal_shipments) | Coal received at a plant by mine, or shipped from a mine |
 | [`company_footprint`](docs/tools.md#company_footprint) | A company's recent SEC filings, insider trade totals, the sites federal records name |
 | [`data_center_projects`](docs/tools.md#data_center_projects) | Data center projects from official records, dated and linked, each with its stage |
@@ -174,20 +174,20 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`infrastructure_operators`](docs/tools.md#infrastructure_operators) | Who runs the power, gas, water, roads, rail, airport, port and hospital for an address |
 | [`lookup_facility`](docs/tools.md#lookup_facility) | A power plant, port, airport, spaceport, drone delivery site, neighborhood, hospital |
 | [`mineral_production`](docs/tools.md#mineral_production) | Mineral output and revenue from federal and tribal lands |
-| **World** | |
+| **World (1)** | |
 | [`world_for_country`](docs/tools.md#world_for_country) | A country's electricity, power plants, ports, trade, minerals, strategic sites |
-| **Economy** | |
+| **Economy (3)** | |
 | [`debt_clock`](docs/tools.md#debt_clock) | Federal debt and the figures around it, each the newest one its publisher printed |
 | [`market_signals`](docs/tools.md#market_signals) | Rates, macro, commodities, fiscal, prices, credit, people, drought |
 | [`supply_chain`](docs/tools.md#supply_chain) | Ports, routes, rail, air, river, border crossings, the Panama Canal |
-| **Area and coverage** | |
+| **Area and coverage (6)** | |
 | [`census_for_area`](docs/tools.md#census_for_area) | Population, income, home value and rent for an area |
 | [`coverage_for_county`](docs/tools.md#coverage_for_county) | What L3R holds for a county, a state or the US |
 | [`elections_for_place`](docs/tools.md#elections_for_place) | Certified election results by county, by precinct in Minnesota |
 | [`list_reference_data`](docs/tools.md#list_reference_data) | Ranked lists and counts across 150+ topics, from funds and banks to ports, power, minerals and prisons |
 | [`livability_for_place`](docs/tools.md#livability_for_place) | Parks, public health, air, toxic releases, housing growth and city spending for a place |
 | [`place_pulse`](docs/tools.md#place_pulse) | A city or county in sections, from budget and people to livability, economy and transport |
-| **Schools** | |
+| **Schools (2)** | |
 | [`school_lookup`](docs/tools.md#school_lookup) | A public or private school or college by name |
 | [`schools_for_property`](docs/tools.md#schools_for_property) | Zoned and nearby schools and colleges for an address |
 
