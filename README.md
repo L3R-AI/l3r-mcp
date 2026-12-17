@@ -15,6 +15,8 @@
   <br><sub><em><a href="docs/properties-parcels.md">How L3R keys work</a></em></sub>
 </p>
 
+Code is MIT and docs are CC BY 4.0; see [LICENSING.md](LICENSING.md).
+
 ## Data catalog
 
 | | Includes |
@@ -395,8 +397,9 @@ L3R is **post-quantum protected**. Hybrid post-quantum encryption (X25519MLKEM76
 | [`scripts/`](scripts) | The answer verifier and its pinned requirements |
 | [`tests/`](tests) | Tests for the verifier, run in CI |
 | [`assets/`](assets) | Images used in this README |
-| [`LICENSE`](LICENSE) | Which licence covers which part of the repository |
-| [`LICENSES/`](LICENSES) | Full text of each licence named in `LICENSE` |
+| [`LICENSING.md`](LICENSING.md) | Which licence covers which part of the repository |
+| [`LICENSE`](LICENSE) | MIT licence for the code |
+| [`LICENSES/`](LICENSES) | Full text of each licence named in `LICENSING.md` |
 
 ## Contact
 
