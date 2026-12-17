@@ -15,8 +15,6 @@
   <br><sub><em><a href="docs/properties-parcels.md">How L3R keys work</a></em></sub>
 </p>
 
-Code is MIT and docs are CC BY 4.0; see [LICENSING.md](LICENSING.md).
-
 ## Data catalog
 
 | | Includes |
