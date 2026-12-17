@@ -61,10 +61,14 @@ async def main(query: str) -> None:
             near = payload(await session.call_tool("nearby_for_property",
                                                    {"query": query, "topics": ["energy", "transport"], "limit": 2}))
             print("nearby status:", near["status"])
+            # each topic holds lists of places plus summary fields; print the places only
             for group, items in (near.get("nearby") or {}).items():
                 for kind, rows in items.items():
+                    if not isinstance(rows, list):
+                        continue
                     for r in rows:
-                        print(f"{group}/{kind}: {r['name']} ({r['distance_mi']} mi)")
+                        if isinstance(r, dict) and "distance_mi" in r:
+                            print(f"{group}/{kind}: {r.get('name') or r.get('kind')} ({r['distance_mi']} mi)")
 
             # show the attribution wherever you show the result
             print()

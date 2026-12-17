@@ -12,4 +12,4 @@ Each tool result has a short Markdown card as its text block and the JSON answer
 [tools reference](../docs/tools.md) as `structuredContent`. Show the card (or the answer's `attribution`) wherever you
 show the result.
 
-Each example calls `lookup_property`, `zoning_for_property` and `nearby_for_property` for one address. The example code is MIT licensed.
+Each example calls `lookup_property`, `zoning_for_property` and `nearby_for_property` for one address; the Python and curl examples also call `census_for_area`. The example code is MIT licensed.

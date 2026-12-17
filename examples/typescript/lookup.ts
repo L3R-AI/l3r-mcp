@@ -47,9 +47,14 @@ const nearby = await client.callTool({
 });
 const n = nearby.structuredContent as any;
 console.log("nearby status:", n.status);
+// each topic holds lists of places plus summary fields; print the places only
 for (const [group, kinds] of Object.entries(n.nearby ?? {}))
-  for (const [kind, rows] of Object.entries(kinds as Record<string, any[]>))
-    for (const r of rows) console.log(`${group}/${kind}: ${r.name} (${r.distance_mi} mi)`);
+  for (const [kind, rows] of Object.entries(kinds as Record<string, unknown>)) {
+    if (!Array.isArray(rows)) continue;
+    for (const r of rows as any[])
+      if (r && typeof r === "object" && "distance_mi" in r)
+        console.log(`${group}/${kind}: ${r.name ?? r.kind} (${r.distance_mi} mi)`);
+  }
 
 // show the attribution wherever you show the result
 console.log("\n" + answer.attribution.join("\n"));

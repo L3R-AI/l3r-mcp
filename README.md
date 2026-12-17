@@ -15,6 +15,8 @@
   <br><sub><em><a href="docs/properties-parcels.md">How L3R keys work</a></em></sub>
 </p>
 
+Code is MIT and docs are CC BY 4.0; see [LICENSING.md](LICENSING.md).
+
 ## Data catalog
 
 | | Includes |
@@ -384,6 +386,20 @@ L3R is **post-quantum protected**. Hybrid post-quantum encryption (X25519MLKEM76
 **US export and sanctions laws apply.** Access from [sanctioned countries](docs/global-coverage.md#sanctioned-countries) and [countries of concern](docs/global-coverage.md#countries-of-concern) is blocked.
 
 [Terms](TERMS.md) | [Privacy](PRIVACY.md) | [Security](SECURITY.md)
+
+## Repository layout
+
+| Path | Holds |
+|---|---|
+| [`docs/`](docs) | Tools reference, city records, global coverage, keys, what is left out, answer verification |
+| [`examples/`](examples) | Python, TypeScript and curl clients for the live server |
+| [`plugin/`](plugin) | Plugin manifest and server config for clients that install plugins |
+| [`scripts/`](scripts) | The answer verifier and its pinned requirements |
+| [`tests/`](tests) | Tests for the verifier, run in CI |
+| [`assets/`](assets) | Images used in this README |
+| [`LICENSING.md`](LICENSING.md) | Which licence covers which part of the repository |
+| [`LICENSE`](LICENSE) | MIT licence for the code |
+| [`LICENSES/`](LICENSES) | Full text of each licence named in `LICENSING.md` |
 
 ## Contact
 
