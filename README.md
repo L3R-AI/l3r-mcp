@@ -23,14 +23,15 @@
 | **Place** | Census, districts and officials, elections, schools, parks, health, air, nonprofits |
 | **Zoning and city records** | Zoning and overlays, permits, council votes, ordinances, codes, budgets, tax increment districts |
 | **Risk and site** | FEMA hazards, cleanup sites, wetlands, protected areas, sewer, drone rules, public land |
-| **Energy and power** | Grid, utilities, prices, plants, queues, pumped storage, reserve margins, power waits, equipment lead times, firm gas pipeline capacity by company |
+| **Energy and power** | Grid, utilities, prices, plants, who trades power, queues, pumped storage, reserve margins, power waits, equipment lead times, gas pipeline capacity |
 | **Industry and frontier tech** | Data centers, chip fabs, AI campuses, quantum and supercomputers, aerospace backlogs and suppliers, defense, labs, shipyards |
 | **Logistics and supply chain** | Warehouses, ports, ships, rail, air cargo, airlines and their history, aircraft lessors, company aircraft, river freight, borders |
 | **Water** | Dams, desalination plants with production and prices |
 | **Natural world** | Named natural features worldwide: peaks, volcanoes, rivers, lakes, glaciers, islands; terrain, land cover, sea depths |
 | **Correctional facilities** | Federal, state and immigration detention facilities with population; closed prisons and their reuse |
 | **Funds, firms and markets** | Advisers and funds, 13F, private offerings, IPO exits, pension commitments, company financials, order routing, roll-ups, connections |
-| **Banking and crypto** | Banks and neobanks in Europe, cross-border bank claims, stablecoins and flows, crypto licenses, freezes, agent payments, tokenization |
+| **Banks and payments** | US bank health, deposit share and stress tests; European banks and neobanks; cross-border bank claims; license registers; payment systems and remittance costs |
+| **Stablecoins and crypto** | Reserves and redemption terms, supply and flows, issuer licenses and charters, freezes, tokenization, agent payments |
 | **Risk lists and security** | Sanctions refreshed daily, FATF and Treasury lists, enforcement, quantum readiness, certificates, grid security penalties, exploited vulnerabilities |
 | **World and economy** | Power, ports, trade, minerals and strategic goods flows, heritage, central banks; rates, GDP, inflation, debt, jobs |
 
