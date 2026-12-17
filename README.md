@@ -233,7 +233,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 ## Coverage & limits
 
-This is L3R's public slice. Facts appear only where publishers allow. A missing value often isn't licensed for display yet. [Athena](https://3drights.com) [in private development] adds full records, from permit history to property rights.
+This is L3R's public slice. Facts appear only where publishers allow. A missing value often isn't licensed for display yet. [Athena](https://3drights.com) [in private development] adds full intelligence, from permit history to property rights.
 
 <p align="center">
   <picture>
