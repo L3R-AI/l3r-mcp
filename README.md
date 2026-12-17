@@ -21,14 +21,14 @@
 |---|---|
 | **Property** | Type, buildings, size, year built, parcel, photo, footprints, an L3R key; subdivisions and plats; history and old maps |
 | **Place** | Census, districts and officials, elections, schools, parks, health, air, nonprofits |
-| **Zoning and city records** | Zoning and overlays, permits, council votes, ordinances, codes, budgets, tax increment districts |
+| **Zoning and city records** | Zoning, overlays, permits, council votes, ordinances, codes, budgets, TIF districts |
 | **Risk and site** | FEMA hazards, cleanup sites, wetlands, protected areas, sewer, drone rules, public land |
 | **Energy and power** | Grid, utilities, prices, plants, who trades power, queues, pumped storage, reserve margins, power waits, equipment lead times, gas pipeline capacity |
 | **Industry and frontier tech** | Data centers, chip fabs, AI campuses, quantum and supercomputers, aerospace backlogs and suppliers, defense, labs, shipyards |
 | **Logistics and supply chain** | Warehouses, ports, ships, rail, air cargo, airlines and their history, aircraft lessors, company aircraft, river freight, borders |
 | **Water** | Dams, desalination plants with production and prices |
 | **Natural world** | Named natural features worldwide: peaks, volcanoes, rivers, lakes, glaciers, islands; terrain, land cover, sea depths |
-| **Correctional facilities** | Federal, state and immigration detention facilities with population; closed prisons and their reuse |
+| **Correctional facilities** | Federal, state and immigration detention facilities with population; closed prisons |
 | **Funds, firms and markets** | Advisers and funds, 13F, private offerings, IPO exits, pension commitments, company financials, order routing, roll-ups, connections |
 | **Banks and payments** | US bank health, deposit share and stress tests; European banks and neobanks; cross-border bank claims; license registers; payment systems and remittance costs |
 | **Stablecoins and crypto** | Reserves and redemption terms, supply and flows, issuer licenses and charters, freezes, tokenization, agent payments |
