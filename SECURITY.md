@@ -2,7 +2,7 @@
 
 Report a vulnerability in the [L3R MCP server](https://mcp.l3r.io/mcp) or this repository to [security@l3r.io](mailto:security@l3r.io). Do not open a public issue.
 
-Include what you found, how to reproduce it and what it could expose. We will acknowledge your report and keep you updated.
+Include what you found, how to reproduce it and what it could expose. We will acknowledge the report and keep you updated.
 
 **Of particular interest**
 
@@ -14,7 +14,7 @@ Test only with your own calls, stay within the [published limits](https://mcp.l3
 
 ## Post-quantum protection
 
-L3R protects data against future quantum attacks at every layer we control.
+L3R protects data against future quantum attacks at every layer it controls.
 
 | Layer | Protection |
 |---|---|
@@ -38,8 +38,8 @@ The L3R MCP server at mcp.l3r.io:
 - Reads stored files with a storage policy that allows reading one published bundle and denies every other action.
 - Its only database writes are usage and rate-limit records, through a separate role that can insert usage events and call the server's usage and limit functions, nothing else.
 - Has no tool that takes a URL as input.
-- Runs as an unprivileged user. It starts as root for one step, handing its cache folder to that user, then drops
-  root for good and cannot regain privileges.
+- Runs as an unprivileged user. It starts as root only to hand its cache folder to that user, then drops root for
+  good and cannot regain it.
 - Does not load the shared modules that start other programs or fetch documents, and refuses them if anything tries.
 - Holds only the answer key, which signs answers and nothing else (see [Signing keys](#signing-keys)).
 

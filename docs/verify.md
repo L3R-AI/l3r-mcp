@@ -8,7 +8,7 @@ A file is valid only when **both** signatures verify. It stays trustworthy as lo
 - The file
 - Its signature, `<file>.sig.json`
 - Python 3.9 or newer with `cryptography` 48 or newer
-- `l3r_verify.py` (`scripts/l3r_verify.py` in this repository, MIT licensed), one file using only the standard library and `cryptography`
+- [`scripts/l3r_verify.py`](../scripts/l3r_verify.py) from this repository: one MIT-licensed file that needs only the standard library and `cryptography`
 
 Install the pinned dependency (exact versions with hashes, Python 3.11 or newer):
 
@@ -64,11 +64,9 @@ A proof expires a day after it is signed. To check an older answer, give the tim
 `--at 2026-12-11T02:46:05Z`. The time needs a timezone (`Z` or an offset).
 
 The proof covers the structured content and the text of the card. Images and the rest of `_meta` are not covered.
-Both signatures must verify, so an answer stays trustworthy as long as either algorithm holds.
 
-The MCP server signs answers with its own answer key, whose `use` list is `answers` only. Answers signed before
-2026-12-16 carry the data key's ids. Both verify with the published keys, and `--kid` takes either pair. See
-[SECURITY.md](../SECURITY.md#signing-keys) for the key ids.
+Answers are signed with a separate answer key. Answers from before 2026-12-16 carry the data key's ids and still
+verify. The key ids are in [SECURITY.md](../SECURITY.md#signing-keys).
 
 ### Key use
 
@@ -86,13 +84,15 @@ its size, when it was written and the hash of its signature. After each publish 
 Leaf hash is `SHA-256(0x00 || canonical entry)`; node hash is `SHA-256(0x01 || left || right)`
 ([RFC 9162](https://www.rfc-editor.org/rfc/rfc9162) section 2.1).
 
-The log is served read-only at https://mcp.l3r.io/.well-known/l3r-log/
+The log is served read-only at https://mcp.l3r.io/.well-known/l3r-log/.
 
-- `head.json` — the current signed head
-- `heads/<size>.json` — a past signed head
-- `entries?start=&count=` — the entries
-- `inclusion?key=` — the proof that a file is in the log
-- `consistency?first=&second=` — the proof that a later log extends an earlier one
+| Path | Returns |
+|---|---|
+| `head.json` | The current signed head |
+| `heads/<size>.json` | A past signed head |
+| `entries?start=&count=` | The entries |
+| `inclusion?key=` | Proof that a file is in the log |
+| `consistency?first=&second=` | Proof that a later log extends an earlier one |
 
 Check a file is logged.
 
@@ -137,10 +137,7 @@ to other hosts and oversized downloads all fail. They use no network.
 python3 -m unittest discover -s tests
 ```
 
-## Rotation
+## Key rotation
 
-- Every signature names its algorithm and key id.
-- When L3R rotates keys, the old keys stay listed as `retired`. Older files still verify.
-- A key marked `revoked` no longer verifies anything.
-- A new suite is added to `accept` before any old suite is retired.
-- See [SECURITY.md](../SECURITY.md#signing-keys) for the published keys and their fingerprints.
+Every signature names its algorithm and key id. Old keys stay listed when keys rotate, so older files still verify,
+and a new suite is added to `accept` before an old one is retired. See [SECURITY.md](../SECURITY.md#key-rotation).
