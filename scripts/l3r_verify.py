@@ -1,42 +1,17 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 L3R, Inc.
-"""Check an L3R data file against its signature (<file>.sig.json) and L3R's published signing keys.
+"""Verify an L3R data file, signed answer or transparency log head.
 
-    python3 l3r_verify.py FILE SIG.json [--keys-file PATH | --keys-url URL] [--kid KID ...] [--name KEY]
-    python3 l3r_verify.py FILE SIG.json --log [LOG_URL]          also check the file is in the public log
-    python3 l3r_verify.py FILE SIG.json --log-proof PROOF.json   the same, with an inclusion proof you saved
-    python3 l3r_verify.py --answer ANSWER.json [--at ISO_TIME] [--keys-file PATH] [--kid KID ...]
-    python3 l3r_verify.py --consistency OLD_HEAD.json [NEW_HEAD.json] [--log LOG_URL] [--proof PROOF.json]
-    add --offline to refuse every network fetch (then give --keys-file and saved proofs)
+    python3 l3r_verify.py FILE SIG.json [--keys-file PATH] [--kid KID ...] [--name KEY] [--log | --log-proof P]
+    python3 l3r_verify.py --answer ANSWER.json [--at ISO_TIME]
+    python3 l3r_verify.py --consistency OLD_HEAD.json [NEW_HEAD.json] [--proof PROOF.json]
+    --offline refuses every fetch. Needs Python 3.9+ and cryptography>=48 (pinned in requirements-verify.txt).
 
-Needs Python 3.9+ and `cryptography` 48 or newer (scripts/requirements-verify.txt pins it with hashes); nothing else.
+Passes only if the hashes and size match and every algorithm in the suite (Ed25519 and ML-DSA-65) has a valid
+signature by a listed, unrevoked key allowed for that use. Exit 0 on success, 1 on failure.
 
-Local files and network fetches never mix: FILE, SIG, --answer, --keys-file, --log-proof, --consistency and --proof
-are always read from disk; --keys-url and --log are always fetched. A fetch goes over https only, to an allowed host
-(mcp.l3r.io and l3r.io; --allow-host adds one), every redirect is checked against the same list, and a response is
-capped at --max-bytes (5 MB) with a timeout.
-
-A signature file holds a statement (the file's key, SHA-256, SHA3-256, size in bytes, when it was written, the suite
-and the signer key ids) and one signature per algorithm over the statement's canonical JSON (sorted keys, no spaces,
-UTF-8). The keys document (https://mcp.l3r.io/.well-known/l3r-signing-keys.json) lists each key's id, algorithm,
-public key and status, and the suites it accepts. A file passes only when its bytes match both hashes and the size,
-the suite is accepted, and EVERY algorithm the suite names has a valid signature by a listed, unrevoked key: a hybrid
-Ed25519 + ML-DSA-65 signature stays sound while either algorithm stands. --kid limits the keys accepted (several
-allowed, so keys can rotate); --name checks the statement names the file you expected. Exit 0 when it verifies.
-
-A key may be limited to some uses by its "use" list in the keys document: "files" (data file signatures),
-"log-heads" (transparency log heads) and "answers" (signed answers). A key with a "use" list verifies only those; a
-key without one verifies all three. The open MCP server signs answers with its own answer-only key, so a signature by
-that key is never taken for a data file or a log head.
-
-The transparency log (docs/verify.md): every signed file is an entry in an append-only Merkle log in the style
-of RFC 6962 / RFC 9162 (leaf hash SHA-256(0x00 || canonical entry), node hash SHA-256(0x01 || left || right)), and
-each publish run signs a tree head {type l3r-log-head/v1, log, tree_size, root_hash, timestamp} with the same hybrid
-key. --log fetches the file's inclusion proof (or --log-proof reads a saved one), checks the head's signatures, that
-the entry names this file's hashes and this signature's hash, and that the audit path leads to the head's root.
---consistency checks that a head you saved earlier is a prefix of a later one: nothing logged before was changed or
-removed.
+Format and the transparency log: docs/verify.md
 """
 from __future__ import annotations
 
@@ -73,11 +48,11 @@ class Invalid(Exception):
 
 
 class FetchRefused(Invalid):
-    """A network fetch was refused: not https, a host off the allowlist, too large, or network use was turned off."""
+    """A fetch was refused: not https, host not allowed, too large, or --offline."""
 
 
 def canonical(obj) -> bytes:
-    """The bytes signed: JSON with sorted keys, no whitespace, UTF-8 (RFC 8785 for the strings and integers used)."""
+    """The signed bytes: sorted keys, no whitespace, UTF-8 (RFC 8785 for the strings and integers used)."""
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
@@ -118,7 +93,7 @@ def _hex32(value) -> bytes:
     return b
 
 
-# times: parsed as timezone-aware datetimes, never compared as strings
+# times: always timezone-aware datetimes, never compared as strings
 
 def parse_time(value, what: str = "time") -> dt.datetime:
     """An ISO 8601 time with a timezone (Z or an offset) -> an aware UTC datetime. Raises Invalid."""
@@ -159,8 +134,7 @@ def _verify_one(alg: str, public: bytes, sig: bytes, msg: bytes, ctx: str) -> bo
 
 
 def key_allows(key: dict, use) -> bool:
-    """Whether a keys-document entry may verify a signature for `use` (one of USES; None: any use). A key with no
-    "use" list may verify all; a malformed list verifies nothing."""
+    """Whether a key may verify for `use` (one of USES, or None for any). No "use" list: all; malformed: none."""
     if use is None or "use" not in key:
         return True
     uses = key.get("use")
@@ -168,8 +142,7 @@ def key_allows(key: dict, use) -> bool:
 
 
 def verify_signature(sigdoc: dict, keys_doc: dict, kids=None, use=None) -> dict:
-    """Check the signatures over the statement (not the file's bytes). use: what the signature is for ("files",
-    "log-heads" or "answers"); a key limited to other uses is not used. -> the statement. Raises Invalid."""
+    """Check the signatures over the statement, with keys allowed for `use`. -> the statement. Raises Invalid."""
     if not isinstance(sigdoc, dict) or not isinstance(keys_doc, dict):
         raise Invalid("the signature or keys document is not a JSON object")
     st = sigdoc.get("statement")
@@ -187,7 +160,7 @@ def verify_signature(sigdoc: dict, keys_doc: dict, kids=None, use=None) -> dict:
         if allowed is not None and k.get("kid") not in allowed:
             continue
         if not key_allows(k, use):
-            continue                       # e.g. the answer-only key never verifies a data file or a log head
+            continue                       # e.g. the answer key never verifies a file or log head
         try:
             pub = _b64(k.get("public"))
         except Invalid:
@@ -226,7 +199,7 @@ def verify_bytes_digest(st: dict, got: dict) -> None:
 def verify(path: str, sigdoc: dict, keys_doc: dict, kids=None, name=None) -> dict:
     """Verify a file on disk against its signature document. -> the statement. Raises Invalid."""
     st = verify_signature(sigdoc, keys_doc, kids, use="files")
-    # a file statement names its key and carries no type: a signed answer or log head is never taken for a file
+    # a file statement has a key and no type, so an answer or log head is never taken for a file
     if "type" in st or not isinstance(st.get("key"), str) or not st["key"]:
         raise Invalid(f"this is not a data file signature (type {st.get('type')!r})")
     if name is not None and st.get("key") != name and not str(st.get("key", "")).endswith("/" + name):
@@ -242,16 +215,15 @@ MCP_PROOF_KEY = "l3r_proof"
 
 
 def mcp_answer_body(result: dict) -> dict:
-    """The part of an open MCP tools/call result its proof covers: the structured content and the text blocks (the
-    card), in order. Images and _meta are not covered."""
+    """What an MCP result's proof covers: structuredContent and the text blocks, in order (not images or _meta)."""
     return {"structuredContent": result.get("structuredContent"),
             "text": [c.get("text") for c in result.get("content") or []
                      if isinstance(c, dict) and c.get("type") == "text"]}
 
 
 def _answer_parts(answer: dict):
-    """-> (proof, body) for an answer with its proof inside: an Athena or payee answer ({..., 'proof'}), or an open
-    MCP tools/call result (the JSON-RPC response or its 'result', the proof in _meta.l3r_proof)."""
+    """-> (proof, body). Takes {..., 'proof'} or an MCP tools/call result (or its JSON-RPC envelope) with
+    _meta.l3r_proof."""
     if isinstance(answer, dict) and isinstance(answer.get("result"), dict) and "jsonrpc" in answer:
         answer = answer["result"]
     if not isinstance(answer, dict):
@@ -269,9 +241,8 @@ def answer_digest(body: dict) -> dict:
 
 
 def verify_answer(answer: dict, keys_doc: dict, kids=None, now=None) -> dict:
-    """Verify a signed answer (JSON with its 'proof' inside, e.g. an Athena answer). -> the statement. Raises
-    Invalid. now: the time to check the expiry at, an aware datetime or an ISO string with a timezone (default the
-    current time; '' skips the expiry check)."""
+    """Verify a signed answer. -> the statement. Raises Invalid. now: expiry check time (aware datetime or ISO
+    string with a timezone; default now; '' skips the check)."""
     proof, body = _answer_parts(answer)
     if not isinstance(proof, dict) or proof.get("status") != "SIGNED":
         why = proof.get("reason") if isinstance(proof, dict) else None
@@ -378,9 +349,8 @@ def verify_head(head: dict, keys_doc: dict, kids=None) -> dict:
 
 
 def verify_inclusion(proof_doc: dict, keys_doc: dict, file_st: dict = None, sigdoc: dict = None, kids=None) -> dict:
-    """Check an inclusion proof (GET <log>/inclusion?key=...): the head is signed, the entry matches the file's
-    signature statement and the signature document's hash, and the audit path leads to the head's root. -> the head
-    statement. Raises Invalid."""
+    """Check an inclusion proof: signed head, entry matches the file and signature, path leads to the root.
+    -> the head statement. Raises Invalid."""
     if not isinstance(proof_doc, dict):
         raise Invalid("the inclusion proof is not a JSON object")
     head = verify_head(proof_doc.get("head") or {}, keys_doc, kids)
@@ -416,7 +386,7 @@ def verify_consistency(old: dict, new: dict, proof_doc: dict, keys_doc: dict, ki
     return a, b
 
 
-# loading: a local file and a network fetch are separate functions, picked by the flag, never by the value's shape
+# loading: local files and fetches are separate paths, chosen by flag, never by the value's shape
 
 def load_file(path: str) -> dict:
     """Read JSON from a local file. Never touches the network."""
@@ -427,8 +397,7 @@ def load_file(path: str) -> dict:
 
 
 def check_url(url: str, hosts) -> str:
-    """The URL if it may be fetched: https, no user info, the default port, a host on the allowlist (exact match).
-    Raises FetchRefused."""
+    """The URL if fetchable: https, no user info, default port, exact allowlisted host. Raises FetchRefused."""
     try:
         u = urllib.parse.urlsplit(url)
         port = u.port

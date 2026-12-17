@@ -1,13 +1,11 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 L3R, Inc.
-"""Look up a US property, its Census figures, zoning and nearby infrastructure with the L3R MCP server.
+"""Look up a US property, its Census figures, zoning and nearby infrastructure (MCP Python SDK, no key).
 
-Uses the official MCP Python SDK over streamable HTTP. No key or account is needed.
-
-    pip install "mcp>=1.30"
+    pip install "mcp>=1.30,<2"
     python lookup.py "401 Congress Ave, Austin, TX 78701"
 
-Set L3R_MCP_URL to point at another endpoint (for example a local test server).
+Set L3R_MCP_URL for another endpoint.
 """
 from __future__ import annotations
 

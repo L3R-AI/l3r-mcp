@@ -44,7 +44,7 @@ Each answer is a short Markdown card plus the full JSON.
 https://mcp.l3r.io/mcp
 ```
 
-Each endpoint carries only the 8–15 tools for one topic.
+Or use one topic's endpoint, with only its 8–15 tools.
 
 | Endpoint | Covers |
 |---|---|
@@ -60,7 +60,7 @@ The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/
 
 ### ChatGPT
 
-Add from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd22d6fe608191a1e63fb4ef81b969), or turn on Developer mode and add a connector with URL and no authentication.
+Add from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afd22d6fe608191a1e63fb4ef81b969), or turn on Developer mode and add a connector with the URL and no authentication.
 
 #### Codex
 
@@ -70,13 +70,15 @@ codex mcp add l3r --url https://mcp.l3r.io/mcp
 
 ### Claude
 
-Add from [connector directory](https://claude.ai/directory/l3r) (listing description pending update), or add a custom connector with URL.
+Add from the [connector directory](https://claude.ai/directory/l3r), or add a custom connector with the URL.
 
 #### Claude Code
 
 ```sh
 claude mcp add --transport http l3r https://mcp.l3r.io/mcp
 ```
+
+Or install the [L3R plugin](https://github.com/L3R-AI/l3r-plugin), which adds a skill for using the tools.
 
 ### Gemini
 
@@ -90,7 +92,7 @@ Add to `~/.gemini/settings.json`:
 
 ### Other clients
 
-Add URL as a streamable HTTP server:
+Add the URL as a streamable HTTP server:
 
 ```json
 { "mcpServers": { "l3r": { "url": "https://mcp.l3r.io/mcp" } } }
@@ -214,7 +216,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 </details>
 
-## Coverage & limits
+## Coverage and limits
 
 This is L3R's public slice. Facts appear only where publishers allow. A missing value often isn't licensed for display yet. [Athena](https://3drights.com), in private development and open by invitation, adds full records, from permit history to property rights.
 
@@ -316,7 +318,7 @@ This is L3R's public slice. Facts appear only where publishers allow. A missing 
 | Budgets | [127 places](docs/city-records.md#budgets-127), 36 by department; payroll for 22; police spending beside FBI crime rates |
 | Development | [23 places](docs/city-records.md) |
 | Landmarks | [51 places](docs/city-records.md#landmarks-51) with their own landmark list; National Register listings nationwide |
-| Lot history | Old USGS maps and Sanborn atlases nationwide; permit history in [78 places](docs/city-records.md#lot-history-permit-history-78) |
+| Lot history | Old USGS maps and Sanborn atlases nationwide; permit history in [78 places](docs/city-records.md#permit-history-78) |
 | Energy use | [13 places](docs/city-records.md) |
 | Tax rates | CO, CT, FL, MD, MI, NJ, NY (New York City by tax class), TN, TX; CA 1% levy |
 
@@ -379,9 +381,9 @@ Full credits are in each answer's `attribution` field.
 
 </details>
 
-## Terms & security
+## Terms and security
 
-L3R is **post-quantum protected**. Hybrid post-quantum encryption (X25519MLKEM768) on all connections, and published data files and every answer [signed](docs/verify.md) with Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)). [Details](SECURITY.md#post-quantum-protection).
+L3R is **post-quantum protected**: hybrid post-quantum encryption (X25519MLKEM768) on all connections, and published data files and every answer [signed](docs/verify.md) with Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)). [Details](SECURITY.md#post-quantum-protection).
 
 **US export and sanctions laws apply.** Access from [sanctioned countries](docs/global-coverage.md#sanctioned-countries) and [countries of concern](docs/global-coverage.md#countries-of-concern) is blocked.
 
@@ -394,7 +396,7 @@ L3R is **post-quantum protected**. Hybrid post-quantum encryption (X25519MLKEM76
 | [`docs/`](docs) | Tools reference, city records, global coverage, keys, what is left out, answer verification |
 | [`examples/`](examples) | Python, TypeScript and curl clients for the live server |
 | [`plugin/`](plugin) | Plugin manifest and server config for clients that install plugins |
-| [`scripts/`](scripts) | The answer verifier and its pinned requirements |
+| [`scripts/`](scripts) | The file and answer verifier and its pinned requirements |
 | [`tests/`](tests) | Tests for the verifier, run in CI |
 | [`assets/`](assets) | Images used in this README |
 | [`LICENSING.md`](LICENSING.md) | Which licence covers which part of the repository |

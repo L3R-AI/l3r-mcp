@@ -1,11 +1,9 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 L3R, Inc.
-"""Negative tests for scripts/l3r_verify.py: each tampered, wrongly keyed, expired, badly proven, off-allowlist or
-oversized input must fail. A positive control beside each shows the failure is caused by the one change made.
+"""Tests for scripts/l3r_verify.py: tampered, wrongly keyed, expired, badly proven, off-allowlist or oversized
+input must fail; a positive control beside each isolates the one change. No network (fake https handler).
 
     python3 -m unittest discover -s tests
-
-No network: fetches go through a fake https handler.
 """
 from __future__ import annotations
 
@@ -246,7 +244,7 @@ def with_use(doc: dict, use) -> dict:
 
 
 class TestKeyUse(unittest.TestCase):
-    """The answer-only key: a key whose use list is ["answers"] never verifies a data file or a log head."""
+    """A key whose use list is ["answers"] never verifies a data file or a log head."""
 
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()

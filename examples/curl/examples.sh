@@ -1,12 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 L3R, Inc.
-# JSON-RPC over streamable HTTP with curl. The server is stateless: no session header is needed,
-# and each call is a single POST. Requires curl; jq is optional (for pretty output).
+# Raw JSON-RPC over streamable HTTP. Stateless: one POST per call, no session header.
 #
 #   sh examples.sh
 #
-# Set L3R_MCP_URL to point at another endpoint (for example a local test server).
+# Set L3R_MCP_URL for another endpoint.
 set -eu
 URL="${L3R_MCP_URL:-https://mcp.l3r.io/mcp}"
 

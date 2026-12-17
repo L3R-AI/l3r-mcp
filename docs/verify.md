@@ -37,7 +37,7 @@ By default the script fetches L3R's public keys from https://mcp.l3r.io/.well-kn
 - `--name FILE` checks that the signature is for the file you expected.
 - `--offline` never uses the network. Give `--keys-file` and saved proofs.
 
-### Network fetches
+### Network
 
 - Files you name (the file, its signature, `--answer`, `--keys-file`, `--log-proof`, `--consistency`, `--proof`) are only read from disk.
 - `--keys-url` and `--log` are only fetched.
@@ -81,7 +81,10 @@ with `answers` keys. A key with no `use` list counts for all three.
 L3R keeps a public, append-only log of every data file it signs, in the style of Certificate Transparency
 ([RFC 6962](https://www.rfc-editor.org/rfc/rfc6962)). Each entry records the file's key, its SHA-256 and SHA3-256,
 its size, when it was written and the hash of its signature. After each publish run L3R signs the log's tree head
-with Ed25519 and ML-DSA-65.
+(`type` `l3r-log-head/v1`, `log`, `tree_size`, `root_hash`, `timestamp`) with Ed25519 and ML-DSA-65.
+
+Leaf hash is `SHA-256(0x00 || canonical entry)`; node hash is `SHA-256(0x01 || left || right)`
+([RFC 9162](https://www.rfc-editor.org/rfc/rfc9162) section 2.1).
 
 The log is served read-only at https://mcp.l3r.io/.well-known/l3r-log/
 
@@ -97,7 +100,8 @@ Check a file is logged.
 python3 l3r_verify.py FILE FILE.sig.json --log
 ```
 
-With an inclusion proof you saved, use `--log-proof PROOF.json` instead.
+With an inclusion proof you saved, use `--log-proof PROOF.json` instead. The script checks the head's signatures,
+that the entry names this file's hashes and this signature's hash, and that the audit path leads to the head's root.
 
 Save a head, and later check that nothing in it was changed or removed.
 
@@ -105,7 +109,7 @@ Save a head, and later check that nothing in it was changed or removed.
 python3 l3r_verify.py --consistency saved_head.json
 ```
 
-## What it checks
+## What is checked
 
 The `.sig.json` file holds a statement and the signatures over it. The statement records:
 

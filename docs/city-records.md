@@ -1,6 +1,6 @@
 # City records
 
-Every place behind the City records and Municipal code tables in the [README](../README.md#coverage--limits), as of **December 4, 2026**. Lists grow as places are added. For one place's current coverage, ask `coverage_for_county` with `about` set to `guide` and the city.
+Every place behind the City records and Municipal code tables in the [README](../README.md#coverage-and-limits), as of **December 4, 2026**. Lists grow as places are added. For one place's current coverage, ask `coverage_for_county` with `about` set to `guide` and the city.
 
 Counts are places (cities, towns, counties or states), listed by state.
 
@@ -382,7 +382,7 @@ The city's or county's own landmark list on each lot card (San Francisco Article
 | TX | Austin, Dallas, Fort Worth, Frisco, Houston, Laredo, McKinney, Plano, Round Rock, San Antonio |
 | WA | Seattle |
 
-## Lot history: permit history (78)
+## Permit history (78)
 
 Demolition, new building and conversion permits on a lot's timeline (`history_for_property`). Old USGS topographic maps, Library of Congress Sanborn atlases and HABS surveys are read nationwide.
 

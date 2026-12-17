@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 L3R, Inc.
-// Look up a US property with the L3R MCP server, using the MCP TypeScript SDK over streamable HTTP.
-// No key or account is needed.
+// Look up a US property with the L3R MCP server (MCP TypeScript SDK, no key).
 //
 //   npm install
 //   npm start -- "401 Congress Ave, Austin, TX 78701"
 //
-// Set L3R_MCP_URL to point at another endpoint (for example a local test server).
+// Set L3R_MCP_URL for another endpoint.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
