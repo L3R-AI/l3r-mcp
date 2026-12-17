@@ -391,7 +391,7 @@ Full credits are in each answer's `attribution` field.
 
 ## Terms & security
 
-L3R is **post-quantum protected**: hybrid post-quantum encryption (X25519MLKEM768) on all connections, and published data files and every answer [signed](docs/verify.md) with Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)).
+L3R uses hybrid post-quantum encryption (X25519MLKEM768) on all connections and [signs](docs/verify.md) published data files and every answer with Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)).
 
 **US export and sanctions laws apply.** Access from [sanctioned countries](docs/global-coverage.md#sanctioned-countries) and [countries of concern](docs/global-coverage.md#countries-of-concern) is blocked.
 
