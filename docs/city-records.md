@@ -1,6 +1,6 @@
 # City records
 
-Every place behind the City records and Municipal code tables in the [README](../README.md#coverage-and-limits), as of **December 4, 2026**. Lists grow as places are added. For one place's current coverage, ask `coverage_for_county` with `about` set to `guide` and the city.
+Every place behind the City records and Municipal code tables in the [README](../README.md#coverage--limits), as of **December 4, 2026**. Lists grow as places are added. For one place's current coverage, ask `coverage_for_county` with `about` set to `guide` and the city.
 
 Counts are places (cities, towns, counties or states), listed by state.
 

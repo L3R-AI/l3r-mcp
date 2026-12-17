@@ -1,6 +1,6 @@
 # Global coverage
 
-The country lists behind the World row in the [README](../README.md#coverage-and-limits). Each list is read from what `world_for_country` serves, **as of December 9, 2026**; lists grow as sources are added. `world_for_country` with a country gives the current answer for one place.
+The country lists behind the World row in the [README](../README.md#coverage--limits). Each list is read from what `world_for_country` serves, **as of December 9, 2026**; lists grow as sources are added. `world_for_country` with a country gives the current answer for one place.
 
 234 countries and territories have figures; 91 have named sites. A topic is listed for a country when at least one figure or site in it is shown.
 

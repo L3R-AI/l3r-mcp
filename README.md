@@ -228,7 +228,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 | [`LICENSE`](LICENSE) | MIT licence for the code |
 | [`LICENSES/`](LICENSES) | Full text of each licence named in `LICENSING.md` |
 
-## Coverage and limits
+## Coverage & limits
 
 This is L3R's public slice. Facts appear only where publishers allow. A missing value often isn't licensed for display yet. [Athena](https://3drights.com), in private development and open by invitation, adds full records, from permit history to property rights.
 
@@ -393,7 +393,7 @@ Full credits are in each answer's `attribution` field.
 
 </details>
 
-## Terms and security
+## Terms & security
 
 L3R is **post-quantum protected**: hybrid post-quantum encryption (X25519MLKEM768) on all connections, and published data files and every answer [signed](docs/verify.md) with Ed25519 and ML-DSA-65 ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)). [Details](SECURITY.md#post-quantum-protection).
 

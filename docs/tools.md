@@ -4087,7 +4087,7 @@ Use this when someone asks how a city's zoning districts compare: heights, densi
 
 ### Limits
 
-- Cities: the 185 whose district rules `zoning_for_property` quotes, listed under Municipal code in the [README](../README.md#coverage-and-limits). In some, residential districts only.
+- Cities: the 185 whose district rules `zoning_for_property` quotes, listed under Municipal code in the [README](../README.md#coverage--limits). In some, residential districts only.
 - At most 40 districts a page. A page past the end or an unknown family is refused.
 - Overlay and special-district rules are named or summarized, not applied to a lot. For one property use `zoning_for_property`.
 - Not a zoning determination.
