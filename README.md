@@ -198,7 +198,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 | Path | Holds |
 |---|---|
-| [`docs/`](docs) | Tools reference, coverage, keys, what is left out, answer verification, terms, privacy and licensing |
+| [`docs/`](docs) | Tools, coverage, keys, gaps, verification, terms, privacy, licensing |
 | [`examples/`](examples) | Python, TypeScript and curl clients for the live server |
 | [`plugin/`](plugin) | Plugin manifest and server config for clients that install plugins |
 | [`scripts/`](scripts) | The file and answer verifier and its pinned requirements |
