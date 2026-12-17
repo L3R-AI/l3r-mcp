@@ -325,7 +325,10 @@ This is L3R's public slice. Facts appear only where publishers allow. A missing 
 
 | Record | Where |
 |---|---|
-| Permits | [119 places](docs/city-records.md#permits-119), cities and counties plus New Jersey statewide |
+| Code text | [473 cities and counties](docs/city-records.md#municipal-code-text-473) |
+| Zoning maps | [967 maps](docs/city-records.md#zoning-maps-967): 626 city or town, 341 county or regional |
+| District rules | [189 places](docs/city-records.md) |
+| Permits | [119 places](docs/city-records.md#permits-119), plus New Jersey statewide |
 | Meetings | [38 places](docs/city-records.md) |
 | Votes | [11 places](docs/city-records.md) |
 | Ordinances | [160 places](docs/city-records.md#ordinances-160), read daily; amended code sections say so |
@@ -339,17 +342,6 @@ This is L3R's public slice. Facts appear only where publishers allow. A missing 
 | Tax rates | CO, CT, FL, MD, MI, NJ, NY (New York City by tax class), TN, TX; CA 1% levy |
 
 *Full lists: [docs/city-records.md](docs/city-records.md).*
-
-</details>
-
-<details>
-<summary>Municipal code</summary>
-
-| Code | Where |
-|---|---|
-| Code text | [473 cities and counties](docs/city-records.md#municipal-code-text-473) |
-| Zoning maps | [967 maps](docs/city-records.md#zoning-maps-967), 626 city or town maps and 341 county or regional maps |
-| District rules | [189 places](docs/city-records.md) |
 
 </details>
 
