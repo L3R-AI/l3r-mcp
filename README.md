@@ -43,7 +43,7 @@ Each answer is a short Markdown card plus the full JSON.
 https://mcp.l3r.io/mcp
 ```
 
-Or use one topic's endpoint, with only its 8–15 tools:
+Or use a topic endpoint for fewer tools:
 
 | Endpoint | Covers |
 |---|---|
