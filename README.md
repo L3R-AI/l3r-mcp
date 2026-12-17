@@ -47,11 +47,11 @@ Or use one topic's endpoint, with only its 8–15 tools.
 
 | Endpoint | Covers |
 |---|---|
-| `https://mcp.l3r.io/mcp/property` | US addresses, buildings and parcels |
-| `https://mcp.l3r.io/mcp/places` | US cities, counties and neighborhoods |
-| `https://mcp.l3r.io/mcp/markets` | US economy, industries, trade, companies and data centers |
-| `https://mcp.l3r.io/mcp/energy` | Power plants, grid, utilities, minerals, federal lands and contamination |
-| `https://mcp.l3r.io/mcp/world` | Other countries, global trade and markets |
+| `https://mcp.l3r.io/mcp/property` | US addresses, buildings, parcels |
+| `https://mcp.l3r.io/mcp/places` | US cities, counties, neighborhoods |
+| `https://mcp.l3r.io/mcp/markets` | US economy, industries, trade, companies, data centers |
+| `https://mcp.l3r.io/mcp/energy` | Power plants, grid, utilities, minerals, federal lands, contamination |
+| `https://mcp.l3r.io/mcp/world` | Other countries, global trade, markets |
 
 The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
