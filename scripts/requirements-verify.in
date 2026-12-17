@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The verifier's one dependency. Regenerate the pinned file with:
+#   pip-compile --generate-hashes --strip-extras -o scripts/requirements-verify.txt scripts/requirements-verify.in
+cryptography>=48
