@@ -111,7 +111,7 @@ Add the URL as a streamable HTTP server:
 
 </details>
 
-Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typescript/lookup.ts), [curl](examples/curl/examples.sh).
+Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typescript/lookup.ts), [curl](examples/curl/examples.sh)
 
 ## Tools
 
