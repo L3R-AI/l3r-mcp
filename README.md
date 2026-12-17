@@ -194,6 +194,22 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 </details>
 
 <details>
+<summary>Repository layout</summary>
+
+| Path | Holds |
+|---|---|
+| [`docs/`](docs) | Tools reference, coverage, keys, what is left out, answer verification, terms, privacy and licensing |
+| [`examples/`](examples) | Python, TypeScript and curl clients for the live server |
+| [`plugin/`](plugin) | Plugin manifest and server config for clients that install plugins |
+| [`scripts/`](scripts) | The file and answer verifier and its pinned requirements |
+| [`tests/`](tests) | Tests for the verifier, run in CI |
+| [`assets/`](assets) | Images used in this README |
+| [`LICENSE`](LICENSE) | MIT licence for the code |
+| [`LICENSES/`](LICENSES) | Full text of each licence named in [`docs/licensing.md`](docs/licensing.md) |
+
+</details>
+
+<details>
 <summary>Example questions</summary>
 
 - **Data centers**: "Can a 50 MW data center go on this parcel near Ashburn, Virginia?"
@@ -214,19 +230,6 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 - **Nature**: "What volcanoes are in Indonesia?"
 
 </details>
-
-## Repository layout
-
-| Path | Holds |
-|---|---|
-| [`docs/`](docs) | Tools reference, coverage pages, keys, what is left out, answer verification, terms, privacy and licensing |
-| [`examples/`](examples) | Python, TypeScript and curl clients for the live server |
-| [`plugin/`](plugin) | Plugin manifest and server config for clients that install plugins |
-| [`scripts/`](scripts) | The file and answer verifier and its pinned requirements |
-| [`tests/`](tests) | Tests for the verifier, run in CI |
-| [`assets/`](assets) | Images used in this README |
-| [`LICENSE`](LICENSE) | MIT licence for the code |
-| [`LICENSES/`](LICENSES) | Full text of each licence named in [`docs/licensing.md`](docs/licensing.md) |
 
 ## Coverage & limits
 
