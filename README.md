@@ -47,11 +47,11 @@ Or use one topic's endpoint, with only its 8–15 tools.
 
 | Endpoint | Covers |
 |---|---|
-| `https://mcp.l3r.io/mcp/property` | A US address, building or parcel |
-| `https://mcp.l3r.io/mcp/places` | A US city, county or neighborhood |
-| `https://mcp.l3r.io/mcp/markets` | The US economy, industries, trade, companies and data center projects |
-| `https://mcp.l3r.io/mcp/energy` | Power plants, the grid, utilities, minerals, federal lands and contamination |
-| `https://mcp.l3r.io/mcp/world` | Countries outside the US, global trade and markets |
+| `https://mcp.l3r.io/mcp/property` | US addresses, buildings and parcels |
+| `https://mcp.l3r.io/mcp/places` | US cities, counties and neighborhoods |
+| `https://mcp.l3r.io/mcp/markets` | US economy, industries, trade, companies and data centers |
+| `https://mcp.l3r.io/mcp/energy` | Power plants, grid, utilities, minerals, federal lands and contamination |
+| `https://mcp.l3r.io/mcp/world` | Other countries, global trade and markets |
 
 The full tool list for each endpoint is in the [server card](https://mcp.l3r.io/.well-known/mcp/server-card.json).
 
@@ -407,7 +407,7 @@ L3R is **post-quantum protected**: hybrid post-quantum encryption (X25519MLKEM76
 
 ## Contact
 
-[mcp@l3r.io](mailto:mcp@l3r.io) or [open an issue](../../issues).
+[mcp@l3r.io](mailto:mcp@l3r.io) or [open an issue](../../issues)
 
 ---
 
