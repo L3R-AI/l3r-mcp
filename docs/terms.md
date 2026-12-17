@@ -57,8 +57,8 @@ a person or a group, including under fair housing laws.
 
 You may not use the service to identify, locate, contact or harass a person. You may not use it to try to
 re-identify anyone from Census figures. You may not use it in any way that breaks the law or the terms of the
-public sources it draws on. US export and sanctions laws apply. Access from [sanctioned countries](docs/global-coverage.md#sanctioned-countries)
-and [countries of concern](docs/global-coverage.md#countries-of-concern) is blocked.
+public sources it draws on. US export and sanctions laws apply. Access from [sanctioned countries](global-coverage.md#sanctioned-countries)
+and [countries of concern](global-coverage.md#countries-of-concern) is blocked.
 
 ## 9. Availability
 

@@ -37,5 +37,5 @@ the MIT text for the code.
 4. Data and the service
 
    These licences cover this repository only. The L3R MCP server and the results it returns are governed by its
-   terms of use (TERMS.md, https://mcp.l3r.io/terms) and by the attribution each result carries. Nothing here
+   terms of use (docs/terms.md, https://mcp.l3r.io/terms) and by the attribution each result carries. Nothing here
    licenses the server's code, data or infrastructure.

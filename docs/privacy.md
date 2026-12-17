@@ -24,7 +24,7 @@ the server writes no per-request access log. Rate-limit counters are held in mem
 
 Two providers that carry the traffic keep their own logs under their own policies. Cloudflare, which sits in front
 of the service, sees each request, including your network address, and blocks access from the countries listed
-in [blocked access](docs/global-coverage.md#blocked-access). Railway, which hosts it, keeps the service's log
+in [blocked access](global-coverage.md#blocked-access). Railway, which hosts it, keeps the service's log
 lines described above. We ask that log lines be kept no longer than 90 days; how long each provider retains its own
 request logs is set by that provider's plan.
 
@@ -45,7 +45,7 @@ them, except a signing key it uses to sign its answers. It uses a read-only data
 limited to the files it serves. Connections use hybrid post-quantum encryption (X25519MLKEM768).
 
 Each answer carries a signature over its content and the time it was made, so it can be checked later with
-[scripts/l3r_verify.py](scripts/l3r_verify.py). The signature holds no information about you.
+[scripts/l3r_verify.py](../scripts/l3r_verify.py). The signature holds no information about you.
 
 ## Contact
 
