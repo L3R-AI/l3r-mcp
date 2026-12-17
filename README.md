@@ -69,7 +69,7 @@ codex mcp add l3r --url https://mcp.l3r.io/mcp
 
 ### Claude
 
-Add from the [connector directory](https://claude.ai/directory/l3r), or add a custom connector with the URL.
+Add a custom connector with the URL. A [connector directory](https://claude.ai/directory/l3r) listing is pending.
 
 #### Claude Code
 
