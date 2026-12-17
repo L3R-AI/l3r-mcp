@@ -219,7 +219,7 @@ Code examples: [Python](examples/python/lookup.py), [TypeScript](examples/typesc
 
 | Path | Holds |
 |---|---|
-| [`docs/`](docs) | Tools reference, city records, global coverage, keys, what is left out, answer verification |
+| [`docs/`](docs) | Tools reference, city records, global coverage, finance coverage, keys, what is left out, answer verification |
 | [`examples/`](examples) | Python, TypeScript and curl clients for the live server |
 | [`plugin/`](plugin) | Plugin manifest and server config for clients that install plugins |
 | [`scripts/`](scripts) | The file and answer verifier and its pinned requirements |
@@ -263,6 +263,7 @@ This is L3R's public slice. Facts appear only where publishers allow. A missing 
 | Drones | FAA and NPS rules as published; never flight permission |
 | Power waits | Only what dockets, ISO papers and SEC filings state; no row means no record read |
 | World | Figures for 234 countries and territories ([by country](docs/global-coverage.md)) |
+| Finance | US and European banks, license registers, stablecoins and payments ([by topic](docs/finance-coverage.md)) |
 | Economy | The newest official figure, with its date; no forecasts or advice |
 | Usage | One address per call; up to 600 calls an hour and 3,000 a day ([details](https://mcp.l3r.io/limits)) |
 
