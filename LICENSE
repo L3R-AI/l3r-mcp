@@ -1,6 +1,7 @@
 Copyright (c) 2026 L3R, Inc.
 
-This repository is under more than one licence. The full texts are in LICENSES/.
+This repository is under more than one licence. This file says which licence covers which part. The full
+licence texts are in LICENSES/, one file per SPDX identifier (the REUSE layout).
 
 1. Code: MIT (LICENSES/MIT.txt)
 

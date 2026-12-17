@@ -56,7 +56,7 @@ show as is, and the full answer as JSON in `structuredContent`. No tool calls a 
 | [`place_pulse`](#place_pulse) | Place pulse for a city or county | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 | [`livability_for_place`](#livability_for_place) | Livability: parks, health, environment, housing and spending for a US place | `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` |
 
-Each tool's description and input table match the live server's `tools/list` as of December 8, 2026. Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on November 8, 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on November 11, 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on November 12, 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on November 17, 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on November 25, 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on November 30, 2026. The sections for `disruptions`, `company_footprint`, `industry`, `infrastructure_operators`, `market_signals`, `debt_clock`, `supply_chain`, `place_pulse` and `livability_for_place`, added on December 4, 2026, give each tool's description and input. The `world_for_country` example and the Texas master-planned community example for `developments_for_place` were captured on December 8, 2026; where an example ends in `...`, the rest of the card is left out. Each
+Each tool's description and input table match the live server's `tools/list` as of December 16, 2026. Every example below is real output from the live server at `https://mcp.l3r.io/mcp`, captured on November 8, 2026. The examples for `districts_for_property`, `energy_service_for_property` and `site_screen_for_property` were captured on November 11, 2026, as were those for `data_center_projects`, `energy_plant_history`, `electricity_state_profile`, `grid_demand_mix`, `grid_interchange` and `coal_shipments`. The examples for `coverage_for_county` and `list_reference_data` were captured on November 12, 2026. The cards for `lookup_property`, `zoning_for_property`, `property_profile` and `zoning_table_for_city` were captured on November 17, 2026. The examples for `mineral_production`, `ordinances_for_place`, `municipal_code_for_place`, `developments_for_place`, `land_use_changes_for_place` and both `energy_benchmarking` tools were captured on November 25, 2026. The `elections_for_place` example and the shipyard example for `site_screen_for_property` were captured on November 30, 2026. The sections for `disruptions`, `company_footprint`, `industry`, `infrastructure_operators`, `market_signals`, `debt_clock`, `supply_chain`, `place_pulse` and `livability_for_place`, added on December 4, 2026, give each tool's description and input. The `world_for_country` example and the Texas master-planned community example for `developments_for_place` were captured on December 8, 2026; where an example ends in `...`, the rest of the card is left out. Each
 passed the server's own answer gates: a key allowlist at every depth, a guard against owner, holder and contact fields,
 and a size cap. Nothing was edited by hand.
 
@@ -117,24 +117,20 @@ and a size cap. Nothing was edited by hand.
 
 ## `lookup_property`
 
-Use this when someone asks about a US street address, home, building, parcel or property. For a photo, call show_property_photo. Find a US property by address or parcel identifier: L3R's key (PROP- plus 16 to 19 hex characters), a summary line, property type, building facts (footprint_sqft is the roof footprint, not living area; units is one figure, others in other_counts: answer with units; parcel area is the mapped outline, not deed acreage), each sourced and shown only where held and licensed; building name and designations; parcels, buildings, location and Census geography.
-
-Accepts an address, a tall building's name with its city, a county APN (with state and county), an SF block/lot, an NYC BBL or BIN, a PROP-/PARCEL-/BLDG- key, a subdivision with its state, or lat and lon (the parcel holding the point, else the nearest lot within 100 m as NEAREST, never an exact match). One per call. Status MATCHED, AMBIGUOUS (add county or unit), NEAREST, LOCATION_ONLY, OUTSIDE_COVERAGE, UNMATCHED or NO_PLACE. A missing fact is left out, never estimated. No owners, values, sale prices, outlines or bulk. Does not return assessed values, tax bills, tax payments or value estimates.
-
-With detail 'full', a lot's card gives its taxing units' published rates where held (Texas with an illustrative $500,000 homestead example), never this home's value, bill or payments. A home's card gives the Census figures as one line; census 'full' shows the table. A matched card may carry 'Street View (month)' and 'Satellite' links. Give the Street View and Satellite as links; never embed them as images. Only photos of this exact address; a map you draw uses the card's point. A Texas lot may also carry an inline aerial (Texas GIO StratMap) with a blue dot on the building. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about a US address, home, building or parcel: its key, type, size and parcels; for zoning, history and activity in one card, use property_profile. For a photo, call show_property_photo. Returns L3R's PROP- key, property type, sourced building facts (footprint_sqft is the roof, not living area), parcels and Census geography. Takes an address, a tall building's name with its city, a parcel id (APN with state and county, NYC BBL, SF block/lot), an L3R key, or lat and lon. Does not return assessed values, tax bills, tax payments or value estimates. Give a card's Street View and Satellite as links, never embedded images, and only for this exact address; a map you draw uses the card's point.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `census` | string | no | `summary` (one line) or `full` (the table). |
+| `census` | string | no | 'summary' (one line) or 'full' (the table) |
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `detail` | string, one of `short`, `full` | no | `full` adds investor facts (Opportunity Zone, LIHTC, rents, tax rates, transit) and schools. |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `query` | string | no | One address or parcel identifier (or lat and lon instead). |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `detail` | string, one of `short`, `full` | no | 'full' adds investor facts and schools. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `query` | string | no | One address or parcel id; in Great Britain a UPRN or postcode. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Accepted forms of `query`, exactly one per call:
@@ -302,17 +298,15 @@ Zoning, rights or permits for this property? Ask Athena, L3R's assistant → htt
 
 ## `census_for_area`
 
-Use this when someone asks about the people and housing of a US neighborhood, city or county: population, income, home values, rents or how many own or rent. Census basics for the area of a US address, a county by name ('Loving County, TX'), a PROP- key or a GEOID (county, place or tract): population, housing units, owner and renter units, median household income, home value and gross rent, each with its 90% margin of error (2020-2024 ACS 5-year), by tract, place and county; top codes carry a display string such as '250,000+'. Plus the county's and metro's top industries (County Business Patterns). Give exactly one of address, property_key or geoid.
-
-Status READ, NOT_HELD or NO_PLACE; a missing figure is null, never estimated. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about the people and housing of a US neighborhood, city or county: population, income, home values, rents or how many own or rent. ACS 5-year population, housing units, owners and renters, median income, home value and rent with margins of error by tract, place and county, plus top industries. Give one of address, property_key or geoid.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `address` | string | no | A US street address with city and state, or a county by name with its state, e.g. `Loving County, TX`. |
+| `address` | string | no | A US street address with city and state, or a county by name with its state, e.g. 'Loving County, TX'. |
 | `geoid` | string | no | A Census GEOID: 5-digit county, 7-digit place, 11-digit tract. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
+| `property_key` | string | no | A PROP- key. |
 
 Give exactly one of `address`, `property_key` or `geoid`.
 
@@ -513,22 +507,20 @@ Zoning, rights or permits for this property? Ask Athena, L3R's assistant → htt
 
 ## `zoning_for_property`
 
-Use this when someone asks about the zoning of a US address, what can be built there, height or density limits, or setbacks. Base zoning for one US property: its district from the official zoning map where its terms allow display, credited with an as-of date; where rules are quoted (New York City, Los Angeles, San Francisco, Chicago and 185 more places, 57 of them residential districts only), FAR, height, setbacks, lot size and density with code section, quote and link; in St. Louis, a link to the code instead. A county with no zoning says so with its legal basis.
-
-Give property_key or query, or district and city ('RS-3', 'Tulsa, OK') for that district's rules alone; full code text: municipal_code_for_place. Status SHOWN, NO_ZONING, NOT_SHOWN, NOT_HELD, DISTRICT_RULES, AMBIGUOUS or UNMATCHED. Overlays held at the lot are named only (one not named may still apply); zoning cases show their latest vote. Variances and recorded restrictions are not applied; ADU and duplex permission are not answered. Not a zoning determination. Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about the zoning of a US address, what can be built there, height or density limits or setbacks; with its permits and history too, use property_profile. The lot's base district from the official zoning map and, where quoted, its FAR, height, setback and density rules with code section; or district with city for one district's rules. Code text: municipal_code_for_place. Not a zoning determination.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `city` | string | no | City (with district: the city whose code to read, e.g. `Tulsa, OK`; with query: the address's city). |
-| `county` | string | no | County (for a parcel number). |
-| `district` | string | no | A zoning district code, with city, when no property is given (e.g. RS-3). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `city` | string | no | City (with district: the city whose code to read, e.g. 'Tulsa, OK'; with query: the address's city) |
+| `county` | string | no | For a parcel id. |
+| `district` | string | no | A zoning district code, with city, when no property is given (e.g. RS-3) |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`, or `district` with `city`. Not both a property and a district.
@@ -665,21 +657,19 @@ Overlays, permits or what you could build here? Ask Athena, L3R's assistant → 
 
 ## `hazards_for_property`
 
-Use this when someone asks about natural hazard risk at a US address (flood, wildfire, earthquake, hurricane, heat) or nearby Superfund and brownfield sites. Hazard screening for one US property: FEMA National Risk Index ratings for its tract with FEMA's required statement; Superfund, brownfield, spill and EPA enforcement records within 1 mile and ATSDR assessments; the FEMA flood zone and FIRM panel where FEMA's flood map is loaded (coverage_for_county says where; else not loaded or not mapped is said: never 'outside a flood zone'). Status READ, PARTIAL, NOT_HELD, AMBIGUOUS or UNMATCHED.
-
-A tract rating is not a parcel assessment, and not being in a mapped flood zone never means no flood risk. Area environment and health context: livability_for_place. Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about natural hazard risk at a US address (flood, wildfire, quake, storm, heat) or nearby Superfund sites; for whether a lot is buildable, use site_screen_for_property. FEMA National Risk Index ratings for the tract, the FEMA flood zone where its map is loaded, and Superfund, brownfield, spill and EPA enforcement records within 1 mile. A tract rating is not a parcel assessment. Area environment and health context: livability_for_place.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`.
@@ -860,26 +850,21 @@ Zoning, rights or permits for this property? Ask Athena, L3R's assistant → htt
 
 ## `nearby_for_property`
 
-Use this when someone asks what is near a US address: utilities, highways, rail, airports, transmission lines, schools, hospitals, parks or other infrastructure. What is around a US property, kept short: the nearest item per category with its straight-line distance and source (limit 1 to 3). Give property_key or query. Default topics: utilities, transport, energy (plants, pipelines, transmission, queues), renewables, data_centers, community (school, hospital, correctional facility), broadband, ev and military.
-
-Only when asked: towers, mines (BLM claims counted, never a claim name or claimant), space, dams, industry, federal, wind_solar, subsurface, energy_sites ('nuclear plants near X', hydro, terminals, refineries), fuel, rail, maritime, bridges, freight, aviation (airspace and drone rules at the point: never flight permission), roads and culture (IMLS museums, last updated 2018, and libraries). E.g. 'power plants near X' -> topics=['energy']; 'any dams near X' -> topics=['dams']; 'can I fly a drone at X' -> topics=['aviation']. Straight-line distances only, never a survey or locate. A category with nothing shown is listed in not_held; it never means the thing does not exist.
-
-Official public records only; no owners, values or sales. Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what is near a US address and how far: highways, rail, plants, power lines, schools, dams or parks; for who operates its utilities, use infrastructure_operators. The nearest item per category with its straight-line distance and source; topics picks categories, e.g. 'nuclear plants near X' -> ['energy_sites'], 'can I fly a drone at X' -> ['aviation'].
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `level` | string | no | Correctional lists: federal, immigration detention, state or local. |
-| `limit` | integer, 1 to 3 | no | Items per category, 1 to 3 (default 1). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
-| `topics` | array of strings, at most 26 | no | Only these categories (default: utilities, transport, energy, renewables, data_centers, community, broadband, ev, military; the other topics only when asked). |
+| `county` | string | no | For a parcel id. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `limit` | integer, 1 to 3 | no | Items per category, 1 to 3 (default 1) |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
+| `topics` | list of strings, from `utilities`, `transport`, `energy`, `renewables`, `data_centers`, `community`, `broadband`, `ev`, `military`, `towers`, `mines`, `space`, `dams`, `industry`, `federal`, `wind_solar`, `subsurface`, `energy_sites`, `fuel`, `rail`, `maritime`, `bridges`, `freight`, `aviation`, `roads`, `culture` | no | Only these categories (default: the description's default topics; the others only when asked) |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`.
@@ -1139,21 +1124,19 @@ Power, water, access or rights here? Ask Athena, L3R's assistant → https://3dr
 
 ## `districts_for_property`
 
-Use this when someone asks which congressional, state legislative or school district a US address is in. The districts a US property or point sits in, from Census TIGER/Line: its U.S. House district (119th Congress, and the 120th's from January 3, 2027 where the map changed), state legislative and school districts, county, place and tract, with who holds each seat (name, party, term start, website; public-domain congress-legislators and Open States data, weekly). No precincts or polling places. A point near a line is flagged; a split tract lists every district. Census boundaries are for statistics, not a legal determination: the state or local election office decides.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks which congressional, state legislative or school district a US address is in. The U.S. House, state legislative and school districts, county, place and tract from Census TIGER/Line, with who holds each seat. No precincts or polling places; the election office decides.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`. Not a property and a point together.
@@ -1315,21 +1298,19 @@ From Athena by L3R. Sources: Census TIGER/Line.
 
 ## `energy_service_for_property`
 
-Use this when someone asks who supplies electricity or gas to a US address, its grid, energy prices or power infrastructure. What energy a US house or building connects to, layer by layer, each with its source and certainty: the grid (balancing authority, ISO/RTO), the wires utility (a state map, else the federal map worded 'likely'), the retail supplier, the gas utility where mapped; the county's interconnection queue where the ISO's terms allow and planned retirements; renewables potential and nearby turbines; the utility's FERC figures and rates; solar output at the address; and the large-load power wait as official records state it, never an L3R estimate. Give property_key or query.
-
-The general setup for the location, never a record for one house: the owner's bill shows the actual supplier. Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what energy a US address connects to: grid, wires utility, supplier, rates, queues and solar; for water, transit or port operators, use infrastructure_operators. The grid and ISO, wires utility, retail supplier, gas utility, the county's interconnection queue, utility rates, solar output and the official large-load power wait, each with source and certainty. The setup for the location, not one home's account.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`.
@@ -1483,11 +1464,7 @@ From Athena by L3R (PROP-2B077424A725D5AEC0C). Sources: U.S. EIA Form EIA-861 se
 
 ## `site_screen_for_property`
 
-Use this when someone asks whether a US lot can be built on: flood zones, wetlands, protected land, contamination, slope or sewer. A development site screen for one US property from federal open data: FEMA flood zones where FEMA's flood map is loaded (coverage_for_county says where; never 'outside a flood zone' where unloaded or unmapped), wetlands, protected areas, EPA contamination within 1 mi, slope, sewer and military sites.
-
-Where held: oil, gas and injection wells (the operator where it is a company), BLM mining claims, BLM's other federal mineral cases and rights-of-way, state trust surface and mineral estate; Texas ERCOT power-for-land facts, never a score; never a person's, claimant's, lessee's or holder's name. mode adds a shipyard, logistics or drone screen. Status READ, PARTIAL, NOT_HELD, NO_POINT, AMBIGUOUS or UNMATCHED. A layer not shown never means the hazard is absent. Screening only: not a flood determination, wetland delineation, environmental site assessment or survey. Also a 'Freight access' line (BTS NTAD, USACE): nearest intermodal terminal, truck parking, freight road, rail station and lock.
-
-Also NRC spill reports, EPA ECHO enforcement within 1 mi and ATSDR assessments for its city; contamination_for_county gives a county's totals. Area environment and health context: livability_for_place. Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks whether a US lot can be built on (flood zones, wetlands, protected land, contamination, slope, sewer, wells); for hazard risk ratings, use hazards_for_property. Screens one lot from federal open data: flood zone, wetlands, protected land, contamination, slope, sewer, wells, mining claims and freight access; mode adds shipyard, logistics or drone tests. Screening only, not a flood determination or site assessment.
 
 ### Modes
 
@@ -1507,16 +1484,16 @@ For counts of lots passing the logistics tests across a county, use `list_refere
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `detail` | string, one of `short`, `full` | no | `full` lists the contamination records (default `short`: counts). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `min_acres` | integer, 1 to 5000 | no | Mode `shipyard` or `logistics`: lot size test, acres (default 20). |
-| `min_channel_depth_ft` | integer, 5 to 80 | no | Mode `shipyard`: channel depth test, ft (default 35). |
-| `mode` | string | no | `shipyard` (channel depth, waterfront, rail, nearby yards), `logistics` (interchange, airport, rail, distribution sites) or `drone` (airspace, UAS ceiling, heliports, drone rules), facts only. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `detail` | string, one of `short`, `full` | no | 'full' lists the contamination records (default 'short': counts) |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `min_acres` | integer, 1 to 5000 | no | Mode 'shipyard' or 'logistics': lot size test, acres (default 20) |
+| `min_channel_depth_ft` | integer, 5 to 80 | no | Mode 'shipyard': channel depth test, ft (default 35) |
+| `mode` | string | no | 'shipyard', 'logistics' or 'drone' site tests. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`.
@@ -1788,25 +1765,23 @@ _Screening only, not a flood, wetland or environmental determination or survey; 
 
 ## `data_center_projects`
 
-Use this when someone asks about data centers being built or proposed in a US place, or the permits, zoning cases and power requests behind them. US data center projects backed by official records only (permits, zoning cases, large-load filings, incentive approvals, air permits, interconnection lists); news, press releases and company blogs never count. Each project: an id (FACILITY-...), location, every evidence item, a status from the latest official record, MW and square feet only where a record states them, and the developer company as the record names it (never a person).
-
-Give project_id; property_key or query for projects within 15 mi; or a county (with state, or fips) or a town as query for that county's, newest first. Status READ, NOT_HELD, AMBIGUOUS or UNMATCHED. No owners, values or person names. Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about data centers being built or proposed in a US place, or the permits, zoning cases and power requests behind them. Projects backed by official records only (permits, zoning cases, large-load filings, incentives, air permits), each with its FACILITY- id, status, evidence and MW where stated. Give project_id, a property (projects within 15 mi), or a county or town.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | A county name with state and no query (e.g. Loudoun, VA): that county's projects, newest first; with query, the address's county. |
+| `county` | string | no | A county, with state. |
 | `fips` | string | no | Or the 5-digit county FIPS: that county's projects. |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `limit` | integer, 1 to 50 | no | County or town lists: 1 to 50 (default 20). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `page` | integer | no | County or town lists: the page, 1 first (the card says when there is more). |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `limit` | integer, 1 to 50 | no | County or town lists: 1 to 50 (default 20) |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `page` | integer, 1 or more | no | County or town lists: the page, 1 first. |
 | `project_id` | string | no | A FACILITY- project id. |
-| `property_key` | string | no | Or an L3R PROP- key: the projects near it. |
-| `query` | string | no | Or one street address or parcel identifier: the projects near it; or a town, city or county with its state (`Ashburn, VA`): that county's projects. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `property_key` | string | no | Or a PROP- key: the projects near it. |
+| `query` | string | no | Or an address, or a town or county with its state. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `project_id`, or `property_key`, `query` or `lat` with `lon` for the projects within 15 miles (up to 3). Or give `county` with `state`, `fips`, or a town with its state as `query` for a county's projects, newest first.
@@ -1958,19 +1933,19 @@ From Athena by L3R (PROP-0141F3838A29AA9C3D4). Sources: Official public records,
 
 ## `energy_plant_history`
 
-Use this when someone asks how much electricity a US power plant generates, what fuel it burns, or how that changed over time. Monthly and annual net generation (MWh) and fuel consumed for one US power plant from EIA-923 (24 months, 6 years), with fuel mix, MW, balancing authority and operating company. Give plant_id ('EIA 3470' or 3470), or a property for the nearest operating plants (limit 1 to 3). Status READ, NOT_HELD, AMBIGUOUS or UNMATCHED. A month not shown is left out, never estimated. Public-domain EIA data. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks how much electricity a US power plant generates, what fuel it burns, or how that changed over time. Monthly and annual generation and fuel use for one power plant from EIA-923, with fuel mix, MW and operator. Give plant_id ('EIA 3470') or a property for the nearest plants.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County name (with query, for a parcel number). |
-| `limit` | integer, 1 to 3 | no | With a property: the nearest 1 to 3 operating plants (default 1). |
-| `plant_id` | integer | no | One EIA plant id, e.g. `EIA 3470` or 3470. |
+| `county` | string | no | For a parcel id. |
+| `limit` | integer, 1 to 3 | no | With a property: the nearest 1 to 3 operating plants (default 1) |
+| `plant_id` | integer or string | no | One EIA plant id, e.g. 'EIA 3470' or 3470. |
 | `property_key` | string | no | Or a PROP- key. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (with query, for a parcel number). |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `plant_id`, or `property_key` or `query` for the nearest operating plants.
@@ -2235,7 +2210,7 @@ From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-8
 
 ## `electricity_state_profile`
 
-Use this when someone asks about electricity prices, power bills, energy use or power-sector emissions in a US state. Electricity in one US state (or US): retail price by sector, sales and customers for EIA's newest month with 24-month and 6-year history, CO2 from generation by fuel, State Energy Data System totals and rank, coal delivered, and EIA's Short-Term Energy Outlook. Give state or a property. mode 'fuel': where the state's crude and motor fuels come from, with weekly fuel prices. mode 'international': the U.S. beside ten countries (with country, that country). Status READ or NOT_HELD. Public-domain EIA data. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about electricity prices, power bills, energy use or power-sector emissions in a US state. Retail prices by sector, sales, customers, CO2 by fuel and EIA's outlook for one state or the US. mode 'fuel': the state's fuel supply and prices; mode 'international': countries beside the US.
 
 ### Input
 
@@ -2243,10 +2218,10 @@ Use this when someone asks about electricity prices, power bills, energy use or 
 |---|---|---|---|
 | `city` | string | no |  |
 | `country` | string | no | Mode international: one country, e.g. China, Germany, US. |
-| `county` | string | no | County name (with query, for a parcel number). |
-| `mode` | string, one of `electricity`, `fuel`, `international` | no | Electricity (default), fuel (the state's fuel supply chain) or international (electricity by country). |
+| `county` | string | no | For a parcel id. |
+| `mode` | string, one of `electricity`, `fuel`, `international` | no | Electricity (default), fuel (the state's fuel supply chain) or international (electricity by country) |
 | `property_key` | string | no | Or a PROP- key. |
-| `query` | string | no | Or one address or parcel identifier. |
+| `query` | string | no | Or an address or parcel id. |
 | `state` | string | no | One state: two letters (TX), its name, or US. |
 | `zip` | string | no |  |
 
@@ -2590,7 +2565,7 @@ From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-8
 
 ## `grid_demand_mix`
 
-Use this when someone asks how much electricity a US grid region is using right now, its peak demand, or how much comes from gas, wind, solar, nuclear or coal. Hourly demand, day-ahead forecast, net generation and interchange for one balancing authority or region (EIA-930: the last 48 hours, local time), 7 daily summaries and generation by fuel over the newest 24 hours. Give ba (ERCO, PJM, MISO, CISO, TVA; regions TEX, CAL, US48) or a property (its BA from the nearest EIA-860 plant, an approximation said on the card). As of the index's daily refresh, not live. Status READ or NOT_HELD. Public-domain EIA data. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks how much electricity a US grid region is using right now, its peak demand, or how much comes from gas, wind, solar, nuclear or coal. Hourly demand, forecast, generation by fuel and interchange for one balancing authority or region from EIA-930, the last 48 hours. ba e.g. ERCO, PJM, CISO, or regions TEX, CAL, US48.
 
 ### Input
 
@@ -2598,10 +2573,10 @@ Use this when someone asks how much electricity a US grid region is using right 
 |---|---|---|---|
 | `ba` | string | no | One balancing authority or region code as EIA-930 prints it. |
 | `city` | string | no |  |
-| `county` | string | no | County name (with query, for a parcel number). |
+| `county` | string | no | For a parcel id. |
 | `property_key` | string | no | Or a PROP- key. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (with query, for a parcel number). |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `ba`, or `property_key` or `query`. With a property, the balancing authority is taken from the nearest EIA-860 plant that names one. This is an approximation, and the card says so.
@@ -2650,7 +2625,7 @@ From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-9
 
 ## `grid_interchange`
 
-Use this when someone asks how much electricity a US grid region is importing from or exporting to its neighbors. Hourly net interchange between one balancing authority and each neighbor (EIA-930): the newest hour, 24 hours per neighbor and 48 hours of the total (or one neighbor). Positive is net flow out to the neighbor. Give ba (e.g. PJM) or a property, and optionally neighbor. As of the index's daily refresh, not live. Status READ or NOT_HELD. Public-domain EIA data. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks how much electricity a US grid region is importing from or exporting to its neighbors. Hourly net interchange between one balancing authority and each neighbor from EIA-930; positive is flow out. Give ba (e.g. PJM) or a property, optionally neighbor.
 
 ### Input
 
@@ -2658,11 +2633,11 @@ Use this when someone asks how much electricity a US grid region is importing fr
 |---|---|---|---|
 | `ba` | string | no | One balancing authority code, e.g. PJM. |
 | `city` | string | no |  |
-| `county` | string | no | County name (with query, for a parcel number). |
+| `county` | string | no | For a parcel id. |
 | `neighbor` | string | no | Only this neighboring balancing authority, e.g. MISO. |
 | `property_key` | string | no | Or a PROP- key. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (with query, for a parcel number). |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `ba`, or `property_key` or `query`, and optionally `neighbor`.
@@ -2952,16 +2927,14 @@ From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-9
 
 ## `coal_shipments`
 
-Use this when someone asks where a US power plant gets its coal, where a mine ships it, or what coal costs to deliver. Coal received at one US power plant by mine, or shipped from one mine to plants (EIA coal receipts, 3 years; the newest year's 10 largest flows): tons, rank, mode, contract or spot, supplier company, heat, sulfur and delivered price where EIA does not withhold it. Give plant_id ('EIA 3470') or mine_id ('MSHA 4800732'). Mines show by MSHA id, state, county and basin. By plant it adds the rail lines at the plant (a record of track, not who hauls the coal) and EIA's average transport cost per flow (not the plant's contract). Contract rates and routing are not public.
-
-Status READ or NOT_HELD. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks where a US power plant gets its coal, where a mine ships it, or what coal costs to deliver. Coal received at one plant by mine, or shipped from one mine to plants (EIA): tons, mode, supplier and delivered price.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `mine_id` | string | no | Or one MSHA mine id, e.g. `MSHA 4800732`. |
-| `plant_id` | integer | no | One EIA plant id, e.g. `EIA 3470` or 3470. |
+| `mine_id` | string | no | Or one MSHA mine id, e.g. 'MSHA 4800732'. |
+| `plant_id` | integer or string | no | One EIA plant id, e.g. 'EIA 3470' or 3470. |
 
 Give exactly one of `plant_id` or `mine_id`.
 
@@ -3152,20 +3125,16 @@ From Athena by L3R. Sources: U.S. Energy Information Administration (EIA): EIA-9
 
 ## `lookup_facility`
 
-Use this when someone asks about a specific US power plant, data center, warehouse or distribution center, airport, port, water system, hospital, mine, dam or other facility.
-
-One facility card for a US site in L3R's open data: a power plant, data center (the same record as data_center_projects project_id), airport, port, water system, school, hospital, mine, dam, EPA TRI or GHGRP facility, nuclear or hydro plant, petroleum refinery, terminal, LNG terminal ('Sabine Pass LNG'), spaceport, museum or library (IMLS), warehouse ('Walmart DC 6020'; an OSHA filing record: history, not a statement that it operates today), offshore wind lease, strategic campus, park or landmark, mining project, or a heritage site abroad.
-
-Give facility_id as a card prints it ('EIA 3470', 'NRC 05000313', 'FERC P-1494', 'TCN T-74-TX-2752', 'TRI 98248RCCHR4519G'), or name with state; mines are never named, so ask by type with city and state. One per call; up to 3 candidates; no search or list. A card names the industrial site its records belong to, its industry, companies and property key. No owners, values or person names. Status MATCHED, AMBIGUOUS or UNMATCHED. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about a specific US power plant, data center, warehouse or distribution center, airport, port, water system, hospital, mine, dam or other facility. One facility card, e.g. a plant, data center, airport, port, refinery, LNG terminal ('Sabine Pass LNG'), mine, dam, museum, a warehouse or distribution center by operator and place or number ('Walmart DC 6020'), landmark, a heritage site abroad or an aircraft by N-number. Give facility_id or name with state; no search or lists.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `city` | string | no | City or county (with name, optional). |
-| `facility_id` | string | no | One facility id as a card prints it, e.g. `EIA 3470`, `HOU`, `FACILITY-...`, `OCS-A 0501`, an NCES id or an EIN. |
+| `city` | string | no | City or county (with name, optional) |
+| `facility_id` | string | no | An id as a card prints it, e.g. 'EIA 3470', 'HOU', 'N628TS'. |
 | `name` | string | no | Or the facility's name as the publisher prints it. |
-| `state` | string | no | Two-letter state (with name). |
+| `state` | string | no | Two-letter state (with name) |
 
 Give `facility_id`, or `name` with `state`.
 
@@ -3284,11 +3253,7 @@ Rights, permits or ownership questions? Ask Athena, L3R's assistant → https://
 ```
 ## `coverage_for_county`
 
-Use this when someone asks what L3R covers: which counties, states or cities, how many properties, or what to ask about a place.
-
-Read-only: what L3R shows and how much, for one US county (county with state, or fips), a state (state alone) or the US (nothing): e.g. 'how many cities have zoning?', 'what do you cover in Texas?', 'how many properties do you have?'. `about` picks one view of this coverage data: about 'coverage' (default): counts and layers held; about 'capabilities': the kinds of data L3R carries (with query, those a plain question matches); about 'density' with a place: how density moves in a place whose own code or program L3R holds (alone, the places); about 'guide' with city: 'what can I ask about Dallas', 'what do you know about Dallas' or 'what info do you have on Dallas'; about 'changes': what L3R added since a date or release.
-
-Status READ, NOT_FOUND or NOT_READ. Counts and layer names only: no parcel, property or owner. Not shown here doesn't mean it doesn't exist; L3R may not display it publicly yet. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what L3R covers: which counties, states or cities, how many properties, or what to ask about a place. What L3R holds for a county, state or the US: about 'coverage' (default) counts, e.g. 'how many cities have zoning'; about 'capabilities' the kinds of data; about 'density' how density and transfers work in a place; about 'guide' with city, e.g. 'what can I ask about Dallas', 'what do you know about Dallas' or 'what info do you have on Dallas'; about 'changes' what was added since.
 
 ### What L3R carries
 
@@ -3336,14 +3301,14 @@ Other questions to try: `UK grid queue`, `stablecoin reserves`, `transformer lea
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `about` | string, one of `coverage`, `capabilities`, `density`, `guide`, `changes` | no | The read-only view: coverage (default, counts held), capabilities (data kinds), density (with a place), guide (with city), changes (added since). |
-| `city` | string | no | With about `guide` or `density`: a city with its state. |
+| `about` | string, one of `coverage`, `capabilities`, `density`, `guide`, `changes` | no | Coverage (default), capabilities, density, guide or changes. |
+| `city` | string | no | With about 'guide' or 'density': a city with its state. |
 | `county` | string | no | County name, with state. |
 | `fips` | string | no | Or the 5-digit county FIPS. |
-| `property_key` | string | no | With about `density`: a PROP- key, for its place. |
-| `query` | string | no | With about `capabilities`: a plain question. |
-| `since` | string | no | With about `changes`: a release (v1.37), definitions version, date, time or a page's next_since (default the last 2 days). |
-| `state` | string | no | Two-letter state: with county, or alone for the state (nothing for the US). |
+| `property_key` | string | no | With about 'density': a PROP- key, for its place. |
+| `query` | string | no | With about 'capabilities': a plain question. |
+| `since` | string | no | With about 'changes': a release, date or next_since. |
+| `state` | string | no | Two-letter state: with county, or alone for the state (nothing for the US) |
 
 Give `county` with `state`, or `fips`. With `about`, `state` alone is a state summary, and no input is the US.
 
@@ -3480,13 +3445,11 @@ From Athena by L3R.
 
 ## `list_reference_data`
 
-Use this when someone asks for a list or count from public data: ports, power plants, grid queues and power waits, warehouses, minerals, tax increment zones, nonprofits or economic indicators. Returns one read-only ranked list or count from US and world public reference data per call; `list` picks it from the enum, each list described there with its required arguments. Covers ports, shipping, rail, air and freight; power plants, grid queues and prices, equipment lead times; minerals; warehouses, data centers; tax increment zones, city programs, nonprofits; economic, energy and farm series; elections; stablecoins and digital asset rules. Never a property, parcel or owner.
-
-Status READ or NOT_HELD; the true count comes with the capped list. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks for a list or count from public data: ports, power plants, grid queues and power waits, warehouses, minerals, tax increment zones, nonprofits or economic indicators. One ranked list or count from US and world public reference data per call, chosen by `list`. Never a property, parcel or owner.
 
 ### Lists
 
-Every list the server answers, 170 in all, from the `list` argument's own catalogue. Arguments not marked required are optional filters; each is described under Input.
+Every list the server answers, 176 in all, from the `list` argument's own catalogue. Arguments not marked required are optional filters; each is described under Input.
 
 | List | What it lists | Required arguments |
 |---|---|---|
@@ -3610,12 +3573,6 @@ Every list the server answers, 170 in all, from the `list` argument's own catalo
 | `crypto_enforcement` | Enforcement actions on crypto firms | none |
 | `crypto_licences` | Crypto licenses by jurisdiction and firm | none |
 | `crypto_policy_timeline` | Dated US crypto policy acts | none |
-| `genius_issuer_paths` | Each stablecoin issuer's GENIUS Act path | none |
-| `genius_requirements` | GENIUS Act requirements per issuer path | none |
-| `licence_types` | What each financial licence lets a firm do | none |
-| `sector_acquisitions` | Stablecoin sector deals and stakes | none |
-| `bank_system_reports` | OCC derivatives, mortgages, SNC | none |
-| `prison_stats` | US prison statistics by state | none |
 | `official_disclosures` | Officials' OGE financial disclosures | none |
 | `trump_family_stakes` | Trump family DJT and ABTC stakes over time | none |
 | `market_infrastructure_tokenization` | DTCC tokenization records (SEC, FR) | none |
@@ -3625,6 +3582,7 @@ Every list the server answers, 170 in all, from the `list` argument's own catalo
 | `payment_rails` | Payment rails, corridors, Swift, ISO standards | none |
 | `migration` | UK censuses, US green cards, migrants | none |
 | `crypto_protocols` | Crypto standards, CVEs, outages, exploits | none |
+| `licence_types` | What each financial licence lets a firm do | none |
 | `heritage_sites` | Heritage register sites by country | country |
 | `subdivisions` | A county's subdivisions by parcels | county with state |
 | `digital_bonds` | Blockchain bonds: issuer, amount, platform | none |
@@ -3664,77 +3622,84 @@ Every list the server answers, 170 in all, from the `list` argument's own catalo
 | `connections` | An entity's or a place's sourced links | entity, or state |
 | `rollup_radar` | Healthcare roll-ups by owner, niche, state | none |
 | `space_missions` | NASA missions by centre: status, cost | none |
+| `sector_acquisitions` | Stablecoin sector deals and stakes | none |
 | `correctional_facilities` | Prisons, jails and ICE detention by state | none |
 | `correctional_closures` | Closed prisons: status, sale, reuse | none |
+| `prison_stats` | US prison statistics by state | none |
+| `genius_issuer_paths` | Each stablecoin issuer's GENIUS Act path | none |
+| `genius_requirements` | GENIUS Act requirements per issuer path | none |
+| `bank_system_reports` | Bank health and OCC reports: derivatives, mortgages, SNC | none |
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `list` | string, one of the names listed above | yes | One list name. See [Lists](#lists) for each list and its required arguments. |
-| `agency` | string | no | Digital_asset_rules, financial_enforcement, crypto_enforcement: one agency. |
-| `airport` | string | no | Air_routes, air_cargo, air_cargo_lanes: an airport code, e.g. ATL. |
-| `as_of` | string | no | Aml_lists: the list on one date, e.g. 2019-06-30. |
-| `balancing_authority` | string | no | Planned_grid, reactor_status: a balancing authority, e.g. ERCOT, PJM. |
-| `campus_type` | string | no | Strategic_campuses: e.g. semiconductor, ai_campus, national_lab. |
+| `agency` | string | no | digital_asset_rules, financial_enforcement, crypto_enforcement: one agency. |
+| `airport` | string | no | air_routes, air_cargo, air_cargo_lanes: an airport code, e.g. ATL. |
+| `as_of` | string | no | aml_lists: the list on one date, e.g. 2019-06-30. |
+| `balancing_authority` | string | no | planned_grid, reactor_status, connections power: a balancing authority, e.g. ERCOT, PJM. |
+| `campus_type` | string | no | strategic_campuses: e.g. semiconductor, ai_campus, national_lab. |
 | `carrier` | string | no | Airline, air_cargo_lanes: a carrier code, e.g. DL, or name. |
-| `category` | string | no | Heritage_sites, institutions, crypto_policy_timeline, dams: one category. |
-| `chain` | string | no | Stablecoin_freezes, crypto_enforcement: one chain, e.g. ethereum. |
-| `city` | string | no | Private_schools, rail_service, nonprofits, drone lists, place_pulse: one city. |
-| `commodity` | string | no | Commodity_ports (HS code), minerals, material_flow, industry: one commodity. |
-| `company` | string | no | Company_signals, equipment_wait, motor_carriers, crypto_enforcement, rollup_radar, order_routing: one company. |
-| `counties` | array of strings, at most 25 | no | Power_plants, planned_grid: several counties, with state. |
-| `country` | string | no | World_ports, world_minerals, heritage_sites, natural_features, other world lists: one country (strategic_campuses: US too). |
-| `county` | string | no | Power_plants, dc_site_finder, subdivisions, other county lists: county name. |
-| `days` | integer, 1 to 730 | no | Refinery_events, pipeline_incidents, disruptions, warn_notices, known_exploited_vulnerabilities: the last N days. |
-| `entity` | string | no | Entity_profile, fund_holdings_13f, beneficial_owners, crypto_licences, order_routing, banks_europe: name or LEI. |
-| `equipment` | string | no | Equipment_wait: one type, e.g. large_power_transformer. |
-| `facility_type` | string | no | Mineral_facilities, heritage_sites, dams, desalination_plants: one type. |
-| `flow` | string | no | Port_commodities, commodity_ports: imports (default) or exports. |
-| `fuel` | string | no | Power_plants: solar, wind, hydro, nuclear, gas, coal, storage ... |
-| `hazard` | string | no | Nri_tracts: `overall` or one hazard; dams: hazard potential. |
-| `issuer` | string | no | Fund_holdings_13f: an issuer's name or CUSIP. |
-| `kind` | string | no | Crypto_policy_timeline, heritage_sites, quantum_readiness, dams, rollup_radar, order_routing, banks_europe, europe_markets: one kind. |
-| `limit` | integer, 1 to 50 | no | Rows (default 10). |
-| `max_airport_mi` | number, 0 to 50 | no | Logistics_sites: miles to an airport. |
-| `max_interchange_mi` | number, 0 to 25 | no | Logistics_sites: miles to an interchange. |
-| `max_line_mi` | number, 0 to 25 | no | Dc_site_finder: miles to that line. |
-| `max_rail_mi` | number, 0 to 10 | no | Logistics_sites: miles to rail. |
-| `measure` | string, one of `goods`, `containers` | no | World_ports: rank by goods or containers. |
-| `metro` | string | no | Power_plants, planned_grid: a Census metro; freight_flows: a FAF zone. |
-| `min_acres` | number, 5 to 5000 | no | Dc_site_finder, logistics_sites: lot size test, acres. |
-| `min_amount_usd` | number | no | Private_offerings: at least this sold. |
-| `min_aum_usd` | number | no | Institutions: at least this AUM in USD. |
-| `min_capacity_m3_day` | number | no | Desalination_plants: least m³ a day. |
-| `min_channel_depth_ft` | integer, 5 to 80 | no | Shipyard_sites: channel depth test, ft. |
-| `min_kv` | integer | no | Dc_site_finder: line voltage test, kV. |
-| `month` | string | no | Upcoming_elections, stablecoin_freezes, crypto_enforcement: YYYY-MM. |
+| `category` | string | no | heritage_sites, institutions, crypto_policy_timeline, dams, sector_acquisitions: one category. |
+| `chain` | string | no | stablecoin_freezes, crypto_enforcement: one chain, e.g. ethereum. |
+| `city` | string | no | private_schools, rail_service, nonprofits, drone lists, place_pulse: one city. |
+| `commodity` | string | no | commodity_ports (HS code), minerals, critical_minerals, material_flow, industry: one. |
+| `company` | string | no | company_signals, equipment_wait, motor_carriers, rollup_radar, order_routing, crypto lists: one company. |
+| `counties` | list of strings | no | power_plants, planned_grid: several counties, with state. |
+| `country` | string | no | World lists, heritage_sites: one country (strategic_campuses: US too) |
+| `county` | string | no | power_plants, dc_site_finder, subdivisions, other county lists: county name. |
+| `days` | integer, 1 to 730 | no | refinery_events, pipeline_incidents, disruptions, warn_notices, known_exploited_vulnerabilities: the last N days. |
+| `entity` | string | no | entity_profile, fund_holdings_13f, beneficial_owners, crypto_licences, order_routing, banks_europe, connections, bank_system_reports: name, LEI or RSSD. |
+| `equipment` | string | no | equipment_wait: one type, e.g. large_power_transformer. |
+| `facility_type` | string | no | mineral_facilities, heritage_sites, dams, desalination_plants: one type. |
+| `flow` | string | no | port_commodities, commodity_ports: imports (default) or exports. |
+| `fuel` | string | no | power_plants: solar, wind, hydro, nuclear, gas, coal, storage ... |
+| `hazard` | string | no | nri_tracts: 'overall' or one hazard; dams: hazard potential. |
+| `issuer` | string | no | fund_holdings_13f: an issuer's name or CUSIP. |
+| `kind` | string | no | Connections: assets\|money\|rules\|markets\|power; quantum_readiness: history\|certs\|cip\|awards\|chains; rollup_radar: niche\|trades; crypto_policy_timeline/heritage_sites/dams/order_routing/banks_europe/europe_markets/payment_rails: kind. |
+| `level` | string | no | Correctional lists: federal, immigration detention, state, local, national; prison_stats: federal, state. |
+| `limit` | integer, 1 to 50 | no | Rows (default 10) |
+| `max_airport_mi` | number, 0 to 50 | no | logistics_sites: miles to an airport. |
+| `max_interchange_mi` | number, 0 to 25 | no | logistics_sites: miles to an interchange. |
+| `max_line_mi` | number, 0 to 25 | no | dc_site_finder: miles to that line. |
+| `max_rail_mi` | number, 0 to 10 | no | logistics_sites: miles to rail. |
+| `measure` | string, one of `goods`, `containers` | no | world_ports: rank by goods or containers. |
+| `metro` | string | no | power_plants, planned_grid: a Census metro; freight_flows: a FAF zone. |
+| `min_acres` | number, 5 to 5000 | no | dc_site_finder, logistics_sites: lot size test, acres. |
+| `min_amount_usd` | number, 0 or more | no | private_offerings: at least this sold. |
+| `min_aum_usd` | number, 0 or more | no | Institutions: at least this AUM in USD. |
+| `min_capacity_m3_day` | number, 0 or more | no | desalination_plants: least m³ a day. |
+| `min_channel_depth_ft` | integer, 5 to 80 | no | shipyard_sites: channel depth test, ft. |
+| `min_kv` | integer | no | dc_site_finder: line voltage test, kV. |
+| `month` | string | no | upcoming_elections, stablecoin_freezes, crypto_enforcement: YYYY-MM. |
 | `ntee` | string | no | Nonprofits: one NTEE major group, e.g. E. |
-| `operator` | string | no | Pipeline_incidents, drone_delivery, drone_world, earth_stations: one operator's name. |
+| `operator` | string | no | pipeline_incidents, drone_delivery, drone_world, earth_stations: one operator's name. |
 | `operator_type` | string | no | Correctional lists: government or contract. |
 | `page` | integer, 1 to 20 | no | The page, 1 first. |
-| `port` | string | no | Port_commodities, port_routes, border_crossing, port_teu, choke_check: one port. |
-| `product` | string | no | Known_exploited_vulnerabilities: a product, e.g. Exchange. |
-| `program_type` | string | no | City_programs, reuse_incentives: one program type, e.g. tif; israel_funded_companies: program words. |
-| `quarter` | string | no | Fund_holdings_13f: e.g. 2026Q2. |
-| `query` | string | no | Heritage_sites, natural_features: a name; sanctions_screening: a name, LEI, IMO or address. |
-| `railroad` | string | no | Rail_service: a Class I railroad; abandoned_rail: any railroad. |
-| `regime` | string | no | Digital_asset_licensees: e.g. `trust bank`. |
-| `region` | string | no | Offshore_wind_leases, water_levels, disruptions, global, heritage_sites: one region. |
-| `service` | string | no | Crypto_licences: a MiCA service, e.g. `custody`. |
-| `sort` | string | no | Private_schools, data_center_density: the order, e.g. enrollment, mw_per_acre. |
+| `port` | string | no | port_commodities, port_routes, border_crossing, port_teu, choke_check: one port. |
+| `product` | string | no | known_exploited_vulnerabilities: a product. |
+| `program_type` | string | no | city_programs, reuse_incentives: one program type, e.g. tif; israel_funded_companies: programme words. |
+| `quarter` | string | no | fund_holdings_13f: e.g. 2026Q2. |
+| `query` | string | no | sanctions_screening: name, LEI, IMO, address; heritage_sites/natural_features: name; stablecoin_flows/stablecoin_freezes: wallet or tx. |
+| `railroad` | string | no | rail_service: a Class I railroad; abandoned_rail: any railroad. |
+| `regime` | string | no | digital_asset_licensees: e.g. 'trust bank'. |
+| `region` | string | no | offshore_wind_leases, water_levels, disruptions, global, heritage_sites: one region. |
+| `service` | string | no | crypto_licences: a MiCA service, e.g. 'custody'. |
+| `sort` | string | no | private_schools, data_center_density: the order, e.g. enrollment, mw_per_acre; connections power: top1\|top5\|hhi. |
 | `state` | string | no | Two-letter state: filters most US lists. |
-| `status` | string | no | Fast41_mining_projects, crypto_licences, desalination_plants, quantum_readiness, correctional_closures: one status. |
-| `subset` | string | no | Aml_lists, development_groups, nuclear_projects, official_disclosures: one subset; company_signals: `financials`. |
-| `technology` | string | no | Desalination_plants: RO, MSF or MED. |
-| `token` | string | no | Stablecoin_freezes, crypto_enforcement: one token, e.g. USDT. |
-| `type` | string | no | Heritage_sites, natural_features, motor_carriers, institutions, private_offerings, dams: one type; israel_funded_companies: a stage. |
-| `utility` | string | no | Power_wait: one electric utility, e.g. `Georgia Power`. |
-| `vendor` | string | no | Known_exploited_vulnerabilities: a vendor, e.g. Microsoft. |
-| `vessel` | string | no | One ship's exact name or IMO number, e.g. `IMO 9351062`. |
-| `vessel_type` | string | no | Us_flag_fleet: e.g. tanker, container, bulk, lng. |
-| `window_days` | integer | no | Basis_spreads, da_rt_spreads: the last 30 (default) or 90 days. |
-| `year` | string | no | Port_commodities, commodity_ports, financial_enforcement, crypto lists: one year. |
+| `status` | string | no | fast41_mining_projects, crypto_licences, desalination_plants, quantum_readiness, correctional_closures, sector_acquisitions: one status. |
+| `subset` | string | no | aml_lists, development_groups, nuclear_projects, official_disclosures: one subset; company_signals: 'financials'. |
+| `technology` | string | no | desalination_plants: RO, MSF or MED. |
+| `token` | string | no | stablecoin_reserves, stablecoin_freezes, crypto_enforcement: one token, e.g. USDT. |
+| `topic` | string | no | prison_stats: population, hiv, testing or corrections_population; bank_system_reports: a series, bank, cre_concentration, card_networks. |
+| `type` | string | no | heritage_sites/natural_features, motor_carriers, institutions, private_offerings, dams: one type; israel_funded_companies: a stage. |
+| `utility` | string | no | power_wait: one electric utility, e.g. 'Georgia Power'. |
+| `vendor` | string | no | known_exploited_vulnerabilities: a vendor. |
+| `vessel` | string | no | One ship's exact name or IMO, e.g. 'IMO 9351062'. |
+| `vessel_type` | string | no | us_flag_fleet: e.g. tanker, container, bulk, lng. |
+| `window_days` | integer | no | basis_spreads, da_rt_spreads: the last 30 (default) or 90 days. |
+| `year` | string | no | port_commodities, commodity_ports, financial_enforcement, crypto lists, bank_system_reports: one year. |
 
 ### Statuses
 
@@ -3841,7 +3806,7 @@ Structured content:
 
 ## `show_property_map`
 
-Use this when someone asks to see a map of a US property. Only when the person explicitly asks to see a map: one property's map picture, its lot outlined among nearby lots, buildings and streets, with zoning, historic districts, landmarks, water and wells where shown. Never unprompted, and never because a card has a 'Map:' link. Give one PROP- key. Returns the image with its credit and link, or 'No map for this property' with the reason. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks to see a map of a US property. Only when the person explicitly asks to see a map, never unprompted: one property's map picture, its lot outlined among nearby lots and streets. Give one PROP- key.
 
 ### Input
 
@@ -3869,37 +3834,29 @@ One property per call, under the same per-caller limits as every tool. Maps draw
 
 ## `city_hall_for_place`
 
-Use this when someone asks what is happening at city hall: upcoming council or planning meetings, recent land-use decisions, who decides, or a city's budget and spending. What is happening at city hall for a US city or a property's city: council, planning and zoning board meetings in the next 30 days with their land-use items, decisions of the last 90 days with action and tally, who decides what (from the city's code or charter), and the budget.
-
-Give city with state, or a property to flag hearings near it first. topic searches the city's land-use items back to 2010 and the wider council record (a file number finds its item), at most 10; member gives how a council member voted; ask answers one aggregate question (matter_history: one matter's path); when or from_date/to_date limit the span.
-
-Covered: Austin, Chicago, Dallas, Houston, Los Angeles, New York City and San Francisco, and 301 smaller cities read from their own websites: West Lake Hills TX, Alamo Heights TX, Wimberley TX, Marble Falls TX, Horseshoe Bay TX, Highland Park TX, University Park TX, Grand Haven MI, Spring Lake Township MI, Spring Lake MI, Telluride CO, Philadelphia PA, Boston MA, Miami FL, Denver CO, Addison TX, Cedar Hill TX, Coppell TX, DeSoto TX, Farmers Branch TX, Glenn Heights TX, Grand Prairie TX, Grapevine TX, Ovilla TX, and 277 more in AL (1), AZ (2), CA (42), CT (65), FL (7), GA (3), IL (6), KY (1), MD (2), MN (1), MO (1), NC (2), NH (1), NJ (1), NM (1), NV (2), NY (1), OH (3), OK (1), OR (1), PA (1), TN (76), TX (47), VA (1), WA (4) and WI (4) (give the city with its state); any other city answers NOT_COVERED with the cities covered.
-
-Budget section (totals, departments, actuals, capital projects) for Austin TX, Dallas TX, Houston TX, Los Angeles CA, New York City NY, San Francisco CA, Chicago IL, Seattle WA, West Lake Hills TX, Wimberley TX, Marble Falls TX, Alamo Heights TX, Highland Park TX, University Park TX, Horseshoe Bay TX, Addison TX, Alcoa TN, Anne Arundel County MD, Ansonia CT, Atlanta GA, Baltimore MD, Bartlett TN, Baton Rouge LA, Beacon Falls CT, and 120 more in CA (26), CO (2), CT (32), FL (1), GA (1), IA (1), IL (1), IN (1), KY (1), MA (3), MD (1), MI (3), NC (1), NV (1), OH (1), OK (1), OR (1), PA (1), TN (16), TX (24) and VA (1); ask budget (or topic 'police budget'), capital_projects or budget_compare, e.g. 'how much does Dallas spend on police?' (Anne Arundel County, Baton Rouge, Bloomington, Cambridge, Dedham, Fort Collins, Johnston, Macoupin County, Mesquite, Montgomery County, Norfolk: budget questions only).
-
-The card says as of when. Each item links to the city's own page. Officials only: no applicant, owner, attorney or speaker is named. Parks spending beside park ratings and air: livability_for_place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about city hall: upcoming meetings, recent land-use decisions and votes, who decides, or the budget; for newly passed ordinances, use ordinances_for_place. A city's upcoming council and planning meetings, recent land-use decisions and votes (matter_history: one matter's path), who decides, and its budget. Budget section (totals, departments, actuals, capital projects) for Austin TX, Dallas TX, Houston TX, Los Angeles CA, New York City NY, San Francisco CA, Chicago IL, Seattle WA, West Lake Hills TX, Wimberley TX, Marble Falls TX, Alamo Heights TX, and 132 more in CA (26), CO (2), CT (34), FL (1), GA (2), IA (1), IL (1), IN (1), KY (1), LA (1), MA (3), MD (3), MI (3), NC (1), NV (1), OH (1), OK (1), OR (1), PA (1), TN (18), TX (28) and VA (1); ask budget (or topic 'police budget'), capital_projects or budget_compare, e.g. 'how much does Dallas spend on police?' (Anne Arundel County, Baton Rouge, Bloomington, Cambridge, Dedham, Fort Collins, Johnston, Macoupin County, Mesquite, Montgomery County, Norfolk: budget questions only).
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `ask` | string, one of `member_record`, `split_votes`, `top_vendors`, `totals`, `meeting_detail`, `matter_history`, `budget`, `capital_projects`, `budget_compare`, `city_owned`, `programs` | no | With city: member_record (with member), split_votes, top_vendors (ceilings, not payments), totals, meeting_detail (3 a day), matter_history (SF), budget, capital_projects, city_owned, programs (one not listed was not read, never `the city has none`) or budget_compare (fiscal years named, never averaged; crime beside, not cause and effect). |
-| `body` | string | no | With ask meeting_detail and date: e.g. `City Council`. |
-| `city` | string | no | A city with its state, e.g. `Austin, TX`. |
+| `ask` | string, one of `member_record`, `split_votes`, `top_vendors`, `totals`, `meeting_detail`, `matter_history`, `budget`, `capital_projects`, `budget_compare`, `city_owned`, `programs` | no | With city: one aggregate; member_record needs member, budget_compare compare_city, matter_history (SF) one matter; top_vendors are ceilings, not payments. |
+| `body` | string | no | With ask meeting_detail and date: e.g. 'City Council'. |
+| `city` | string | no | A city with its state, e.g. 'Austin, TX'. |
 | `compare_city` | string | no | With ask budget_compare: the second city with its state. |
-| `county` | string | no | County (for a parcel number). |
+| `county` | string | no | For a parcel id. |
 | `date` | string | no | With ask meeting_detail: YYYY-MM-DD. |
 | `from_date` | string | no | First day, YYYY-MM-DD. |
 | `meeting` | string | no | With ask meeting_detail: a meeting id from the card. |
-| `member` | string | no | With city: a council member's name, for how that member voted (topic narrows it). |
-| `part` | integer | no | The next part of a long answer the card says has more (default 1). |
+| `member` | string | no | With city: a council member's name, for how that member voted (topic narrows it) |
+| `part` | integer | no | The next part of a long answer the card says has more (default 1) |
 | `property_key` | string | no | Or a PROP- key: its city, items near it flagged. |
-| `query` | string | no | Or one address or parcel identifier. |
+| `query` | string | no | Or an address or parcel id. |
 | `state` | string | no | Two-letter state. |
 | `to_date` | string | no | Last day, YYYY-MM-DD. |
-| `topic` | string | no | With city: one topic, e.g. `rezoning 2012-2015`, `short-term rentals`, `police contracts` or a file number. |
-| `when` | string, one of `today`, `tomorrow`, `this week`, `next week`, `last week`, `this month`, `next month`, `last month` | no | Only that span (default: the next 30 days and the last 90). |
-| `years` | string | no | With ask: a year or span, e.g. `2023-2025`. |
+| `topic` | string | no | With city: one topic, e.g. 'rezoning 2012-2015', 'short-term rentals', 'police contracts' or a file number. |
+| `when` | string, one of `today`, `tomorrow`, `this week`, `next week`, `last week`, `this month`, `next month`, `last month` | no | Only that span (default: the next 30 days and the last 90) |
+| `years` | string | no | With ask: a year or span, e.g. '2023-2025'. |
 | `zip` | string | no |  |
 
 `ask` is one of `member_record`, `split_votes`, `top_vendors`, `totals`, `meeting_detail`, `matter_history` (San Francisco), `budget` or `capital_projects`. At most 10 rows, each with its source and date range.
@@ -3926,28 +3883,24 @@ The card says as of when. Each item links to the city's own page. Officials only
 
 ## `projects_for_property`
 
-Use this when someone asks about permits, planning applications, variances or hearings for a US address, or what is proposed there. The planning and entitlement applications at a US property and where each is in review: case number, type, the city's own status word, dates, next hearing and the city's page; at most 5 active cases, then a count and recent decisions. Covered: San Francisco, New York City, Austin, Chicago and Dallas; elsewhere it says the city is not covered. In San Francisco, record gives a project's approval path. Applicants and owners are never named.
-
-A park's lots also list its parks capital projects; parks alone gives a city's (NYC, Seattle, Dallas, Chicago, San Francisco, Austin). Budgets are not shown. A NYCHA lot also shows its development and NYCHA's plans naming it; nycha alone gives a borough's developments. Outside NYC a HUD public housing lot shows its development; public_housing alone gives a city's or housing authority's developments. Give area alone for a development area's projects with their specs (22 cities, e.g. 'Rainey Street, Austin'; New York City: Billionaires' Row (57th Street corridor), Hudson Yards, Flatiron Building); a town with a capital plan held lists its capital projects on the property's street.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about permits, planning applications, variances or hearings for a US address, or what is proposed there. Planning and entitlement cases at a property with their stage and next hearing, where the city is covered; area, parks, nycha or public_housing alone list those projects. Give area alone for a development area's projects (New York City: Billionaires' Row (57th Street corridor), Hudson Yards, Flatiron Building).
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `area` | string | no | Alone: one development area with its city, e.g. `Rainey Street, Austin`, `Brickell, Miami` or `Lady Bird Lake, Austin`. |
+| `area` | string | no | Alone: one development area with its city, e.g. 'Rainey Street, Austin'. |
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `nycha` | string | no | Alone: an NYC borough, `New York City` or a NYCHA development's name. |
-| `page` | integer | no | With area, parks, nycha or public_housing: the page. |
+| `county` | string | no | For a parcel id. |
+| `nycha` | string | no | Alone: an NYC borough, 'New York City' or a NYCHA development's name. |
+| `page` | integer, 1 or more | no | With area, parks, nycha or public_housing: the page. |
 | `parks` | string | no | Alone: a city (NYC or a borough, Seattle, Dallas, Chicago, San Francisco, Austin): its active parks projects. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
+| `property_key` | string | no | A PROP- key. |
 | `public_housing` | string | no | Alone: a city with its state or a housing authority (name or code): its HUD public housing. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `record` | string | no | San Francisco: a planning record number (e.g. 2025-011405PRJ) for its approval path. |
-| `sort` | string, one of `recent`, `tallest` | no | With an area: `recent` (default) or `tallest`. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `query` | string | no | Or an address or parcel id. |
+| `record` | string | no | San Francisco: a planning record number, e.g. 2025-011405PRJ. |
+| `sort` | string, one of `recent`, `tallest` | no | With an area: 'recent' (default) or 'tallest'. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give a property, or one of `area`, `parks` or `nycha`.
@@ -3974,19 +3927,17 @@ Give a property, or one of `area`, `parks` or `nycha`.
 
 ## `municipal_for_property`
 
-Use this when someone asks which city or county governs an address, who represents it, which codes apply or which offices to contact. The city or county that governs one US property (property_key, or an address or parcel identifier): its form of government and governing body, the council district and its member where held (officials only), the zoning code with its date, base district and overlays (named only), the adopted building code edition, who decides land-use cases with code sections, the city's own planning, permit and meetings pages (never guessed), and the school and special districts Census counts. Not shown means L3R does not display it publicly yet, never that it does not exist.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks which city or county governs an address, who represents it, which codes apply or which offices to contact. The city or county governing a property: form of government, council district and member, zoning code, building code edition, who decides land-use cases, official pages and special districts.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 ### Statuses
@@ -4008,20 +3959,18 @@ Give the lines asked (the whole card only when asked for everything).
 
 ## `affordable_for_place`
 
-Use this when someone asks about affordable housing in a US city: income-restricted homes, tax-credit projects, public housing, who builds them or income limits. City-level affordable housing for one US city per call (San Francisco, Austin, New York City, Los Angeles, Chicago; Texas (TDHCA): Houston, Dallas, San Antonio, Fort Worth and 17 Dallas County towns). question: 'sponsors' (rank_by), 'funding', 'pipeline', 'programs', 'neighborhoods', 'income' (any California city or county, Housing Element reports), 'public housing' or 'lihtc' (any US city, HUD); none for an overview. At most 10 rows, each sourced and dated.
-
-Developer and sponsor companies are named, never property managers or owner partnerships; no household, tenant or single-home data; supportive housing is said only as 'Supportive housing'. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about affordable housing in a US city: income-restricted homes, tax-credit projects, public housing, who builds them or income limits. Income-restricted projects, sponsors, funding, pipeline and income limits for San Francisco, Austin, New York City, Los Angeles, Chicago and Texas (TDHCA): Houston, Dallas, San Antonio, Fort Worth; question 'income' any California city, 'public housing' or 'lihtc' any US city. A city's budget: city_hall_for_place.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `city` | string | yes | One city with its state, e.g. `San Francisco, CA`. |
-| `page` | integer | no | With question `lihtc`: the page. |
+| `city` | string | yes | One city with its state, e.g. 'San Francisco, CA'. |
+| `page` | integer, 1 or more | no | With question 'lihtc': the page. |
 | `question` | string | no | Sponsors, funding, pipeline, programs, neighborhoods, income, public housing or lihtc; none for an overview. |
-| `rank_by` | string | no | With question `sponsors`: projects (default), units or funding. |
+| `rank_by` | string | no | With question 'sponsors': projects (default), units or funding. |
 | `state` | string | no | Two-letter state. |
-| `year` | string | no | With question `funding` or `income`: one year. |
+| `year` | string | no | With question 'funding' or 'income': one year. |
 
 ### Statuses
 
@@ -4043,9 +3992,7 @@ Developer and sponsor companies are named, never property managers or owner part
 
 ## `property_profile`
 
-Use this when someone wants a full picture of a US home, building or lot: its facts, zoning, history and recent activity in one answer. For a photo, call show_property_photo. One US property in one call, one card and one footer: the property's facts, zoning, history, activity (permits, land use votes, benchmarking, city records, affordable housing, planning cases), an NYC lot's market (StreetEasy Data Dashboard) and a home's Census figures. Takes what lookup_property takes; compact true for the short card; detail 'full' adds investor facts and schools. Does not return assessed values, tax bills, tax payments or value estimates.
-
-With detail 'full', a lot's card gives its taxing units' published rates where held (Texas with an illustrative $500,000 homestead example), never this home's value, bill or payments. A matched card may carry 'Street View (month)' and 'Satellite' links. Give the Street View and Satellite as links; never embed them as images. Only photos of this exact address; a map you draw uses the card's point. A Texas lot may also carry an inline aerial (Texas GIO StratMap) with a blue dot on the building. Give the lines asked (the whole card only when asked for everything).
+Use this when someone wants a full picture of a US home, building or lot, or its zoning, permits and history together in one answer; for basic facts or its key, use lookup_property. For a photo, call show_property_photo. One card with a property's facts, zoning, history, permits, city activity, an NYC lot's market (StreetEasy Data Dashboard) and Census figures; takes what lookup_property takes. Does not return assessed values, tax bills, tax payments or value estimates. Give a card's Street View and Satellite as links, never embedded images, and only for this exact address; a map you draw uses the card's point.
 
 ### Input
 
@@ -4113,17 +4060,15 @@ _Not a zoning determination._
 
 ## `zoning_table_for_city`
 
-Use this when someone asks how a city's zoning districts compare: heights, density, lot sizes and setbacks across districts. A city's compiled zoning district rules as one table, law text from the city's code (no property): one row per base district (height, FAR, density, minimum lot, coverage, setbacks), grouped by family with the code sections. Cities: those whose rules zoning_for_property quotes (New York City, Los Angeles, San Francisco, Chicago and 185 more places, 57 of them residential districts only). Give city with state; family keeps one family; page for the next (at most 40 districts a page). Overlay and special-district rules are named or summarized, not applied to a lot.
-
-Not a zoning determination. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks how a city's zoning districts compare: heights, density, lot sizes and setbacks across districts. One city's base zoning districts in a table (height, FAR, density, minimum lot, coverage, setbacks) with code sections, for the places zoning_for_property quotes; 40 a page. Not a zoning determination.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `city` | string | yes | One city with its state, e.g. `Chicago, IL`. |
+| `city` | string | yes | One city with its state, e.g. 'Chicago, IL'. |
 | `family` | string, one of `residential`, `commercial`, `downtown`, `industrial`, `special` | no | Only this family of districts. |
-| `page` | integer | no | The page, 1 first. |
+| `page` | integer, 1 or more | no | The page, 1 first. |
 | `state` | string | no | Two-letter state. |
 
 ### Statuses
@@ -4177,7 +4122,7 @@ _Not a zoning determination. Confirm with the city._
 
 ## `show_property_photo`
 
-Use this when someone asks to see a photo of a US property or what it looks like from the street. Shows the property's street photo. Call it after lookup_property or property_profile. Shows one photo per property. Give one PROP- key. Returns Google Street View aimed at the house (credited with its month and 'Google Maps'), else an aerial of the lot, or 'No photo for this property'. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks to see a photo of a US property or what it looks like from the street. Shows the property's street photo. Call it after lookup_property or property_profile. Shows one photo per property. Give one PROP- key; returns Street View of the house or an aerial of the lot, with its credit.
 
 ### Input
 
@@ -4194,20 +4139,18 @@ Use this when someone asks to see a photo of a US property or what it looks like
 
 ## `mineral_production`
 
-Use this when someone asks what oil, gas, coal or other minerals are produced on federal or tribal land in a US county or state, and the revenue from them. What minerals are produced from federal and tribal lands in one US county, state or the US (ONRR): the newest full year by commodity beside the prior year, and revenue by type and commodity. Give county with state, fips, or state alone (US for the nation); optionally commodity, years and page. Private and state-land production is not included (ONRR covers federal and Native American leases only); locatable minerals such as lithium are generally not reported. No company or payor is named. Also BLM mining claims and MSHA mine counts.
-
-Status READ, NOT_HELD or NOT_FOUND. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what oil, gas, coal or other minerals are produced on federal or tribal land in a US county or state, and the revenue from them. Oil, gas, coal and other minerals produced on federal and tribal lands in one county, state or the US (ONRR), newest year beside the prior, with revenue, BLM claims and MSHA mine counts; county with state, or state alone. Private and state land are not included.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `commodity` | string | no | Only this mineral, e.g. oil, gas, coal, potash, trona, lithium. |
-| `county` | string | no | County name, e.g. Eddy (with state), or `Eddy, NM`. |
+| `county` | string | no | County name, e.g. Eddy (with state), or 'Eddy, NM'. |
 | `fips` | string | no | Or the 5-digit county FIPS code, e.g. 35015. |
-| `page` | integer | no | The commodity table's page, 1 first. |
-| `state` | string | no | Two-letter state, e.g. NM: with county, or alone for the state (US for the nation). |
-| `years` | string | no | A year (2024), a range (`2016-2025`) or a list; default the newest full year and the year before. |
+| `page` | integer, 1 or more | no | The commodity table's page, 1 first. |
+| `state` | string | no | Two-letter state, e.g. NM: with county, or alone for the state (US for the nation) |
+| `years` | string | no | A year (2024), a range ('2016-2025') or a list; default the newest full year and the year before. |
 
 ### Limits
 
@@ -4246,23 +4189,21 @@ From Athena by L3R. Sources: Office of Natural Resources Revenue (ONRR): calenda
 
 ## `ordinances_for_place`
 
-Use this when someone asks about local laws, recently passed ordinances or city legislation. A city's recent ordinances, newest first, read daily from the government's own records: San Francisco's Board of Supervisors, New York City Council local laws and NYC agency rules, and Seattle WA, Columbus OH, Boston MA, Dallas TX, Round Rock TX, Pittsburgh PA, Oakland CA, Denver CO, Cleveland OH, Corpus Christi TX, League City TX, El Paso TX and Plano TX (24 months): number, title, status, dates, the vote, code sections amended and the official link. Give place with state; kind, topic ('housing', or an agency like 'HPD'), status, code or section to narrow; number for one ordinance's full record.
-
-Other cities are said as not covered yet. Not legal advice. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks which ordinances or local laws a US city recently passed; for what its code says on a topic, use municipal_code_for_place. Recent ordinances and local laws, newest first, from the government's own records: number, title, status, vote, sections amended and link. Not legal advice.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `place` | string | yes | One city with its state, e.g. `Denver, CO`. |
-| `code` | string | no | Only ordinances amending this code, e.g. `planning`. |
-| `kind` | string, one of `all`, `laws`, `rules` | no | All (default), laws or rules (NYC agency rules). |
-| `number` | string | no | One ordinance or law by its number, e.g. `Ord. 278-26`. |
-| `page` | integer | no | The page, 1 first. |
-| `section` | string | no | Only ordinances amending this section, e.g. `503`. |
+| `place` | string | yes | One city with its state, e.g. 'Denver, CO'. |
+| `code` | string | no | Only ordinances amending this code, e.g. 'planning'. |
+| `kind` | string, one of `all`, `laws`, `rules` | no | All (default), laws or rules (NYC agency rules) |
+| `number` | string | no | One ordinance or law by its number, e.g. 'Ord. 278-26'. |
+| `page` | integer, 1 or more | no | The page, 1 first. |
+| `section` | string | no | Only ordinances amending this section, e.g. '503'. |
 | `state` | string | no | Two-letter state. |
 | `status` | string, one of `enacted`, `pending`, `all` | no | Enacted (default), pending or all. |
-| `topic` | string | no | A subject, e.g. `housing`, or an agency such as `HPD`. |
+| `topic` | string | no | A subject, e.g. 'housing', or an agency such as 'HPD'. |
 
 ### Limits
 
@@ -4365,18 +4306,16 @@ _Legislative records, not legal advice: the enacted ordinance governs; check the
 
 ## `municipal_code_for_place`
 
-Use this when someone asks what a city's or county's code says on a topic, such as short-term rentals, fences, trees, noise or building rules. Search one place's held municipal code, law text only (no property), from the codes L3R holds for about 500 cities and counties. Give place with its state and either query (words, e.g. 'short-term rental') or section (e.g. '51A-4.209'); title keeps to one part; page for the next 5. Each section with its number, heading, a short quote, the code's name and edition date and a link to the official code page; the card says how many more match. A place not held is said as not held, with codes held nearby. Not legal advice: the official code governs.
-
-One property's zoning: zoning_for_property. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what a city's or county's code says on a topic, such as short-term rentals, fences, trees or noise; for newly passed laws, use ordinances_for_place. Searches one place's held municipal code by words or section: number, heading, a short quote and the official link, 5 a page. Not legal advice; the official code governs.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `place` | string | yes | One city or county with its state, e.g. `Dallas, TX`. |
-| `page` | integer | no | The page, 1 first. |
-| `query` | string | no | Words to find, e.g. `short-term rental`, `fence height`. |
-| `section` | string | no | Or a section number, e.g. `51A-4.209`. |
+| `place` | string | yes | One city or county with its state, e.g. 'Dallas, TX'. |
+| `page` | integer, 1 or more | no | The page, 1 first. |
+| `query` | string | no | Words to find, e.g. 'short-term rental', 'fence height'. |
+| `section` | string | no | Or a section number, e.g. '51A-4.209'. |
 | `state` | string | no | Two-letter state. |
 | `title` | string | no | Only this part of the code, e.g. charter, zoning, subdivision. |
 
@@ -4415,15 +4354,15 @@ _Law text only, not legal advice: the official code governs; check the current c
 
 ## `developments_for_place`
 
-Use this when someone asks what is being built, planned or approved in a US city or neighborhood. New developments across San Francisco or New York City from the cities' own open data, the main development areas of 21 more cities (permits and certificates of occupancy), and Texas master-planned communities by name ('Rough Hollow'). A summary by stage with total and affordable units, then projects 5 a page, newest first, each linked to its record, and who approved the first one (Step | Body | Outcome | Date). stage and min_units filter. No owners, applicants, developers, contacts or costs. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what is being built, planned or approved in a US city or neighborhood. New developments from the cities' own records (San Francisco, New York City, other cities' development areas, Texas master-planned communities): a summary by stage with units, then projects 5 a page with who approved them.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `place` | string | yes | `San Francisco`, `New York City`, an NYC borough, an SF neighborhood (`Mission, San Francisco`) or a held city or area (`South Lake Union, Seattle`). |
-| `min_units` | integer | no | Only projects with at least this many units. |
-| `page` | integer | no | The page, 1 first (5 a page). |
+| `place` | string | yes | 'San Francisco', 'New York City', an NYC borough, an SF neighborhood ('Mission, San Francisco') or a held city or area ('South Lake Union, Seattle') |
+| `min_units` | integer, 1 or more | no | Only projects with at least this many units. |
+| `page` | integer, 1 or more | no | The page, 1 first (5 a page) |
 | `stage` | string | no | Only this stage: planning, approved, permit filed, permit approved, permit issued, construction or completed. |
 | `state` | string | no | Two-letter state. |
 
@@ -4529,19 +4468,17 @@ From Athena by L3R. Sources: SF Planning Development Pipeline; SF Planning proje
 
 ## `land_use_changes_for_place`
 
-Use this when someone asks about rezonings, landmark designations or land-use changes in a US city. Rezonings and landmark designations across San Francisco, New York City and 24 more cities and counties, newest first, from the cities' own records: what, where, its stage and dates, and who decided it (Step | Body | Outcome | Date with the vote where held). place: 'San Francisco', 'New York City', an NYC borough or a held city ('Denver, CO'); kind 'rezoning', 'landmark' or 'all'; status 'in review', 'approved' or one stage; page for the next 5. A property's own: zoning_for_property. No owners, applicants or other private persons; landmarks by their official names.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about rezonings, landmark designations or land-use changes in a US city. Rezonings and landmark designations, newest first, from the cities' own records, with stage, dates and the deciding vote. One property's zoning: zoning_for_property.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `place` | string | yes | `San Francisco`, `New York City`, an NYC borough or a held city (`Denver, CO`). |
-| `kind` | string | no | `rezoning`, `landmark` or `all` (default). |
-| `page` | integer | no | The page, 1 first (5 a page). |
+| `place` | string | yes | 'San Francisco', 'New York City', an NYC borough or a held city ('Denver, CO') |
+| `kind` | string | no | 'rezoning', 'landmark' or 'all' (default) |
+| `page` | integer, 1 or more | no | The page, 1 first (5 a page) |
 | `state` | string | no | Two-letter state. |
-| `status` | string | no | `in review`, `approved`, or one stage (proposed, certified, calendared, heard, approved, designated, denied, withdrawn). |
+| `status` | string | no | 'in review', 'approved', or one stage (proposed, certified, calendared, heard, approved, designated, denied, withdrawn) |
 
 ### Limits
 
@@ -4662,19 +4599,17 @@ From Athena by L3R. Sources: NYC Council land use votes; NYC DCP Zoning Applicat
 
 ## `energy_benchmarking_for_property`
 
-Use this when someone asks how much energy a building uses, its ENERGY STAR score or emissions, or whether it meets NYC Local Law 97. One building's energy benchmarking from the cities' own open data (NYC and San Francisco in full; 11 more cities' newest status and figures): NYC Local Law 97 coverage; the latest ENERGY STAR score, site EUI and GHG placed among the city's reports of the same type; the trend by year; for NYC the LL97 limits and about how far under or over (an estimate from reported benchmarking, not a DOB determination; no penalty figures); plain equivalents at EPA's factors (4.29 t CO2e per gasoline car, 7.45 t CO2 per home a year).
-
-Give property_key or query (address, BBL or block/lot). No owner, manager or contact. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks how much energy a building uses, its ENERGY STAR score or emissions, or whether it meets NYC Local Law 97. One building's ENERGY STAR score, site EUI and GHG from city benchmarking data, its trend, and for NYC its Local Law 97 limits (an estimate, not a DOB determination).
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `property_key` | string | no | A PROP- key from lookup_property. |
+| `county` | string | no | For a parcel id. |
+| `property_key` | string | no | A PROP- key. |
 | `query` | string | no | Or one address, NYC BBL or SF block/lot. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 ### Limits
@@ -4728,15 +4663,13 @@ From Athena by L3R (PROP-D168D2CBF662B6AB). Sources: NYC LL84 (NYC Open Data); D
 
 ## `energy_benchmarking_for_place`
 
-Use this when someone asks how a city's buildings use energy, building emissions rules such as NYC Local Law 97, or which buildings are covered.
-
-Energy benchmarking across a city from its own open data (NYC or a borough, San Francisco, Los Angeles, Seattle, Chicago, DC, Philadelphia, Denver, Boston, Kansas City MO, Orlando, Berkeley, Montgomery County MD): for NYC the buildings on DOB's Local Law 97 list and the share of reports over the limits (an estimate, not a DOB determination); elsewhere the newest statuses; for all the median ENERGY STAR score, EUI and GHG by property type, the trend by year, the ten largest emitters (by lot number, never a name or owner) and the total in plain EPA equivalents. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks how a city's buildings use energy, building emissions rules such as NYC Local Law 97, or which buildings are covered. A city's benchmarking: median ENERGY STAR score, EUI and GHG by property type, the trend, the largest emitters by lot, and for NYC the share over Local Law 97 limits.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `place` | string | yes | A held city or an NYC borough, e.g. `New York City`, `Brooklyn`, `Chicago` or `Montgomery County, MD`. |
+| `place` | string | yes | A held city or an NYC borough, e.g. 'New York City', 'Brooklyn', 'Chicago' or 'Montgomery County, MD'. |
 | `state` | string | no | Two-letter state. |
 
 ### Limits
@@ -4793,17 +4726,15 @@ From Athena by L3R. Sources: SF EBO; EPA Greenhouse Gas Equivalencies; DataSF (P
 
 ## `housing_programs_for_place`
 
-Use this when someone asks how housing tax breaks, incentives or inclusionary housing rules work in a city, or about office conversion, adaptive reuse or historic tax credit programs. How a city's housing, reuse and historic incentives work: New York City (421-a, 485-x, J-51, City of Yes) and San Francisco (HOME-SF, density bonus) in the law's own words, with program a dated timeline of the laws that changed it; any US city or state's conversion and adaptive reuse programs, historic tax credits, Mills Act, TIF and TDR, each with statute, benefit, eligibility and filing steps. No tax amounts or owners. Not legal advice; the program decides eligibility.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks how housing tax breaks, incentives or inclusionary housing rules work in a city, or about office conversion, adaptive reuse or historic tax credit programs. How housing, reuse and historic incentives work in the law's own words (e.g. 421-a, J-51, HOME-SF, Mills Act, TIF, TDR), with statute, benefit, eligibility and steps. Not legal advice.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `place` | string | yes | One city with its state, e.g. `New York, NY`. |
-| `page` | integer | no | With program: the timeline page. |
-| `program` | string | no | One program, e.g. `421-a`, `HOME-SF`, `Mills Act`. |
+| `place` | string | yes | One city with its state, e.g. 'New York, NY'. |
+| `page` | integer, 1 or more | no | With program: the timeline page. |
+| `program` | string | no | One program, e.g. '421-a', 'HOME-SF', 'Mills Act'. |
 | `state` | string | no | Two-letter state. |
 
 ### Limits
@@ -4819,21 +4750,19 @@ Give the lines asked (the whole card only when asked for everything).
 
 ## `history_for_property`
 
-Use this when someone asks what used to be on a US lot, how old a building is, or its history in old maps, surveys, landmark records and permits. What official records say was on one US lot over time, a dated timeline with each line cited: the earliest USGS topographic map of the point, Library of Congress Sanborn atlases of the city (the sheet showing the lot is not identified), HABS/HAER/HALS surveys, National Register and landmark designations, the year built, and demolition, new building, change of use and occupancy records where L3R shows permits. Gaps say 'not held'; nothing is inferred. Give property_key, query or lat and lon.
-
-Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what used to be on a US lot, how old a building is, or its history in old maps, surveys, landmark records and permits. A dated, cited timeline: the earliest USGS topo map, Sanborn atlases of the city, HABS/HAER surveys, landmark designations, year built and milestone permits. Gaps say 'not held'.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`. A point inside a parcel reads that parcel; a point in no parcel reads the nearest held lot within 100 m, said as the nearest with its distance, else the point itself and its place.
@@ -4893,13 +4822,13 @@ From Athena by L3R (PROP-B36317DB9E3B0674). Sources: USGS Historical Topographic
 
 ## `contamination_for_county`
 
-Use this when someone asks about pollution, spills, toxic releases or environmental enforcement in a US county. Official records of releases and enforcement for one US county: National Response Center spill reports since 1990 by year with the largest (initial notifications NRC does not verify), PHMSA pipeline incidents, EPA ECHO civil cases, penalties and most penalized facilities as EPA names them, and ATSDR health assessments with ATSDR's conclusion quoted. Give county with state, or the 5-digit FIPS. Facts only, as the agencies give them; no person is named. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about pollution, spills, toxic releases or environmental enforcement in a US county. One county's official records: NRC spill reports, PHMSA pipeline incidents, EPA enforcement and penalties, and ATSDR health assessments.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `county` | string | no | County name, e.g. Jefferson (with state). |
+| `county` | string | no | County name, e.g. Jefferson (with state) |
 | `fips` | string | no | Or the 5-digit county FIPS code, e.g. 48245. |
 | `state` | string | no | Two-letter state, e.g. TX. |
 
@@ -4953,23 +4882,21 @@ From Athena by L3R. Sources: U.S. Coast Guard National Response Center, reports 
 
 ## `public_lands_for_place`
 
-Use this when someone asks what is proposed or happening on national forests, parks or other federal land near a US place: land sales, leases, mining, logging or plans. What official public records say is proposed or happening on federal public land near one US address, point, county or named unit ('Shoshone National Forest'): land sales and exchanges, withdrawals, leases, mining plans, timber projects, plans and environmental reviews, each with agency, stage, date, comment deadline and Federal Register link; bills in Congress conveying named land; tree cover lost nearby as context, never tied to a project.
-
-A record shows only where it names a unit within 10 mi or the county; nothing placed by guess. Status READ, NONE_FOUND, NOT_HELD, AMBIGUOUS or UNMATCHED. Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what is proposed or happening on national forests, parks or other federal land near a US place: land sales, leases, mining, logging or plans. Federal land actions near an address, county or named unit ('Shoshone National Forest'): land sales, leases, mining plans, timber projects and reviews, with agency, stage, comment deadline and link.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
+| `county` | string | no | For a parcel id. |
 | `kind` | string, one of `land_exchange`, `land_sale`, `acquisition_or_conveyance`, `withdrawal_or_revocation`, `lease_sale`, `right_of_way`, `mining`, `timber_or_vegetation`, `management_plan`, `development`, `environmental_review`, `bill` | no | Only this kind of record. |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
 | `open` | boolean | no | True: only comment periods still open. |
 | `property_key` | string | no | Or a PROP- key. |
 | `query` | string | no | One address, a county with its state or a federal unit's name. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `query`, `property_key`, or `lat` with `lon`.
@@ -5023,9 +4950,7 @@ _Records as published by the agencies and Congress; a record not shown may still
 
 ## `school_lookup`
 
-Use this when someone asks about a specific US school or college by name: grades, enrollment, test scores, tuition or graduation rates. One US public or private school or college by name, from U.S. Department of Education sources: a public school's grades, enrollment, students per teacher and programs beside its district and state, with test results where held; a private school's grades, enrollment and affiliation (no test scores exist); a college's enrollment, admission rate, tuition, graduation rate, earnings, debt, endowment and research spending. Give name (state and city narrow it); up to 3 matches. Or district for its summary and schools 10 a page. Facts only: no rating or ranking.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about a specific US school or college by name: grades, enrollment, test scores, tuition or graduation rates. One school or college by name (state and city narrow it): grades, enrollment, test results; a college's admission rate, tuition, graduation and earnings. Or district for its summary and schools.
 
 ### Input
 
@@ -5034,7 +4959,7 @@ Give the lines asked (the whole card only when asked for everything).
 | `city` | string | no | The city. |
 | `district` | string | no | Instead of name: a school district's name or NCES id. |
 | `name` | string | no | The school's or college's name. |
-| `page` | integer | no | With district: the schools page. |
+| `page` | integer, 1 or more | no | With district: the schools page. |
 | `state` | string | no | Two-letter state. |
 
 Give `name`, or `district`. Add `state` and `city` to narrow a name.
@@ -5078,21 +5003,19 @@ Sources: NCES Common Core of Data 2024-25; U.S. Department of Education College 
 
 ## `schools_for_property`
 
-Use this when someone asks which schools serve a US address or what schools are nearby. Schools for a US address or point, from U.S. Department of Education and state sources only: the public schools zoned for it (NCES boundaries where the district took part, else 'not held'), the nearest of each level, nearby private schools and colleges; each public school's grades, enrollment, students per teacher, lunch share and programs beside its district and state, with test results and the state's rating where held. Each with its address and property_key where held. Facts only: no rating or ranking.
-
-Or give lat and lon: the parcel holding the point, else the nearest lot within 100 m (never an exact match), else the point's place. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks which schools serve a US address or what schools are nearby. The public schools zoned for an address where boundaries are held, the nearest of each level, nearby private schools and colleges, with enrollment and test results where held. No ratings or rankings.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County (for a parcel number). |
-| `lat` | number, -90 to 90 | no | Latitude, WGS84 (with lon, instead of query). |
-| `lon` | number, -180 to 180 | no | Longitude, WGS84. |
-| `property_key` | string | no | A PROP- key from lookup_property. |
-| `query` | string | no | Or one address or parcel identifier. |
-| `state` | string | no | Two-letter state (for a parcel number). |
+| `county` | string | no | For a parcel id. |
+| `lat` | number, -90 to 90 | no | Latitude, with lon. |
+| `lon` | number, -180 to 180 | no | Longitude. |
+| `property_key` | string | no | A PROP- key. |
+| `query` | string | no | Or an address or parcel id. |
+| `state` | string | no | For a parcel id. |
 | `zip` | string | no |  |
 
 Give `property_key`, `query`, or `lat` with `lon`. A point inside a parcel reads that parcel; a point in no parcel reads the nearest held lot within 100 m, said as the nearest with its distance, else the point itself and its place.
@@ -5168,18 +5091,16 @@ Sources: NCES Common Core of Data 2024-25; NCES Private School Survey 2023-24; U
 
 ## `elections_for_place`
 
-Use this when someone asks who won an election, how a place voted, ballot measures or upcoming elections for a US address, city, county or state. Official election results for one place or address: winners and vote shares for federal, state, mayoral, council and local offices and ballot measures, general elections 2020 on and the 2026 races from each state's own results (certified or unofficial as of a date); by county everywhere held, by precinct where an official boundary is held. From the states' certified returns (MIT Election Data and Science Lab, CC0). Ballot measures show shares only; a race with no majority in a runoff or ranked-choice state names no winner.
-
-Also upcoming election dates, seats and deadlines from official calendars, read weekly; a seat is never inferred. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks who won an election, how a place voted, ballot measures or upcoming elections for a US address, city, county or state. Official results from 2020 (winners, vote shares, ballot measures) by county, or precinct where held, and upcoming election dates, seats and deadlines.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `office` | string | no | Which races, e.g. `president`, `governor`, `measures`, `mayor`, `local` or `all` (default the top races). |
-| `place` | string | no | A county or city with its state, e.g. `Travis County, TX`. |
+| `office` | string | no | E.g. 'president', 'mayor', 'measures' or 'all'. |
+| `place` | string | no | A county or city with its state, e.g. 'Travis County, TX'. |
 | `property_key` | string | no | Or a PROP- key. |
-| `query` | string | no | Or one street address (its precinct where held). |
+| `query` | string | no | Or one street address (its precinct where held) |
 | `state` | string | no | Two-letter state. |
 | `year` | string | no | One election year from 2018. |
 
@@ -5237,13 +5158,13 @@ Source: Colorado's certified returns as standardized by the MIT Election Data an
 
 ## `disruptions`
 
-Use this when someone asks about recent outages, plant or refinery incidents, pipeline accidents, low rivers or disaster declarations in a US state or region. Disruption reports for one state or region over the last N days (default 7, at most 30), each dated, credited and tied to the facility, gauge or county it touches: refinery and plant releases, reactor trips, grid disturbances (DOE-417), pipeline incidents, low water and FEMA disaster declarations. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about recent outages, plant or refinery incidents, pipeline accidents, low rivers or disaster declarations in a US state or region. Reports for one state or region over the last N days (default 7): refinery and plant releases, reactor trips, grid disturbances, pipeline incidents, low water and FEMA disaster declarations.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `days` | integer, 1 to 30 | no | The last N days (default 7). |
+| `days` | integer, 1 to 30 | no | The last N days (default 7) |
 | `region` | string | no | Instead of state: gulf_coast, west_coast, east_coast, great_lakes, mississippi or ohio_valley. |
 | `state` | string | no | Two-letter state, e.g. TX. |
 
@@ -5253,9 +5174,7 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `company_footprint`
 
-Use this when someone asks what a public company has filed, where its US sites are, or its federal contracts, layoff notices or pipeline incidents. One company by ticker, SEC CIK or exact SEC name: SEC filings of the last 90 days and newest 8-K items, insiders' open-market totals (no person named), its US sites counted by source (OSHA filing records of warehouses: history, kept apart; industrial sites federal records tie to it or its subsidiaries, by state with the basis of each match; 10-K Schedule III properties), PHMSA pipeline incidents, federal contracts, WARN layoff notices, DOE clean energy investments and an equipment maker's backlogs, where held. Facts, not advice.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what a public company has filed, where its US sites are, or its federal contracts, layoff notices or pipeline incidents. One public company by ticker, CIK or exact SEC name: recent SEC filings, insider totals, its US sites by source, pipeline incidents, federal contracts, WARN notices and DOE investments, where held.
 
 ### Input
 
@@ -5269,15 +5188,15 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `industry`
 
-Use this when someone asks about an industry's size, inputs and sites in the US, or which industries drive a state's or county's economy. One industry (a NAICS code or words, e.g. 'semiconductor') or one place (state, county with state, or FIPS): Census employment by industry, BEA value added and top inputs, GDP by industry, counts of industrial sites in the L3R facility spine, FDA drug establishments and DOE clean energy investments, where held. Site counts are of sites federal records name, not of all businesses. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about an industry's size, inputs and sites in the US, or which industries drive a state's or county's economy. One industry (a NAICS code or words) or one place: Census employment, BEA value added and inputs, GDP by industry and counts of industrial sites federal records name.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `county` | string | no | A county name with state, e.g. `San Joaquin` (instead of fips). |
+| `county` | string | no | A county name with state, e.g. 'San Joaquin' (instead of fips) |
 | `fips` | string | no | A 5-digit county FIPS code, e.g. 48453. |
-| `industry` | string | no | A NAICS code (2 to 6 digits) or words, e.g. `cement`. |
+| `industry` | string | no | A NAICS code (2 to 6 digits) or words, e.g. 'cement'. |
 | `state` | string | no | Two-letter state, e.g. TX. |
 
 Each answer ends with its source line; full credits are in `attribution`.
@@ -5286,15 +5205,15 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `infrastructure_operators`
 
-Use this when someone asks who provides power, gas or water at a US address, or who runs a place's transit, roads, airport, port or hospitals. Who runs the infrastructure serving one US address (grid and wires utility, gas utility where mapped, water system, nearest highways, rail, airport, port and hospital), or for a city or county the bodies behind its power, water, transit, toll roads, airport, port and hospitals with their ownership type, each sourced. Anything not held is said as not held. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks who runs the power, gas, water, transit, roads, airport, port or hospitals of a US address or place; for an address's grid and rates, use energy_service_for_property. For an address, who runs its grid, gas, water, nearest highways, rail, airport, port and hospital; for a city or county, the bodies behind its power, water, transit, toll roads, airport and port, each sourced.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `city` | string | no |  |
-| `county` | string | no | County name (for a parcel number). |
-| `place` | string | no | Or a city or county with its state, e.g. `Abilene, TX`. |
+| `county` | string | no | County name (for a parcel number) |
+| `place` | string | no | Or a city or county with its state, e.g. 'Abilene, TX'. |
 | `property_key` | string | no | Or a PROP- key. |
 | `query` | string | no | One street address or parcel identifier. |
 | `state` | string | no | Two-letter state, e.g. TX. |
@@ -5306,16 +5225,16 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `market_signals`
 
-Use this when someone asks about the US economy: GDP growth, inflation, interest rates, jobless claims, the dollar, commodities, corporate bond yields, drought or farm markets. Public economic series on one topic, each figure with its date, the reading before and a year earlier, credited to its government publisher: rates_liquidity (Treasury yields, Fed balance sheet), macro (GDP, CPI, jobs, claims), commodities (CFTC, WASDE), fiscal, prices, credit (corporate bond yields), people, drought (a state or county), agriculture or global (with country). Facts as of each latest reporting period, not real time, forecasts or advice. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about the US economy: GDP growth, inflation, interest rates, jobless claims, the dollar, commodities, corporate bond yields, drought or farm markets. Public economic series on one topic, each with its date, the reading before, a year earlier and its government publisher: rates, macro (GDP, CPI, jobs), commodities, fiscal, prices, credit, people, drought, agriculture or global.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `topic` | string, one of `rates_liquidity`, `macro`, `commodities`, `fiscal`, `prices`, `credit`, `people`, `drought`, `agriculture`, `global` | yes | One topic. |
+| `topic` | string, one of `rates_liquidity`, `macro`, `commodities`, `fiscal`, `prices`, `credit`, `people`, `drought`, `agriculture`, `global` (or a newer name) | yes | One topic. |
 | `country` | string | no | Global: one country, e.g. Germany. |
 | `fips` | string | no | Drought: a 5-digit county FIPS instead of state. |
-| `limit` | integer, 1 to 50 | no | Rows, 1 to 50 (default 10). |
+| `limit` | integer, 1 to 50 | no | Rows, 1 to 50 (default 10) |
 | `region` | string | no | A region or district where the topic's list takes one. |
 | `state` | string | no | Two-letter state, e.g. TX. |
 
@@ -5325,15 +5244,15 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `debt_clock`
 
-Use this when someone asks about US national debt, deficits, borrowing costs, tax revenue or debt per person. US federal debt and the figures around it, each the newest its publisher printed, with its date, the reading before, a year earlier and its source; no ticking estimates; projections only CBO's published ones. section: summary (default), debt, oil, revenue, spending, budget, security, money, reserves, people, prices, unfunded, tariffs, ratios (each divisor named), place (a government's debt and budget) or country (beside the US). Figures not held are named. Facts, not advice. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about US national debt, deficits, borrowing costs, tax revenue or debt per person. US federal debt and the figures around it, each the publisher's newest with its date and source; projections only CBO's. section picks e.g. debt, revenue, spending, tariffs, place (a government's debt and budget) or country.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `country` | string | no | A country name or ISO3 code, e.g. Japan or JPN. |
-| `place` | string | no | A city with its state (`Austin, TX`), a county or a GEOID. |
-| `section` | string, one of `summary`, `debt`, `oil`, `revenue`, `spending`, `budget`, `security`, `money`, `reserves`, `people`, `prices`, `unfunded`, `tariffs`, `ratios`, `place`, `country` | no | One section (default summary). |
+| `place` | string | no | A city with its state ('Austin, TX'), a county or a GEOID. |
+| `section` | string, one of `summary`, `debt`, `oil`, `revenue`, `spending`, `budget`, `security`, `money`, `reserves`, `people`, `prices`, `unfunded`, `tariffs`, `ratios`, `place`, `country` (or a newer name) | no | One section (default summary) |
 
 Each answer ends with its source line; full credits are in `attribution`.
 
@@ -5341,9 +5260,7 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `world_for_country`
 
-Use this when someone asks about a country outside the US: its strategic sites, minerals, mining licenses, energy, ports, trade, heritage, government, treaties, sanctions, or how G7 or BRICS compare. A country's strategic sites by kind from official records (labs, chip fabs, space sites, central bank, sovereign funds, megaprojects ...), and sections: minerals, subsurface, energy, grid queues (UK, AU, CA), ports, trade, government, treaties and US sanctions, economy, cern, research_funding, money, settlement, heritage, lists, drone. group compares G7, BRICS, NATO and others. 25 a page. One site, plant, port or castle: lookup_facility.
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about a country outside the US: its strategic sites, minerals, mining licences, energy, ports, trade, heritage, government, treaties, sanctions, or how G7 or BRICS compare. A country's strategic sites by kind, and sections such as minerals, energy, ports, trade, government, treaties and US sanctions, money and people; group compares G7, BRICS, NATO and others. One site abroad: lookup_facility.
 
 ### Sections
 
@@ -5381,10 +5298,10 @@ Give `section` for one section; leave it out for every section held for the coun
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `country` | string | no | A country name or ISO code, e.g. Japan, JP or JPN. |
-| `group` | string | no | Instead of country: G7, G20, BRICS, NATO, EU, OPEC, ASEAN ... (`World` with section money). |
-| `kind` | string, one of `supercomputer`, `ai_factory`, `chip_fab`, `fusion_device`, `fusion_private`, `research_facility`, `accelerator`, `accelerator_study`, `experiment`, `research_computing`, `gov_lab`, `space_site`, `central_bank`, `polar_station`, `sovereign_fund`, `economic_zone`, `megaproject`, `desalination_plant`, `nuclear_plant`, `quantum_computer` | no | One kind of site (default every kind). |
-| `page` | integer, 1 to 40 | no | The page of sites (default 1). |
-| `section` | string, one of `sites`, `us_military`, `own_defence`, `french_forces`, `foreign_bases`, `minerals`, `energy`, `ports`, `trade`, `drone`, `research_funding`, `cern`, `grid_connections`, `energy_assets`, `power_wait`, `economy`, `subsurface`, `heritage`, `government`, `treaties`, `lists`, `money`, `settlement`, `nuclear` | no | One section (default every section held). |
+| `group` | string | no | Instead of country: G7, G20, BRICS, NATO, EU, OPEC, ASEAN ... ('World' with section money) |
+| `kind` | string, one of `supercomputer`, `ai_factory`, `chip_fab`, `fusion_device`, `fusion_private`, `research_facility`, `accelerator`, `accelerator_study`, `experiment`, `research_computing`, `gov_lab`, `space_site`, `central_bank`, `polar_station`, `sovereign_fund`, `economic_zone`, `megaproject`, `desalination_plant`, `nuclear_plant`, `quantum_computer`, `research_reactor`, `fuel_cycle`, `defence_industry` (or a newer name) | no | One kind of site (default every kind) |
+| `page` | integer, 1 to 40 | no | The page of sites (default 1) |
+| `section` | string, one of `sites`, `us_military`, `own_defence`, `french_forces`, `foreign_bases`, `export_controls`, `minerals`, `energy`, `ports`, `trade`, `drone`, `research_funding`, `cern`, `grid_connections`, `energy_assets`, `power_wait`, `property`, `crown_estate`, `economy`, `subsurface`, `heritage`, `nature`, `government`, `treaties`, `lists`, `money`, `settlement`, `nuclear`, `telecom`, `chokepoints`, `land`, `institutions`, `payments`, `people`, `history` (or a newer name) | no | One section (default every section held) |
 
 Each answer ends with its source line; full credits are in `attribution`.
 
@@ -5408,25 +5325,23 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `supply_chain`
 
-Use this when someone asks about US trade and freight: ports, shipping containers, rail, air cargo, river barges or border crossings. Freight and trade figures for one part of the US supply chain from federal and port sources, each dated and credited. mode: port (TEUs, trade by commodity), route (trade partners), rail (a Class I railroad's service, carloads), air (an airport's routes), river (barges, levels), lakes (Great Lakes cargo, Soo, Seaway), border (crossings at a land port), choke (a corridor against a year ago; 'Panama Canal' too), material (ports for an HS commodity), canal (Panama Canal), fda (drug establishments, import refusals) or clean_energy (DOE investments by state).
-
-Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks about US trade and freight: ports, shipping containers, rail, air cargo, river barges or border crossings. Freight and trade figures by mode: port (TEUs, commodities), route, rail, air, river, lakes, border crossings, choke (a corridor against a year ago), material (an HS commodity's ports), canal, fda, clean_energy or aerospace.
 
 ### Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `mode` | string, one of `port`, `route`, `rail`, `air`, `river`, `lakes`, `border`, `choke`, `material`, `canal`, `fda`, `clean_energy` | yes | One mode. |
-| `airport` | string | no | Air: a US airport code, e.g. `ATL`. |
+| `mode` | string, one of `port`, `route`, `rail`, `air`, `river`, `lakes`, `border`, `choke`, `material`, `canal`, `fda`, `clean_energy`, `aerospace` (or a newer name) | yes | One mode. |
+| `airport` | string | no | Air: a US airport code, e.g. 'ATL'. |
 | `city` | string | no | Rail: a city's yards; fda: a city. |
 | `commodity` | string | no | Material: an HS code or lithium, graphite, battery; lakes: iron ore, coal, stone or grain. |
 | `flow` | string | no | Imports (default) or exports. |
-| `limit` | integer, 1 to 50 | no | Rows, 1 to 50 (default 10). |
-| `port` | string | no | One port, e.g. `Long Beach, CA`. |
-| `railroad` | string | no | Rail: one Class I railroad, e.g. `BNSF`. |
+| `limit` | integer, 1 to 50 | no | Rows, 1 to 50 (default 10) |
+| `port` | string | no | One port, e.g. 'Long Beach, CA'. |
+| `railroad` | string | no | Rail: one Class I railroad, e.g. 'BNSF'. |
 | `river` | string | no | A river, e.g. Mississippi. |
 | `state` | string | no | Two-letter state, e.g. TX. |
-| `year` | string | no | A full year held (default the newest) or `ytd`. |
+| `year` | string | no | A full year held (default the newest) or 'ytd'. |
 
 Each answer ends with its source line; full credits are in `attribution`.
 
@@ -5434,7 +5349,7 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `place_pulse`
 
-Use this when someone wants to understand a US city or county: its economy, government spending, infrastructure or development. One US city or county in sections, each line dated and sourced: fiscal health, people, livability, economy now, industry and transport, infrastructure operators, housing and plans. A section with nothing held says so. Facts, not a score or advice. Give the lines asked (the whole card only when asked for everything).
+Use this when someone wants to understand a US city or county: its economy, government spending, infrastructure or development. One city or county in dated, sourced sections: fiscal health, people, livability, economy, industry and transport, infrastructure and housing.
 
 ### Input
 
@@ -5449,9 +5364,7 @@ Each answer ends with its source line; full credits are in `attribution`.
 
 ## `livability_for_place`
 
-Use this when someone asks what it is like to live in a US city, county or neighborhood: parks, health, air quality, housing growth or public spending. Official figures for one US county or city, an address (its county and tract) or a named project with its year and point (homes permitted before and after; Seattle so far), each dated and sourced, side by side and never as cause and effect: parks (acres per 1,000 residents, ratings where surveyed), health (CDC PLACES beside state and US), air (EPA AirData), industry (TRI releases, AirToxScreen risk), contamination (spills, enforcement, ATSDR), housing growth (Census permits) and spending (SF Rec and Park). topics keeps to some.
-
-Status READ, NOT_HELD or UNMATCHED. Facts only; no person is named. Give the lines asked (the whole card only when asked for everything).
+Use this when someone asks what it is like to live in a US city, county or neighborhood: parks, health, air quality, housing growth or public spending. Official figures side by side, never as cause and effect: parks, health, air, industrial releases, contamination, housing permits and spending, for a county, city or address; project compares before and after.
 
 ### Input
 
@@ -5460,10 +5373,10 @@ Status READ, NOT_HELD or UNMATCHED. Facts only; no person is named. Give the lin
 | `lat` | number, -90 to 90 | no | The project's latitude. |
 | `lon` | number, -180 to 180 | no | The project's longitude. |
 | `place` | string | no | A county or city with its state, or a county or place GEOID. |
-| `project` | string | no | A named project for before and after (with year, and lat and lon or query). |
+| `project` | string | no | A named project for before and after (with year, and lat and lon or query) |
 | `query` | string | no | Or one street address. |
-| `radius_mi` | number, 0.1 to 3 | no | The project's radius, mi (default 0.5). |
-| `topics` | array of strings, at most 7 | no | Only these sections. |
+| `radius_mi` | number, 0.1 to 3 | no | The project's radius, mi (default 0.5) |
+| `topics` | list of strings, from `parks`, `health`, `air`, `industry`, `contamination`, `housing`, `spending` | no | Only these sections. |
 | `year` | integer, 1990 to 2100 | no | The project's year. |
 
 Each answer ends with its source line; full credits are in `attribution`.

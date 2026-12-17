@@ -385,6 +385,19 @@ L3R is **post-quantum protected**. Hybrid post-quantum encryption (X25519MLKEM76
 
 [Terms](TERMS.md) | [Privacy](PRIVACY.md) | [Security](SECURITY.md)
 
+## Repository layout
+
+| Path | Holds |
+|---|---|
+| [`docs/`](docs) | Tools reference, city records, global coverage, keys, what is left out, answer verification |
+| [`examples/`](examples) | Python, TypeScript and curl clients for the live server |
+| [`plugin/`](plugin) | Plugin manifest and server config for clients that install plugins |
+| [`scripts/`](scripts) | The answer verifier and its pinned requirements |
+| [`tests/`](tests) | Tests for the verifier, run in CI |
+| [`assets/`](assets) | Images used in this README |
+| [`LICENSE`](LICENSE) | Which licence covers which part of the repository |
+| [`LICENSES/`](LICENSES) | Full text of each licence named in `LICENSE` |
+
 ## Contact
 
 Questions: [mcp@l3r.io](mailto:mcp@l3r.io) or [open an issue](../../issues).
